@@ -1,0 +1,117 @@
+# ---------------------------------------------------------------------------
+# Scraping de versículos bíblicos desde biblia.resursecrestine.ro
+# ---------------------------------------------------------------------------
+import re
+import threading
+
+import requests
+from bs4 import BeautifulSoup
+
+from .constantes import CAPITULOS_POR_LIBRO
+
+# Caché thread-safe: {(slug, capitulo): {num: texto}}
+_cache_capitulos: dict = {}
+_cache_lock = threading.Lock()
+
+
+def _parsear_rango_versiculos(rango_str: str) -> list[int]:
+    """Parsea '1-10,14,17' en lista ordenada de números [1,2,...,10,14,17]."""
+    versiculos: list[int] = []
+    for parte in rango_str.replace(' ', '').split(','):
+        if not parte:
+            continue
+        if '-' in parte:
+            sub = parte.split('-', 1)
+            try:
+                inicio, fin = int(sub[0]), int(sub[1])
+                versiculos.extend(range(inicio, fin + 1))
+            except ValueError:
+                pass
+        else:
+            try:
+                versiculos.append(int(parte))
+            except ValueError:
+                pass
+    return sorted(set(versiculos))
+
+
+def _scrape_pagina_capitulo(slug: str, capitulo) -> dict[int, str]:
+    """Descarga un capítulo de biblia.resursecrestine.ro y extrae los versículos.
+
+    Usa la URL /pdf/{slug}[/{N}] cuya estructura HTML es más limpia.
+    Los versículos son <li class="verset" id="verset_{slug}_{cap}_{num}">.
+    Devuelve dict {num_versiculo: texto_limpio}.
+    """
+    cap = int(capitulo)
+    key = (slug, cap)
+    with _cache_lock:
+        if key in _cache_capitulos:
+            return _cache_capitulos[key]
+
+    url = (
+        f"https://biblia.resursecrestine.ro/pdf/{slug}"
+        if cap == 1
+        else f"https://biblia.resursecrestine.ro/pdf/{slug}/{cap}"
+    )
+
+    try:
+        resp = requests.get(url, timeout=20, headers={
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        })
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, 'html.parser')
+
+        versiculos: dict[int, str] = {}
+        for li in soup.find_all('li', class_='verset'):
+            vid = li.get('id', '')
+            m_id = re.search(r'_(\d+)$', vid)
+            if not m_id:
+                continue
+            num = int(m_id.group(1))
+            if not 1 <= num <= 300:
+                continue
+
+            texto_raw = li.get_text(separator=' ', strip=True)
+            texto_raw = re.sub(rf'^\s*{num}\s*', '', texto_raw, count=1)
+            texto_sin_marcadores = re.sub(r'\*+', '', texto_raw)
+            texto_norm = re.sub(r'[\s\u00a0]+', ' ', texto_sin_marcadores).strip()
+            texto_norm = re.sub(r' ([,;:.!?»""])', r'\1', texto_norm)
+
+            # Eliminar la primera copia duplicada del versículo
+            _LETRAS_RO = r'[a-zA-ZăâîșțĂÂÎȘȚşţŞŢ]'
+            _SEP = r'[^a-zA-ZăâîșțĂÂÎȘȚşţŞŢ]+'
+            primeras = re.findall(_LETRAS_RO + r'+', texto_norm)[:5]
+            if primeras:
+                patron = re.compile(_SEP.join(re.escape(p) for p in primeras), re.IGNORECASE)
+                coincidencias = list(patron.finditer(texto_norm))
+                n = len(texto_norm)
+                for c in coincidencias[1:]:
+                    pos = c.start()
+                    if n // 5 < pos < 4 * n // 5:
+                        while pos > 0 and texto_norm[pos - 1].isalpha():
+                            pos -= 1
+                        texto_norm = texto_norm[pos:].strip()
+                        break
+
+            if texto_norm:
+                versiculos[num] = texto_norm
+
+        with _cache_lock:
+            _cache_capitulos[key] = versiculos
+        return versiculos
+    except Exception:
+        return {}
+
+
+def _contar_versiculos_capitulo(slug: str, capitulo) -> int:
+    """Devuelve el número máximo de versículos de un capítulo."""
+    datos = _scrape_pagina_capitulo(slug, int(capitulo))
+    return max(datos.keys()) if datos else 0
+
+
+def _obtener_texto_versiculos(slug: str, capitulo, rango_str: str) -> str:
+    """Recupera el texto de los versículos indicados por el rango."""
+    datos = _scrape_pagina_capitulo(slug, int(capitulo))
+    nums = _parsear_rango_versiculos(rango_str)
+    lineas = [f"{n} {datos[n]}" for n in nums if n in datos]
+    return '\n'.join(lineas)

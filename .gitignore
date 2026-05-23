@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+*.manifest
+*.spec
+
+# Virtualenv
+venv/
+env/
+.venv/
+ENV/
+
+# Config con rutas locales / secretos
+config.ini
+*.local.ini
+.env
+.env.*
+!.env.example
+
+# IDEs / editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+
+# Claude Code
+.claude/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# Logs / temporales
+*.log
+*.tmp
+*.bak
+*.orig
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Office temporales
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Salidas generadas (descomentar si aplica)
+# lectiune/output/
+# *.pdf
+
+versiones/
+versiculos/
