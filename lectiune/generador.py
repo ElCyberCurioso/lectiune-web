@@ -89,8 +89,10 @@ def limpiar_tags_en_documento(doc: Document, pattern: re.Pattern) -> None:
 # Style-reference helpers
 # ---------------------------------------------------------------------------
 
-# Matches <_ref_tipo> paragraphs used as per-tag-type formatting templates.
-_RE_STYLE_REF = re.compile(r"^<_ref_([A-Za-z][A-Za-z0-9_]*)>$")
+# Matches <_ref_tipo> or <ref_tipo> paragraphs used as per-tag-type formatting
+# templates.  Both spellings accepted for backwards compatibility — earlier
+# templates used the underscored form; newer hand-edited ones may omit it.
+_RE_STYLE_REF = re.compile(r"^<_?ref_([A-Za-z][A-Za-z0-9_]*)>$")
 
 # Canonical reference type keys (must match what is written in the template).
 _TIPOS_REF = ("titulo", "texto", "conclusion", "pregunta", "versiculo", "referencia")
@@ -178,15 +180,27 @@ def expandir_contenido_en_documento(
         for tag_name, value in tag_value_pairs:
             # Pick formatting source: matching style-ref > placeholder
             tipo = tipo_de_tag(tag_name)
-            src_elem = (
-                style_ref_map.get(tipo) if style_ref_map else None
-            ) or ref_elem
+            src_elem = style_ref_map.get(tipo) if style_ref_map else None
+            if src_elem is None:
+                src_elem = ref_elem
 
             new_elem = copy.deepcopy(src_elem)
-            for r in new_elem.findall(qn('w:r')):
+
+            # Capture rPr from the first run BEFORE removing runs.
+            # Without this, direct character formatting (bold, font size,
+            # color, font family) defined on the <_ref_*> paragraph is lost.
+            src_rpr = None
+            existing_runs = new_elem.findall(qn('w:r'))
+            if existing_runs:
+                first_rpr = existing_runs[0].find(qn('w:rPr'))
+                if first_rpr is not None:
+                    src_rpr = copy.deepcopy(first_rpr)
+            for r in existing_runs:
                 new_elem.remove(r)
 
             r_elem = OxmlElement('w:r')
+            if src_rpr is not None:
+                r_elem.append(src_rpr)
             t_elem = OxmlElement('w:t')
             t_elem.text = str(value) if value is not None else ""
             t_elem.set(
@@ -201,6 +215,41 @@ def expandir_contenido_en_documento(
         return 1
 
     return 0
+
+
+def borrar_primera_pagina(doc: Document) -> int:
+    """Remove all body elements up to and including the first hard page break.
+
+    Used to discard the portada (cover) page when it is only used as a style-
+    reference holder and should not appear in the final document.
+    Section properties (``w:sectPr``) are preserved.
+
+    Returns the number of elements removed.
+    """
+    body = doc.element.body
+    children = list(body)
+
+    target_idx: int | None = None
+    for i, elem in enumerate(children):
+        if not elem.tag.endswith('}p'):
+            continue
+        for br in elem.iter(qn('w:br')):
+            if br.get(qn('w:type')) == 'page':
+                target_idx = i
+                break
+        if target_idx is not None:
+            break
+
+    if target_idx is None:
+        return 0
+
+    removed = 0
+    for elem in children[:target_idx + 1]:
+        if elem.tag.endswith('}sectPr'):
+            continue
+        body.remove(elem)
+        removed += 1
+    return removed
 
 
 def obtener_max_tag_pregunta(ruta_plantilla: str) -> int:

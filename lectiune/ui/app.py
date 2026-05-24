@@ -32,9 +32,11 @@ from ..generador import (
     expandir_contenido_en_documento,
     build_style_ref_map,
     limpiar_style_refs,
+    borrar_primera_pagina,
 )
 from .formulario import FormularioLeccion
 from .diseno_plantilla import DisenoPlantillaDialog
+from ..plantilla_estilos import generar_plantilla_estilos
 from ..estructura import (
     TAGS_ENCABEZADO, DIAS_LABEL, DIAS_ORDEN,
     DiaConfig, DIA_CONFIGS_DEFAULT,
@@ -124,6 +126,7 @@ class GeneradorDocumentos:
         self.directorio_salida_path = tk.StringVar()
         self.nombre_archivo_salida = tk.StringVar()
         self.plantilla_preguntas_path = tk.StringVar()
+        self.plantilla_estilos_path = tk.StringVar()
         self.usar_plantilla_inicial = tk.BooleanVar(value=True)
         self.usar_plantilla_repetida = tk.BooleanVar(value=True)
 
@@ -263,6 +266,9 @@ class GeneradorDocumentos:
             pp = config.get('Plantillas', 'preguntas', fallback='')
             if pp:
                 self.plantilla_preguntas_path.set(pp)
+            pe = config.get('Plantillas', 'estilos', fallback='')
+            if pe:
+                self.plantilla_estilos_path.set(pe)
             ds = config.get('General', 'directorio_salida', fallback='')
             if ds:
                 self.directorio_salida_path.set(ds)
@@ -276,6 +282,7 @@ class GeneradorDocumentos:
             'inicial': self.plantilla_inicial_path.get(),
             'repetida': self.plantilla_repetida_path.get(),
             'preguntas': self.plantilla_preguntas_path.get(),
+            'estilos': self.plantilla_estilos_path.get(),
         }
         config['General'] = {
             'directorio_salida': self.directorio_salida_path.get(),
@@ -743,10 +750,32 @@ class GeneradorDocumentos:
         messagebox.showinfo("Info", "Datos de prueba cargados en las lecciones existentes.")
 
     def rellenar_datos_prueba_contenido(self) -> None:
-        """Fill Section 4 content fields (texto, conclusión, pregunta) with test data."""
+        """Fill Section 4 content fields (texto, conclusión, pregunta) with test data.
+
+        Texto tags que son slot bíblico (hijos de un bloque pregunta o
+        conclusion) se omiten — su contenido debe venir de la búsqueda
+        bíblica (libro/capítulo/rango), no de texto de relleno.
+        """
         if not self.datos_lecciones:
             messagebox.showwarning("Aviso", "No hay lecciones. Créalas en la Sección 2.")
             return
+
+        def _bib_slot_tags(cfg, dia: str) -> set:
+            """Texto tags que viven dentro de un bloque pregunta/conclusion."""
+            bib: set = set()
+            if not cfg.bloques:
+                return bib
+            txt_idx = 1
+            for bloque in cfg.bloques:
+                tipo  = bloque.get("tipo")
+                num_t = int(bloque.get("num_textos", 0))
+                if tipo == "texto":
+                    txt_idx += 1
+                elif tipo in ("pregunta", "conclusion"):
+                    for _ in range(num_t):
+                        bib.add(f"texto{dia}{txt_idx}")
+                        txt_idx += 1
+            return bib
 
         for lec_idx, datos in enumerate(self.datos_lecciones):
             for dia in DIAS_ORDEN:
@@ -754,6 +783,7 @@ class GeneradorDocumentos:
                 if not cfg:
                     continue
                 dia_label = DIAS_LABEL.get(dia, dia)
+                bib_slots = _bib_slot_tags(cfg, dia)
                 for tag in cfg.tags(dia):
                     is_content = (
                         tag.startswith("texto") or
@@ -761,6 +791,9 @@ class GeneradorDocumentos:
                         tag.startswith("pregunta")
                     )
                     if not is_content:
+                        continue
+                    # Skip texto slots reservados para referencia/versículos
+                    if tag in bib_slots:
                         continue
                     if tag not in datos.campos_plan:
                         datos.campos_plan[tag] = tk.StringVar()
@@ -907,12 +940,12 @@ class GeneradorDocumentos:
 
     def crear_interfaz_preguntas(self, parent) -> None:
         parent.columnconfigure(0, weight=1)
-        parent.rowconfigure(1, weight=1)
+        parent.rowconfigure(2, weight=1)
 
         # Fila archivo entrada
         f_in = ttk.Frame(parent)
-        f_in.grid(row=0, column=0, sticky="ew", padx=10, pady=10)
-        lbl_arch = ttk.Label(f_in, text=self.T('archivo_word'))
+        f_in.grid(row=0, column=0, sticky="ew", padx=10, pady=(10, 4))
+        lbl_arch = ttk.Label(f_in, text=self.T('archivo_word'), width=20, anchor="w")
         lbl_arch.pack(side="left")
         self._i18n.append(lambda w=lbl_arch, k='archivo_word': w.configure(text=self.T(k)))
         ttk.Entry(f_in, textvariable=self.plantilla_preguntas_path, state='readonly').pack(
@@ -922,9 +955,20 @@ class GeneradorDocumentos:
         btn_sel_p.pack(side="left")
         self._i18n.append(lambda w=btn_sel_p, k='btn_seleccionar': w.configure(text=self.T(k)))
 
+        # Fila plantilla de estilos
+        f_est = ttk.Frame(parent)
+        f_est.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 8))
+        ttk.Label(f_est, text="Plantilla de estilos:", width=20, anchor="w").pack(side="left")
+        ttk.Entry(f_est, textvariable=self.plantilla_estilos_path, state='readonly').pack(
+            side="left", fill="x", expand=True, padx=5)
+        ttk.Button(f_est, text="Examinar",
+                   command=self.seleccionar_plantilla_estilos).pack(side="left")
+        ttk.Button(f_est, text="Generar plantilla",
+                   command=self.generar_plantilla_estilos).pack(side="left", padx=(4, 0))
+
         # Split view
         paned = tk.PanedWindow(parent, orient=tk.HORIZONTAL)
-        paned.grid(row=1, column=0, sticky="nsew", padx=10, pady=5)
+        paned.grid(row=2, column=0, sticky="nsew", padx=10, pady=5)
 
         # Lista izquierda
         frame_left = ttk.Frame(paned)
@@ -952,7 +996,7 @@ class GeneradorDocumentos:
 
         # Botones inferiores
         frame_bot4 = ttk.Frame(parent)
-        frame_bot4.grid(row=2, column=0, pady=20)
+        frame_bot4.grid(row=3, column=0, pady=20)
 
         btn_prueba4 = ttk.Button(frame_bot4, text=self.T('btn_prueba'),
                                  command=self.rellenar_datos_prueba_contenido)
@@ -969,6 +1013,34 @@ class GeneradorDocumentos:
         f = filedialog.askopenfilename(filetypes=[("Word", "*.docx")])
         if f:
             self.plantilla_preguntas_path.set(f)
+
+    def seleccionar_plantilla_estilos(self) -> None:
+        f = filedialog.askopenfilename(filetypes=[("Word", "*.docx")])
+        if f:
+            self.plantilla_estilos_path.set(f)
+            self.guardar_configuracion()
+
+    def generar_plantilla_estilos(self) -> None:
+        ruta = filedialog.asksaveasfilename(
+            title="Generar plantilla de estilos",
+            defaultextension=".docx",
+            filetypes=[("Word", "*.docx")],
+            initialfile="plantillaEstilos.docx",
+        )
+        if not ruta:
+            return
+        try:
+            generar_plantilla_estilos(ruta)
+            self.plantilla_estilos_path.set(ruta)
+            self.guardar_configuracion()
+            messagebox.showinfo(
+                "Plantilla creada",
+                f"Plantilla de estilos generada:\n{ruta}\n\n"
+                "Abre el archivo, aplica los formatos deseados a cada "
+                "<_ref_tipo> y guárdalo.",
+            )
+        except Exception as exc:
+            messagebox.showerror("Error", str(exc))
 
     def actualizar_lista_preguntas(self) -> None:
         self.listbox_preguntas.delete(0, tk.END)
@@ -1491,9 +1563,10 @@ class GeneradorDocumentos:
                                 if tag.startswith("preguntaDiaria"):
                                     reps[f'<{tag}>'] = f'<{tag}Leccion{num_lec}>'
 
-                        # Section 2: fill only structural tags (titles, versiculo,
-                        # referencia). Content tags (texto, conclusion, pregunta)
-                        # are left for Section 4 expansion via <contenidoDia>.
+                        # Section 2: fill structural tags (titles, versiculo,
+                        # referencia) via sustituir. Content tags (texto,
+                        # conclusion, pregunta) are left for Section 4
+                        # expansion via <contenidoDia>.
                         dia_cfgs   = lec_dict.get("dia_configs", {})
                         campos_pln = lec_dict.get("campos_plan", {})
                         for dia in DIAS_ORDEN:
@@ -1575,6 +1648,27 @@ class GeneradorDocumentos:
 
         # Snapshot de datos antes de pasar al hilo (incluye textos_biblicos vía to_dict)
         snap_lecciones = [d.to_dict() for d in self.datos_lecciones]
+        estilos_path = self.plantilla_estilos_path.get().strip()
+
+        # ── Numerar preguntas por lección ─────────────────────────────────
+        # Cada lección reinicia contador en 1. Prefijo "N. " aplicado a
+        # cualquier tag cuyo nombre empiece por "pregunta" y tenga valor.
+        for lec_dict in snap_lecciones:
+            campos   = dict(lec_dict.get("campos_plan", {}))
+            dia_cfgs = lec_dict.get("dia_configs", {})
+            q_counter = 0
+            for dia in DIAS_ORDEN:
+                cfg_d = dia_cfgs.get(dia)
+                if not cfg_d:
+                    continue
+                for tag in DiaConfig.from_dict(cfg_d).tags(dia):
+                    if not tag.startswith("pregunta"):
+                        continue
+                    q_counter += 1
+                    val = campos.get(tag, "")
+                    if val:
+                        campos[tag] = f"{q_counter}. {val}"
+            lec_dict["campos_plan"] = campos
 
         # ── Progreso ──────────────────────────────────────────────────────
         num_lecciones = len(snap_lecciones)
@@ -1594,10 +1688,19 @@ class GeneradorDocumentos:
                 shutil.copy2(input_path, output_path)
                 doc = Document(output_path)
 
+                # ── Mapa de estilos: plantilla externa si existe ──────────
+                # Si el usuario indicó una plantilla de estilos, sus <_ref_*>
+                # se usan como referencia de formato. Si no, se busca dentro
+                # del propio documento (compat con plantillas antiguas).
+                if estilos_path and os.path.exists(estilos_path):
+                    style_doc = Document(estilos_path)
+                    style_ref_map = build_style_ref_map(style_doc)
+                else:
+                    style_ref_map = build_style_ref_map(doc)
+
                 # ── Expand <contenidoDiaLeccionN> placeholders ────────────
                 # These are inserted by section 2. Each placeholder is
                 # replaced by the ordered tag-value pairs from campos_plan.
-                style_ref_map = build_style_ref_map(doc)
                 for i, lec_dict in enumerate(snap_lecciones):
                     _paso(f"Procesando lección {i + 1} / {num_lecciones}…")
                     campos    = lec_dict.get("campos_plan", {})
@@ -1613,7 +1716,8 @@ class GeneradorDocumentos:
                         pairs: list = []
                         for t in tags:
                             # Sección 2 ya rellena título/versículo/referencia
-                            # vía FormularioLeccion; evitar duplicado en sección 4
+                            # de la semana vía FormularioLeccion; evitar
+                            # duplicado en sección 4.
                             if (t.startswith("titulo") or
                                     t in ("versiculoLeccion", "referencia")):
                                 continue
@@ -1622,8 +1726,16 @@ class GeneradorDocumentos:
                                 cap   = bib.get('capitulo', '')
                                 rango = bib.get('rango', '')
                                 ref_str = f"{bib['libro']} {cap}:{rango}".strip()
+                                # Referencia bíblica → <ref_referencia> style.
                                 pairs.append(("referencia", ref_str))
-                                pairs.append((t, bib.get('texto', '')))
+                                # Texto bíblico (versículos asociados a
+                                # preguntas/conclusiones) → <ref_versiculo>
+                                # style. Se usa el tag "versiculoLeccion" como
+                                # alias para que tipo_de_tag devuelva
+                                # "versiculo" y se clone el ref correcto.
+                                pairs.append(
+                                    ("versiculoLeccion", bib.get('texto', ''))
+                                )
                             else:
                                 pairs.append((t, campos.get(t, "")))
                         expandir_contenido_en_documento(
