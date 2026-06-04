@@ -3,11 +3,54 @@
 # ---------------------------------------------------------------------------
 import re
 import threading
+import unicodedata
 
 import requests
 from bs4 import BeautifulSoup
 
-from .constantes import CAPITULOS_POR_LIBRO
+from .constantes import CAPITULOS_POR_LIBRO, LIBROS_BIBLIA
+
+
+def _normalizar(texto: str) -> str:
+    """Lowercase + quitar diacríticos + colapsar espacios para comparación."""
+    nfkd = unicodedata.normalize('NFKD', texto)
+    sin_diac = ''.join(c for c in nfkd if not unicodedata.combining(c))
+    return re.sub(r'\s+', ' ', sin_diac).strip().lower()
+
+
+# Mapa nombre-normalizado → slug (incluye también slug-normalizado → slug)
+_NORM_A_SLUG: dict[str, str] = {}
+for _nombre, _slug in LIBROS_BIBLIA:
+    _NORM_A_SLUG[_normalizar(_nombre)] = _slug
+    _NORM_A_SLUG[_normalizar(_slug.replace('-', ' '))] = _slug
+
+
+def parsear_referencia_biblica(texto: str):
+    """Parsea 'Geneza 1:1', 'Exodul 3:1,3,5', '1 Corinteni 13:4-7'.
+
+    Devuelve ``(slug, capitulo, rango)`` o ``None`` si no se reconoce.
+    El nombre del libro se compara sin distinguir mayúsculas ni diacríticos.
+    """
+    if not texto:
+        return None
+    texto = texto.strip()
+    if ':' not in texto:
+        return None
+    izq, der = texto.rsplit(':', 1)
+    rango = der.strip()
+    if not rango:
+        return None
+    # Libro + capítulo. El espacio entre nombre y capítulo es opcional
+    # ("Ioan 3" o "Ioan3"); el nombre debe terminar en carácter no numérico.
+    m = re.match(r'^(.*?[^\d\s])\s*(\d+)\s*$', izq.strip())
+    if not m:
+        return None
+    libro_nombre = m.group(1).strip()
+    capitulo = m.group(2)
+    slug = _NORM_A_SLUG.get(_normalizar(libro_nombre))
+    if not slug:
+        return None
+    return slug, capitulo, rango
 
 # Caché thread-safe: {(slug, capitulo): {num: texto}}
 _cache_capitulos: dict = {}

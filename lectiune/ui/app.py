@@ -24,7 +24,11 @@ from ..constantes import (
 )
 from ..pdf_markdown import pdf_a_markdown, OpcionesConversion
 from ..i18n import _TEXTOS, TEMAS
-from ..biblia import _contar_versiculos_capitulo, _obtener_texto_versiculos
+from ..biblia import (
+    _contar_versiculos_capitulo, _obtener_texto_versiculos,
+    parsear_referencia_biblica,
+)
+from ..constantes import LIBROS_BIBLIA as _LIBROS_BIBLIA
 from ..datos import DatosLeccion
 from ..generador import (
     sustituir_tags_documento,
@@ -1239,8 +1243,29 @@ class GeneradorDocumentos:
         lf = ttk.LabelFrame(parent, text=f"Texto bíblico — <{tag}>")
         lf.pack(fill="x", padx=20, pady=3)
 
+        # ── Búsqueda principal por texto (ej: Geneza 1:1, Exodul 3:1,3,5) ──
+        if 'ref_input' not in v:
+            ref_ini = ""
+            if v['libro'].get() and v['rango'].get():
+                ref_ini = (f"{v['libro'].get()} "
+                           f"{v['capitulo'].get()}:{v['rango'].get()}")
+            v['ref_input'] = tk.StringVar(value=ref_ini)
+
+        ref_row = ttk.Frame(lf)
+        ref_row.pack(fill="x", padx=5, pady=(6, 2))
+        ttk.Label(ref_row, text="Referencia:").pack(side="left")
+        entry_ref = ttk.Entry(ref_row, textvariable=v['ref_input'])
+        entry_ref.pack(side="left", fill="x", expand=True, padx=(4, 6))
+        ttk.Label(ref_row, text="ej: Geneza 1:1, Exodul 3:1,3,5",
+                  foreground="gray").pack(side="left", padx=(0, 6))
+        btn_buscar = ttk.Button(ref_row, text="Buscar", style="Accent.TButton")
+        btn_buscar.pack(side="left")
+
+        ttk.Label(lf, text="Búsqueda manual:", foreground="gray").pack(
+            anchor="w", padx=5, pady=(2, 0))
+
         ctrl = ttk.Frame(lf)
-        ctrl.pack(fill="x", padx=5, pady=(4, 2))
+        ctrl.pack(fill="x", padx=5, pady=(0, 2))
 
         ttk.Label(ctrl, text=self.T('lbl_libro')).grid(row=0, column=0, sticky="w")
         cb_libro = ttk.Combobox(ctrl, textvariable=v['libro'],
@@ -1409,6 +1434,29 @@ class GeneradorDocumentos:
             threading.Thread(target=_fetch, daemon=True).start()
 
         btn_fetch.configure(command=_recuperar)
+
+        # ── Búsqueda por texto: parsea "Geneza 1:1" y rellena los campos ──
+        _slug_a_nombre = {slug: nombre for nombre, slug in _LIBROS_BIBLIA}
+
+        def _buscar(ref_var=v['ref_input'], libro_var=v['libro'],
+                    cap_var=v['capitulo'], rango_var=v['rango']):
+            parsed = parsear_referencia_biblica(ref_var.get())
+            if not parsed:
+                messagebox.showwarning(
+                    "Referencia no válida",
+                    "Formato esperado: Libro Capítulo:Versículos\n"
+                    "Ej: Geneza 1:1, Exodul 3:1,3,5, 1 Corinteni 13:4-7")
+                return
+            slug, capitulo, rango = parsed
+            nombre = _slug_a_nombre.get(slug, "")
+            libro_var.set(nombre)
+            cap_var.set(capitulo)
+            rango_var.set(rango)
+            _poblar_capitulos()
+            _recuperar()
+
+        btn_buscar.configure(command=_buscar)
+        entry_ref.bind("<Return>", lambda _e: _buscar())
 
 
     # ------------------------------------------------------------------ generación documentos
@@ -1650,9 +1698,11 @@ class GeneradorDocumentos:
         snap_lecciones = [d.to_dict() for d in self.datos_lecciones]
         estilos_path = self.plantilla_estilos_path.get().strip()
 
-        # ── Numerar preguntas por lección ─────────────────────────────────
-        # Cada lección reinicia contador en 1. Prefijo "N. " aplicado a
-        # cualquier tag cuyo nombre empiece por "pregunta" y tenga valor.
+        # ── Numerar preguntas de estudio por lección ──────────────────────
+        # Cada lección reinicia contador en 1. Prefijo "N. " aplicado a las
+        # preguntas de estudio (pregunta{Dia}N). Las preguntas diarias del
+        # viernes (preguntaDiaria*) NO se cuentan ni se numeran: son texto
+        # plano, aparte.
         for lec_dict in snap_lecciones:
             campos   = dict(lec_dict.get("campos_plan", {}))
             dia_cfgs = lec_dict.get("dia_configs", {})
@@ -1662,7 +1712,8 @@ class GeneradorDocumentos:
                 if not cfg_d:
                     continue
                 for tag in DiaConfig.from_dict(cfg_d).tags(dia):
-                    if not tag.startswith("pregunta"):
+                    if (not tag.startswith("pregunta")
+                            or tag.startswith("preguntaDiaria")):
                         continue
                     q_counter += 1
                     val = campos.get(tag, "")
@@ -1713,6 +1764,9 @@ class GeneradorDocumentos:
                             continue
                         cfg   = DiaConfig.from_dict(cfg_d)
                         tags  = cfg.tags(dia)
+                        # Pairs: (tag, value, break_after). break_after inserta
+                        # una línea en blanco tras el párrafo para que no salga
+                        # todo apiñado.
                         pairs: list = []
                         for t in tags:
                             # Sección 2 ya rellena título/versículo/referencia
@@ -1721,23 +1775,28 @@ class GeneradorDocumentos:
                             if (t.startswith("titulo") or
                                     t in ("versiculoLeccion", "referencia")):
                                 continue
+                            # Preguntas diarias del viernes se rellenan aparte
+                            # (tags fijos <preguntaDiariaN>); no van aquí para
+                            # no duplicarlas.
+                            if t.startswith("preguntaDiaria"):
+                                continue
                             bib = bib_tags.get(t)
                             if t.startswith("texto") and bib and bib.get('libro'):
                                 cap   = bib.get('capitulo', '')
                                 rango = bib.get('rango', '')
                                 ref_str = f"{bib['libro']} {cap}:{rango}".strip()
-                                # Referencia bíblica → <ref_referencia> style.
-                                pairs.append(("referencia", ref_str))
-                                # Texto bíblico (versículos asociados a
-                                # preguntas/conclusiones) → <ref_versiculo>
-                                # style. Se usa el tag "versiculoLeccion" como
-                                # alias para que tipo_de_tag devuelva
-                                # "versiculo" y se clone el ref correcto.
+                                # Bloque bíblico: referencia + versículos van
+                                # juntos (sin línea en blanco entre ellos) y la
+                                # línea en blanco se pone al final del bloque.
+                                pairs.append(("referencia", ref_str, False))
+                                # Texto bíblico → <ref_versiculo> style. Alias
+                                # "versiculoLeccion" para que tipo_de_tag
+                                # devuelva "versiculo".
                                 pairs.append(
-                                    ("versiculoLeccion", bib.get('texto', ''))
+                                    ("versiculoLeccion", bib.get('texto', ''), True)
                                 )
                             else:
-                                pairs.append((t, campos.get(t, "")))
+                                pairs.append((t, campos.get(t, ""), True))
                         expandir_contenido_en_documento(
                             doc, f"<contenido{dia}Leccion{num_lec}>",
                             pairs, style_ref_map,
