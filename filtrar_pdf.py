@@ -1,6 +1,8 @@
 import os
 from pypdf import PdfReader, PdfWriter
 
+from lectiune.constantes import CADENAS_PDF, normalizar_diacriticos
+
 def filter_pdf_pages(input_path, output_path, search_strings):
     if not os.path.exists(input_path):
         print(f"Error: El archivo de entrada '{input_path}' no existe.")
@@ -15,12 +17,14 @@ def filter_pdf_pages(input_path, output_path, search_strings):
         for i, page in enumerate(reader.pages):
             text = page.extract_text()
             if text:
+                # El PDF puede traer diacríticos con cedilla o con coma
+                text = normalizar_diacriticos(text)
                 # Check if any of the search strings are in the text
                 # Using a simple substring check. 
                 # Note: text extraction might not be perfect, spaces might vary.
                 found = False
                 for s in search_strings:
-                    if s in text:
+                    if normalizar_diacriticos(s) in text:
                         found = True
                         break
                 
@@ -46,15 +50,7 @@ if __name__ == "__main__":
     output_pdf = "SB_Instructori_2_2026_BT_Filtrado.pdf"
     
     # Cadenas a buscar
-    target_strings = [
-        "Duminică, ",
-        "Luni, ",
-        "Marţi, ",
-        "Miercuri, ",
-        "Joi, ",
-        "Vineri, ",
-        "Sabat după-amiază"
-    ]
+    target_strings = CADENAS_PDF
 
     print(f"Iniciando filtrado de '{input_pdf}'...")
     filter_pdf_pages(input_pdf, output_pdf, target_strings)

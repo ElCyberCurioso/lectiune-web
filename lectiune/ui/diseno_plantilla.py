@@ -14,19 +14,17 @@ _BLABEL = {"pregunta": "Pregunta", "conclusion": "Conclusión", "texto": "Texto/
 
 
 def _auto_bloques(cfg: DiaConfig, dia: str) -> list[dict]:
-    """Convert legacy num_parrafos/num_preguntas/tiene_conclusion → initial bloques."""
+    """Bloques iniciales de un día que aún no tiene estructura definida.
+
+    Sábado y viernes mantienen siempre el mismo formato, así que se proponen
+    sus textos fijos.  De domingo a jueves la estructura cambia en cada
+    lección, por lo que se empieza en blanco y se añaden los bloques a mano.
+    """
     bloques: list[dict] = []
     if dia in ("Sabado", "Viernes"):
         # Sábado: textos independientes; Viernes: textos antes de las preguntas fijas
         for _ in range(max(cfg.num_parrafos, 1)):
             bloques.append({"tipo": "texto", "num_textos": 0})
-    else:
-        for _ in range(cfg.num_preguntas):
-            bloques.append({"tipo": "pregunta", "num_textos": 1})
-        if cfg.tiene_conclusion:
-            bloques.append({"tipo": "conclusion", "num_textos": cfg.num_parrafos})
-        elif cfg.num_parrafos > 0 and not bloques:
-            bloques.append({"tipo": "conclusion", "num_textos": cfg.num_parrafos})
     return bloques
 
 
@@ -299,14 +297,9 @@ class DisenoPlantillaDialog(tk.Toplevel):
         self._refresh_preview_dia(dia)
 
     def _add_bloque(self, dia: str, tipo: str) -> None:
-        # pregunta: forzar mínimo 1 texto bíblico; conclusion: default 1 (editable);
-        # texto independiente: sin sub-textos
-        if tipo == "pregunta":
-            initial = 1
-        elif tipo == "conclusion":
-            initial = 1
-        else:
-            initial = 0
+        # pregunta: forzar mínimo 1 texto bíblico; conclusión: sin versículo
+        # detrás salvo que se indique; texto independiente: sin sub-textos
+        initial = 1 if tipo == "pregunta" else 0
         self._day_bloques.setdefault(dia, []).append(
             {"tipo": tipo, "num_textos_var": tk.IntVar(value=initial)})
         self._rebuild_bloques_display(dia)

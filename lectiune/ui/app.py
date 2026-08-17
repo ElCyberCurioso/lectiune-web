@@ -19,7 +19,7 @@ from docxcompose.composer import Composer
 from pypdf import PdfReader, PdfWriter
 
 from ..constantes import (
-    MESES_RUMANO, CADENAS_PDF,
+    MESES_RUMANO, CADENAS_PDF, CADENAS_PDF_NORM, normalizar_diacriticos,
     _NOMBRE_A_SLUG, _NOMBRES_LIBROS,
 )
 from ..pdf_markdown import pdf_a_markdown, OpcionesConversion
@@ -44,6 +44,7 @@ from ..plantilla_estilos import generar_plantilla_estilos
 from ..estructura import (
     TAGS_ENCABEZADO, DIAS_LABEL, DIAS_ORDEN,
     DiaConfig, DIA_CONFIGS_DEFAULT,
+    VERSION_ESTRUCTURA, migrar_dia_configs,
 )
 
 
@@ -346,6 +347,7 @@ class GeneradorDocumentos:
             return
 
         datos_proyecto = {
+            "version": VERSION_ESTRUCTURA,
             "titulo_leccion": self.titulo_leccion.get(),
             "trimestre": self.trimestre.get(),
             "anio": self.anio.get(),
@@ -396,10 +398,15 @@ class GeneradorDocumentos:
             self.usar_plantilla_inicial.set(dp.get("usar_plantilla_inicial", True))
             self.usar_plantilla_repetida.set(dp.get("usar_plantilla_repetida", True))
 
+            # Proyectos anteriores no llevan versión: se asume la 1 y se migran
+            # (p. ej. para habilitar el título del viernes).
+            version = int(dp.get("version", 1))
+
             self.datos_lecciones = []
             for l_data in dp.get("lecciones", []):
                 leccion = DatosLeccion()
                 leccion.from_dict(l_data)
+                migrar_dia_configs(leccion.dia_configs, version)
                 self.datos_lecciones.append(leccion)
 
             self.actualizar_lista_lecciones()
@@ -509,7 +516,9 @@ class GeneradorDocumentos:
 
             for page in reader.pages:
                 text = page.extract_text()
-                if text and any(s in text for s in CADENAS_PDF):
+                if text:
+                    text = normalizar_diacriticos(text)
+                if text and any(s in text for s in CADENAS_PDF_NORM):
                     writer.add_page(page)
                     pages_kept += 1
 

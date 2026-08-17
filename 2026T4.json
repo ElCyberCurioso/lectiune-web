@@ -1,0 +1,2212 @@
+{
+    "version": 2,
+    "titulo_leccion": "DARUL \nPROFEȚIEI",
+    "trimestre": "04",
+    "anio": "2026",
+    "num_lecciones": "13",
+    "fecha_inicio": "2026-09-26",
+    "plantilla_inicial": "D:/Proyectos/lectiuneAudioGhid/plantillaLectiune.docx",
+    "plantilla_repetida": "D:/Proyectos/lectiuneAudioGhid/plantillaStudiu.docx",
+    "directorio_salida": "D:/Proyectos/lectiuneAudioGhid",
+    "nombre_archivo_salida": "2026T4",
+    "usar_plantilla_inicial": true,
+    "usar_plantilla_repetida": true,
+    "lecciones": [
+        {
+            "titulo_estudio": "Creatorul vorbește",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Comunicarea în Eden",
+                "tituloLunes": "Ascunderea de Dumnezeu",
+                "tituloMartes": "Dumnezeu caută omenirea",
+                "tituloMiercoles": "Exilați din grădină",
+                "tituloJueves": "Purtătorii de cuvânt ai lui Dumnezeu",
+                "tituloViernes": "Ellen G. White"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 6,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 6
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Chemarea la rolul de profet",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Avraam, apărătorul legământului",
+                "tituloLunes": "Mesajul lui Ilie",
+                "tituloMartes": "Isaia, profetul evangheliei",
+                "tituloMiercoles": "Daniel, văzătorul credincios",
+                "tituloJueves": "Ioan botezătorul pregătește un popor",
+                "tituloViernes": "Chemată la o lucrare profetică"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 5,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 4
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Profeții din Vechiul Testament",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Natura umană a profeților",
+                "tituloLunes": "Semnele profeților autentici",
+                "tituloMartes": "Rolul profeților",
+                "tituloMiercoles": "Profetesele",
+                "tituloJueves": "Profeții falși",
+                "tituloViernes": "Nu perfectă, dar dispusă"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 5,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 4
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Profeții din Noul Testament",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Domnul Isus ca profet",
+                "tituloLunes": "Apostoli și profeți",
+                "tituloMartes": "Rolul profeților din Noul Testament",
+                "tituloMiercoles": "Profetesele și tinerii asociați în lucrarea pastorală",
+                "tituloJueves": "Falșii profeți din Noul Testament",
+                "tituloViernes": "Domnul Isus și cuvântul Său"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 4,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Revelația și inspirația",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Revelația generală și specială",
+                "tituloLunes": "Procesul inspirației",
+                "tituloMartes": "Mesajele orale",
+                "tituloMiercoles": "Mesajele scrise",
+                "tituloJueves": "Ilustrare dramatică, simboluri și parabole",
+                "tituloViernes": "Despre revelație și inspirație"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 4,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 4
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Scrierile profetice",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Chemarea la scris",
+                "tituloLunes": "Genuri și stiluri literare",
+                "tituloMartes": "Asistenții literari",
+                "tituloMiercoles": "Sursele literare",
+                "tituloJueves": "Mesajul divin și limitele umane",
+                "tituloViernes": "Scrierile lui Ellen White"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "„Ascultați lucrul acesta!”",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Furie la adresa mesagerului",
+                "tituloLunes": "Eliminarea mesajului (I)",
+                "tituloMartes": "Eliminarea mesajului (II)",
+                "tituloMiercoles": "Ipocrizie",
+                "tituloJueves": "Pentru avertizarea noastră",
+                "tituloViernes": "Primirea și transmiterea de mesaje"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Interpretarea scrierilor profetice",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Biblia, propriul interpret",
+                "tituloLunes": "Contextul cultural-istoric",
+                "tituloMartes": "Contextul literar",
+                "tituloMiercoles": "Semnificația textului",
+                "tituloJueves": "Prezentarea bibliei",
+                "tituloViernes": "Citirea scrierilor lui Ellen White"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Testarea profeților",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Rolul supranaturalului",
+                "tituloLunes": "Armonia cu Biblia",
+                "tituloMartes": "Întruparea lui Hristos",
+                "tituloMiercoles": "Roade bune",
+                "tituloJueves": "Profeții împlinite",
+                "tituloViernes": "„Gustați și vedeți”"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Autoritatea și relevanța profetică",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Medierea autorității lui Dumnezeu",
+                "tituloLunes": "Autoritatea Domnului Isus",
+                "tituloMartes": "Autoritatea Bibliei",
+                "tituloMiercoles": "Autoritatea organizației",
+                "tituloJueves": "Profeții canonici și necanonici",
+                "tituloViernes": "Autoritatea mesajelor"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Manifestarea profetică în momente decisive",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Avertizare cu privire la dezastru",
+                "tituloLunes": "O mamă în Israel",
+                "tituloMartes": "O chemare la pocăință",
+                "tituloMiercoles": "Speranță în exil",
+                "tituloJueves": "Un profet pentru timpul de așteptare",
+                "tituloViernes": "Vocea profetică"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Revelații profetice pentru zilele finale",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Promisiunea lui Ioel",
+                "tituloLunes": "Cincizecimea",
+                "tituloMartes": "Darurile duhului",
+                "tituloMiercoles": "Rămășița de la sfârșitul timpului",
+                "tituloJueves": "Manifestări moderne",
+                "tituloViernes": "Totul pentru misiune"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Binecuvântări prin cuvântul profetic",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "",
+                "referencia": "",
+                "tituloDomingo": "Profeția îl înalță pe Hristos",
+                "tituloLunes": "Profeția înalță Biblia",
+                "tituloMartes": "Profeția, detectorul divin de adevăr",
+                "tituloMiercoles": "Profeția mângâie poporul lui Dumnezeu",
+                "tituloJueves": "Profeția unește trupul lui Hristos",
+                "tituloViernes": "Încearcă din nou!"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        }
+    ]
+}

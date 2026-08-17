@@ -58,8 +58,26 @@ CAPITULOS_POR_LIBRO = {
 _NOMBRE_A_SLUG = {nombre: slug for nombre, slug in LIBROS_BIBLIA}
 _NOMBRES_LIBROS = [n for n, _ in LIBROS_BIBLIA]
 
+# Rumano usa dos variantes Unicode para las mismas letras: con cedilla
+# (ş U+015F / ţ U+0163, heredada de Latin-2) y con coma (ș U+0219 / ț U+021B, la
+# correcta). Cada PDF puede venir con una u otra, así que se normaliza a la
+# forma con coma antes de comparar.
+_DIACRITICOS_RUMANOS = str.maketrans({
+    "ş": "ș", "Ş": "Ș",   # s con cedilla -> s con coma
+    "ţ": "ț", "Ţ": "Ț",   # t con cedilla -> t con coma
+})
+
+
+def normalizar_diacriticos(texto: str) -> str:
+    """Unifica las variantes cedilla/coma del rumano para poder comparar."""
+    return texto.translate(_DIACRITICOS_RUMANOS)
+
+
 # Cadenas usadas para filtrar páginas del PDF
 CADENAS_PDF = [
-    "Duminică, ", "Luni, ", "Marţi, ", "Miercuri, ",
+    "Duminică, ", "Luni, ", "Marți, ", "Miercuri, ",
     "Joi, ", "Vineri, ", "Sabat după-amiază",
 ]
+
+# Versión normalizada, la que se usa realmente al comparar con el texto del PDF
+CADENAS_PDF_NORM = [normalizar_diacriticos(s) for s in CADENAS_PDF]

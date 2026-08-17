@@ -5,9 +5,18 @@ import threading
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-from ..constantes import MESES_RUMANO, _NOMBRE_A_SLUG, _NOMBRES_LIBROS, CAPITULOS_POR_LIBRO
+from ..constantes import (
+    MESES_RUMANO, _NOMBRE_A_SLUG, _NOMBRES_LIBROS, CAPITULOS_POR_LIBRO,
+    LIBROS_BIBLIA,
+)
 from ..i18n import TEMAS
-from ..biblia import _contar_versiculos_capitulo, _obtener_texto_versiculos
+from ..biblia import (
+    _contar_versiculos_capitulo, _obtener_texto_versiculos,
+    parsear_referencia_biblica,
+)
+from ..texto import a_formato_oracion
+
+_SLUG_A_NOMBRE = {slug: nombre for nombre, slug in LIBROS_BIBLIA}
 
 
 class FormularioLeccion(tk.Toplevel):
@@ -17,6 +26,10 @@ class FormularioLeccion(tk.Toplevel):
         self.numero = numero
         self.datos = datos
         self.app = app
+
+        # Variables de los campos de título mostrados en esta ventana.
+        # Las rellena crear_campos() y las usa convertir_titulos_a_oracion().
+        self.vars_titulos: list[tk.StringVar] = []
 
         self.title(f"Editar Lección {numero}")
         self.geometry("1000x780")
@@ -112,11 +125,20 @@ class FormularioLeccion(tk.Toplevel):
         btn_fetch = ttk.Button(ctrl, text=self.app.T('btn_recuperar'), style="Accent.TButton")
         btn_fetch.grid(row=0, column=9)
 
-        # ── Referencia (editable, se llena auto desde picker) ──────────────
+        # ── Referencia: editable a mano, se llena auto desde el picker y
+        #    sirve también como buscador (igual que en la sección 4) ────────
         ttk.Label(frame, text=self.app.T('referencia')).grid(
             row=row_start + 1, column=0, sticky="w", padx=5, pady=(2, 0))
-        ttk.Entry(frame, textvariable=referencia_var, width=60).grid(
-            row=row_start + 1, column=1, padx=5, pady=2, sticky="ew")
+
+        ref_row = ttk.Frame(frame)
+        ref_row.grid(row=row_start + 1, column=1, padx=5, pady=2, sticky="ew")
+
+        entry_ref = ttk.Entry(ref_row, textvariable=referencia_var)
+        entry_ref.pack(side="left", fill="x", expand=True, padx=(0, 6))
+        ttk.Label(ref_row, text="ej: Geneza 1:1, Exodul 3:1,3,5",
+                  foreground="gray").pack(side="left", padx=(0, 6))
+        btn_buscar = ttk.Button(ref_row, text="Buscar", style="Accent.TButton")
+        btn_buscar.pack(side="left")
 
         # ── Área de texto del versículo (editable) ─────────────────────────
         ttk.Label(frame, text=self.app.T('versiculo')).grid(
@@ -198,13 +220,39 @@ class FormularioLeccion(tk.Toplevel):
 
                 threading.Thread(target=_fetch_ini, daemon=True).start()
 
-        # ── Botón Recuperar ────────────────────────────────────────────────
+        # ── Recuperar / Buscar ─────────────────────────────────────────────
+        def _aplicar_referencia() -> bool:
+            """Vuelca el texto del campo Referencia sobre los desplegables.
+
+            Devuelve True si la referencia se pudo interpretar.
+            """
+            parsed = parsear_referencia_biblica(referencia_var.get())
+            if not parsed:
+                return False
+            slug, capitulo, rango = parsed
+            _libro_var.set(_SLUG_A_NOMBRE.get(slug, ""))
+            _cap_var.set(capitulo)
+            _rango_var.set(rango)
+            _poblar_capitulos()
+            return True
+
         def _recuperar():
             slug = _NOMBRE_A_SLUG.get(_libro_var.get(), "")
             cap = _cap_var.get()
             rango = _rango_var.get().strip()
+
+            # Sin libro elegido en el desplegable: intentar con la referencia
+            # escrita a mano (ej: "Ioan 3:16").
+            if not slug and _aplicar_referencia():
+                slug = _NOMBRE_A_SLUG.get(_libro_var.get(), "")
+                cap = _cap_var.get()
+                rango = _rango_var.get().strip()
+
             if not slug:
-                messagebox.showwarning("Aviso", "Seleccione un libro.")
+                messagebox.showwarning(
+                    "Aviso",
+                    "Seleccione un libro o escriba la referencia "
+                    "(ej: Ioan 3:16).")
                 return
             if not cap:
                 messagebox.showwarning("Aviso", "Seleccione un capítulo.")
@@ -247,6 +295,19 @@ class FormularioLeccion(tk.Toplevel):
             threading.Thread(target=_fetch, daemon=True).start()
 
         btn_fetch.configure(command=_recuperar)
+
+        def _buscar():
+            """Busca a partir de la referencia escrita, sin usar el desplegable."""
+            if not _aplicar_referencia():
+                messagebox.showwarning(
+                    "Referencia no válida",
+                    "Formato esperado: Libro Capítulo:Versículos\n"
+                    "Ej: Geneza 1:1, Exodul 3:1,3,5, 1 Corinteni 13:4-7")
+                return
+            _recuperar()
+
+        btn_buscar.configure(command=_buscar)
+        entry_ref.bind("<Return>", lambda _e: _buscar())
 
     def _get_plan_var(self, tag: str) -> tk.StringVar:
         if tag not in self.datos.campos_plan:
@@ -303,6 +364,7 @@ class FormularioLeccion(tk.Toplevel):
 
                 var      = self._get_plan_var(tag)
                 etiqueta = cfg.etiqueta_tag(tag, dia)
+                self.vars_titulos.append(var)
 
                 ttk.Label(frame_dia, text=etiqueta).grid(
                     row=row, column=0, sticky="w", padx=5, pady=2)
@@ -311,15 +373,41 @@ class FormularioLeccion(tk.Toplevel):
                 row += 1
 
     def crear_campos(self) -> None:
+        self.vars_titulos = []
+
         # Título del estudio — always shown
         frame_titulo = ttk.Frame(self.scrollable_frame)
         frame_titulo.pack(fill="x", padx=10, pady=5)
         ttk.Label(frame_titulo, text=self.app.T('titulo_estudio')).pack(side="left")
         ttk.Entry(frame_titulo, textvariable=self.datos.titulo_estudio, width=80).pack(
             side="left", padx=5, fill="x", expand=True)
+        self.vars_titulos.append(self.datos.titulo_estudio)
 
         # Always use per-lesson dia_configs for field layout
         self._crear_campos_desde_dia_configs()
+
+    def convertir_titulos_a_oracion(self) -> None:
+        """Pasa todos los títulos de la lección a formato oración."""
+        convertidos = 0
+        for var in self.vars_titulos:
+            original = var.get()
+            nuevo = a_formato_oracion(original)
+            if nuevo != original:
+                var.set(nuevo)
+                convertidos += 1
+
+        if convertidos:
+            messagebox.showinfo(
+                "Formato oración",
+                f"Se convirtieron {convertidos} título(s) a formato oración.",
+                parent=self,
+            )
+        else:
+            messagebox.showinfo(
+                "Formato oración",
+                "Los títulos ya estaban en formato oración.",
+                parent=self,
+            )
 
     def crear_botones_navegacion(self) -> None:
         frame_nav = ttk.Frame(self)
@@ -333,6 +421,9 @@ class FormularioLeccion(tk.Toplevel):
         if self.numero < total:
             ttk.Button(frame_nav, text=self.app.T('btn_siguiente'),
                        command=self.ir_siguiente).pack(side="right")
+
+        ttk.Button(frame_nav, text=self.app.T('btn_formato_oracion'),
+                   command=self.convertir_titulos_a_oracion).pack()
 
     def ir_anterior(self) -> None:
         self.app.abrir_editor_leccion(self.numero - 2)

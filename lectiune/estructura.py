@@ -50,7 +50,7 @@ TAGS_SUGERIDOS: dict[str, list[str]] = {
         "tituloJueves", "textoJueves1", "textoJueves2", "conclusionJueves",
     ],
     "Viernes": [
-        "textoViernes",
+        "tituloViernes", "textoViernes",
         "preguntaDiaria1", "preguntaDiaria2", "preguntaDiaria3",
         "preguntaDiaria4", "preguntaDiaria5",
     ],
@@ -282,25 +282,56 @@ DIA_CONFIGS_DEFAULT: dict[str, "DiaConfig"] = {
     "Sabado":    DiaConfig(tiene_titulo=False, tiene_versiculo=True,
                            tiene_referencia=True, num_parrafos=1,
                            num_preguntas=0, tiene_conclusion=False),
+    # Domingo – Jueves: la estructura cambia en cada lección, así que arrancan
+    # sin bloques de contenido (se definen en el editor de la sección 3).
     "Domingo":   DiaConfig(tiene_titulo=True,  tiene_versiculo=False,
-                           tiene_referencia=False, num_parrafos=2,
-                           num_preguntas=0, tiene_conclusion=True),
+                           tiene_referencia=False, num_parrafos=0,
+                           num_preguntas=0, tiene_conclusion=False),
     "Lunes":     DiaConfig(tiene_titulo=True,  tiene_versiculo=False,
-                           tiene_referencia=False, num_parrafos=2,
-                           num_preguntas=0, tiene_conclusion=True),
+                           tiene_referencia=False, num_parrafos=0,
+                           num_preguntas=0, tiene_conclusion=False),
     "Martes":    DiaConfig(tiene_titulo=True,  tiene_versiculo=False,
-                           tiene_referencia=False, num_parrafos=2,
-                           num_preguntas=0, tiene_conclusion=True),
+                           tiene_referencia=False, num_parrafos=0,
+                           num_preguntas=0, tiene_conclusion=False),
     "Miercoles": DiaConfig(tiene_titulo=True,  tiene_versiculo=False,
-                           tiene_referencia=False, num_parrafos=2,
-                           num_preguntas=0, tiene_conclusion=True),
+                           tiene_referencia=False, num_parrafos=0,
+                           num_preguntas=0, tiene_conclusion=False),
     "Jueves":    DiaConfig(tiene_titulo=True,  tiene_versiculo=False,
-                           tiene_referencia=False, num_parrafos=2,
-                           num_preguntas=0, tiene_conclusion=True),
-    "Viernes":   DiaConfig(tiene_titulo=False, tiene_versiculo=False,
+                           tiene_referencia=False, num_parrafos=0,
+                           num_preguntas=0, tiene_conclusion=False),
+    "Viernes":   DiaConfig(tiene_titulo=True,  tiene_versiculo=False,
                            tiene_referencia=False, num_parrafos=1,
                            num_preguntas=5, tiene_conclusion=False),
 }
+
+
+# ---------------------------------------------------------------------------
+# Versionado de la estructura guardada en los proyectos .json
+# ---------------------------------------------------------------------------
+
+# 1 → estructura original (el viernes no tenía título)
+# 2 → el viernes admite <tituloViernes>
+VERSION_ESTRUCTURA = 2
+
+
+def migrar_dia_configs(dia_configs: dict, version: int) -> bool:
+    """Adapta las configuraciones de un proyecto antiguo a la versión actual.
+
+    Devuelve True si hubo que modificar algo.
+    """
+    cambiado = False
+
+    if version < 2:
+        cfg = dia_configs.get("Viernes")
+        if cfg is not None:
+            if not cfg.tiene_titulo:
+                cfg.tiene_titulo = True
+                cambiado = True
+            if cfg.tag_order and "tituloViernes" not in cfg.tag_order:
+                cfg.tag_order.insert(0, "tituloViernes")
+                cambiado = True
+
+    return cambiado
 
 
 def plan_default(num_lecciones: int = 13) -> PlanTrimestre:
