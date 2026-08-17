@@ -1106,6 +1106,11 @@ class GeneradorDocumentos:
             style="Subheader.TLabel",
         ).pack(pady=(10, 4))
 
+        # Las preguntas de estudio se numeran de corrido en toda la lección
+        # (domingo 1 → 1; lunes 2 → 2 y 3; …), igual que en el documento
+        # original y que en el volcado final.
+        contador_preg = {"n": 0}
+
         has_content = False
         for dia in DIAS_ORDEN:
             cfg_obj = datos.dia_configs.get(dia)
@@ -1118,7 +1123,7 @@ class GeneradorDocumentos:
             dia_label = DIAS_LABEL.get(dia, dia)
             lf = ttk.LabelFrame(frame_scroll, text=dia_label, padding=5)
             lf.pack(fill="x", padx=10, pady=3)
-            self._render_dia(lf, datos, dia, cfg_obj, canvas)
+            self._render_dia(lf, datos, dia, cfg_obj, canvas, contador_preg)
 
         if not has_content:
             ttk.Label(
@@ -1143,14 +1148,20 @@ class GeneradorDocumentos:
             for t in tags
         )
 
-    def _render_dia(self, parent, datos, dia: str, cfg, canvas) -> None:
+    def _render_dia(self, parent, datos, dia: str, cfg, canvas,
+                    contador_preg: dict | None = None) -> None:
         """Render Section-4 content widgets for one día, walking bloques in order.
 
         Tag indices mirror ``DiaConfig._default_tags`` so the rendered tags
         match exactly what the generator expects.  Título de día,
         versiculoLeccion y referencia se omiten: ya se editan en Sección 2.
+
+        ``contador_preg`` lleva la numeración de preguntas de estudio a lo
+        largo de toda la lección (``{"n": 0}``); se comparte entre los días.
         """
         c = TEMAS[self.tema]
+        if contador_preg is None:
+            contador_preg = {"n": 0}
 
         # ── Bloques walk ──────────────────────────────────────────────────
         bloques = cfg.bloques
@@ -1162,7 +1173,8 @@ class GeneradorDocumentos:
                 self._render_text_simple(parent, datos, dia, f"conclusion{dia}", cfg)
             for i in range(1, cfg.num_preguntas + 1):
                 tag = f"preguntaDiaria{i}" if dia == "Viernes" else f"pregunta{dia}{i}"
-                self._render_pregunta_entry(parent, datos, dia, tag, cfg)
+                self._render_pregunta_entry(parent, datos, dia, tag, cfg,
+                                             contador_preg)
             return
 
         preg_idx = 1
@@ -1177,25 +1189,25 @@ class GeneradorDocumentos:
             elif tipo == "pregunta":
                 tag = (f"preguntaDiaria{preg_idx}" if dia == "Viernes"
                        else f"pregunta{dia}{preg_idx}")
-                self._render_pregunta_entry(parent, datos, dia, tag, cfg)
+                self._render_pregunta_entry(parent, datos, dia, tag, cfg,
+                                             contador_preg)
                 preg_idx += 1
-                for _ in range(num_t):
-                    self._render_bloque_biblico(parent, datos,
-                                                f"texto{dia}{txt_idx}", canvas)
-                    txt_idx += 1
+                tags_bib = [f"texto{dia}{txt_idx + k}" for k in range(num_t)]
+                txt_idx += num_t
+                self._render_grupo_biblico(parent, datos, tags_bib, canvas)
             elif tipo == "conclusion":
                 self._render_text_simple(parent, datos, dia,
                                           f"conclusion{dia}", cfg)
-                for _ in range(num_t):
-                    self._render_bloque_biblico(parent, datos,
-                                                f"texto{dia}{txt_idx}", canvas)
-                    txt_idx += 1
+                tags_bib = [f"texto{dia}{txt_idx + k}" for k in range(num_t)]
+                txt_idx += num_t
+                self._render_grupo_biblico(parent, datos, tags_bib, canvas)
 
         # Viernes fixed daily questions after bloques
         if dia == "Viernes" and cfg.num_preguntas > 0:
             for i in range(1, cfg.num_preguntas + 1):
                 self._render_pregunta_entry(parent, datos, dia,
-                                             f"preguntaDiaria{i}", cfg)
+                                             f"preguntaDiaria{i}", cfg,
+                                             contador_preg)
 
     def _render_text_simple(self, parent, datos, dia: str, tag: str, cfg) -> None:
         """Plain multi-line Text widget bound to campos_plan[tag]."""
@@ -1226,17 +1238,67 @@ class GeneradorDocumentos:
 
         tw.bind("<<Modified>>", _on_mod)
 
-    def _render_pregunta_entry(self, parent, datos, dia: str, tag: str, cfg) -> None:
+    def _render_pregunta_entry(self, parent, datos, dia: str, tag: str, cfg,
+                               contador_preg: dict | None = None) -> None:
         """Single-line Entry for a pregunta title bound to campos_plan[tag]."""
         if tag not in datos.campos_plan:
             datos.campos_plan[tag] = tk.StringVar()
         var = datos.campos_plan[tag]
-        etiqueta = cfg.etiqueta_tag(tag, dia)
+
+        # Preguntas de estudio: numeración corrida en toda la lección, la
+        # misma que se vuelca al documento. Las preguntas diarias del viernes
+        # van aparte y conservan su propia numeración.
+        if contador_preg is not None and not tag.startswith("preguntaDiaria"):
+            contador_preg["n"] += 1
+            etiqueta = f"Pregunta {contador_preg['n']} — {DIAS_LABEL.get(dia, dia)}"
+        else:
+            etiqueta = cfg.etiqueta_tag(tag, dia)
 
         row = ttk.Frame(parent)
         row.pack(fill="x", padx=5, pady=2)
         ttk.Label(row, text=etiqueta, width=22, anchor="w").pack(side="left")
         ttk.Entry(row, textvariable=var).pack(side="left", fill="x", expand=True)
+
+    def _render_grupo_biblico(self, parent, datos, tags: list, canvas) -> None:
+        """Textos bíblicos de una pregunta/conclusión, plegados bajo ella.
+
+        Los bloques se construyen la primera vez que se despliegan: así el
+        formulario arranca compacto y solo se monta lo que se va a rellenar.
+        """
+        if not tags:
+            return
+
+        cont = ttk.Frame(parent)
+        cont.pack(fill="x", padx=20, pady=(0, 2))
+        cuerpo = ttk.Frame(cont)
+        estado = {"abierto": False, "creado": False}
+
+        btn = ttk.Button(cont, text="")
+        btn.pack(anchor="w")
+
+        def _resumen() -> str:
+            con_texto = sum(
+                1 for t in tags
+                if datos.textos_biblicos.get(t, {}).get('texto') is not None
+                and datos.textos_biblicos[t]['texto'].get().strip()
+            )
+            flecha = "▾" if estado["abierto"] else "▸"
+            sufijo = f" — {con_texto} con texto" if con_texto else ""
+            return f"{flecha} Textos bíblicos ({len(tags)}){sufijo}"
+
+        def _toggle():
+            estado["abierto"] = not estado["abierto"]
+            if estado["abierto"]:
+                if not estado["creado"]:
+                    for t in tags:
+                        self._render_bloque_biblico(cuerpo, datos, t, canvas)
+                    estado["creado"] = True
+                cuerpo.pack(fill="x")
+            else:
+                cuerpo.pack_forget()
+            btn.configure(text=_resumen())
+
+        btn.configure(text=_resumen(), command=_toggle)
 
     def _render_bloque_biblico(self, parent, datos, tag: str, canvas) -> None:
         """Bible-search block bound to datos.textos_biblicos[tag]."""

@@ -1,0 +1,3238 @@
+{
+    "version": 2,
+    "titulo_leccion": "Darul profeției",
+    "trimestre": "04",
+    "anio": "2026",
+    "num_lecciones": "13",
+    "fecha_inicio": "2026-09-26",
+    "plantilla_inicial": "D:/Proyectos/lectiuneAudioGhid/plantillaLectiune.docx",
+    "plantilla_repetida": "D:/Proyectos/lectiuneAudioGhid/plantillaStudiu.docx",
+    "directorio_salida": "D:/Proyectos/lectiuneAudioGhid",
+    "nombre_archivo_salida": "2026T4",
+    "usar_plantilla_inicial": true,
+    "usar_plantilla_repetida": true,
+    "lecciones": [
+        {
+            "titulo_estudio": "Creatorul vorbește",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "1 După ce a vorbit în vechime părinţilor noştri prin proroci, în multe rânduri şi în multe chipuri, Dumnezeu,\n2 la sfârşitul acestor zile, ne-a vorbit prin Fiul, pe care L-a pus moştenitor al tuturor lucrurilor şi prin care a făcut şi veacurile.",
+                "referencia": "Evrei 1:1,2",
+                "tituloDomingo": "Comunicarea în Eden",
+                "tituloLunes": "Ascunderea de Dumnezeu",
+                "tituloMartes": "Dumnezeu caută omenirea",
+                "tituloMiercoles": "Exilați din grădină",
+                "tituloJueves": "Purtătorii de cuvânt ai lui Dumnezeu",
+                "tituloViernes": "Ellen G. White",
+                "textoSabado1": "Tehnologia ne permite multora să ne vedem prietenii și rudele aflate departe. Deși acesta este un lucru bun, totuși este mult mai bine când îi întâlnim în persoană. Se întâmplă ceva special când ne adunăm, ne îmbrățișăm și vorbim față în față.\nSăptămâna aceasta ne vom reaminti că oamenii au fost creați pentru o relație directă cu Creatorul lor. Păcatul însă a distrus această legătură strânsă. Pentru a o restabili, Dumnezeu a găsit modalități prin care să ne vorbească. Cea mai cunoscută este prin purtători de cuvânt aleși cu grijă, adică prin profeți, care ne fac cunoscute mesajele Sale. Acești profeți au adesea scrieri în Biblie, dar nu întotdeauna.\nPlanul suprem al lui Dumnezeu este să restaureze imaginea Sa în noi, pe care păcatul a distrus-o. În aceasta constă planul de salvare: resta-urare, o restaurare care va fi deplină atunci când Dumnezeu va crea\n„ceruri noi și un pământ nou, în care va locui neprihănirea” (2 Petru 3:13). Până atunci, Dumnezeu continuă să ne vorbească și continuă să-Și folosească profeții pentru a face acest lucru.",
+                "textoDomingo1": "Dumnezeu a creat o lume frumoasă și în ea i-a așezat pe Adam și pe Eva, actul culminant al creației. Oamenii se deosebeau de toate ființele de pe pământ prin faptul că au fost creați „după chipul lui Dumnezeu” (Geneza 1:27) – lucru spus doar despre ei, nu și despre păsări, de exem-plu, sau despre animale marine. Astfel ei trebuiau să-și atingă potenția-lul maxim din toate punctele de vedere, să experimenteze dragostea în toate formele ei și să umble în comuniune cu Dumnezeu Însuși.\nCitim în Geneza 2:18-23 și faptul că Dumnezeu a creat-o pe Eva pen-tru Adam deoarece, așa cum a spus Dumnezeu, „nu este bine ca omul să fie singur” (Geneza 2:18). Așadar, chiar de la început, oamenii au fost creați ca ființe sociale. Sociologii de astăzi arată că interacțiunea umană are numeroase beneficii pentru bunăstarea noastră fizică și mintală, în timp ce singurătatea ucide. Deci este de înțeles de ce, după crearea Evei, Adam a exclamat: „Iată în sfârşit aceea care este os din oasele mele şi carne din carnea mea! Ea se va numi «femeie», pentru că a fost luată din om” (Geneza 2:23). Structura familială formată dintr-un băr-bat și o femeie uniți prin căsătorie este prima instituție socială pe care Dumnezeu a creat-o pentru oameni, pentru ca aceștia să aibă parte de o relație și o comuniune deplină. Nu este de mirare că unul dintre obiec-tivele principale ale lui Satana a fost întotdeauna să distrugă dinamica fundamentală a familiei originale.",
+                "preguntaDomingo1": "Potrivit celor afirmate în Geneza 1:27,28; 2:15-17 și 3:9, ce fel de comunicare exista între Dumnezeu și oameni în Eden?",
+                "textoDomingo5": "Adam și Eva se bucurau de o comuniune față în față cu Dumnezeu. Ca ființe inteligente, ei erau capabili să se întâlnească cu Dumnezeu și să asculte indicațiile Sale. Ca administratori ai minunatei grădini a lui Dumnezeu, progresau în cunoaștere și în abilități pe măsură ce îngri-jeau flora și fauna. În fiecare zi petreceau și un timp special cu Dum-nezeu „în răcoarea zilei” (Geneza 3:8). În mod deosebit ziua de Sabat – o parte esențială a actului creator al lui Dumnezeu – trebuia să fie un timp dedicat special comuniunii dintre Dumnezeu și copiii Săi (Geneza 2:2,3; Exodul 20:8-11). În acea zi primii noștri părinți aveau parte într-un mod special de dragostea și de grija lui Dumnezeu pentru ei.",
+                "conclusionDomingo": "Astăzi, la mii de ani distanță de Eden, ne este greu să ne imaginăm cum era înainte de păcat. Totuși, chiar și acum, cum ne amintește lumea naturală de creația originală a lui Dumnezeu?",
+                "textoLunes1": "Pentru că este dragoste (1 Ioan 4:8), Dumnezeu nu avea să creeze oameni-roboți. Iubirea presupune libertatea de alegere. Pentru a putea iubi, Adam și Eva trebuiau să fie creați cu liber-arbitru. Altfel le-ar fi fost imposibil să ofere dragoste, dragoste adevărată. Ei aveau deci libertatea de a asculta sau nu de Creatorul lor. Realitatea acestei alegeri libere a fost ilustrată prin porunca de a nu mânca din pomul cunoașterii binelui și răului (vezi Geneza 2:15-17). De ce să fie avertizați să nu mănânce acel fruct, dacă nu ar fi avut libertatea de a-l mânca sau nu?\n„Primii noștri părinți, deși creați sfinți, nu erau în afara posibilității de a face răul. Dumnezeu i-a făcut agenți morali liberi, capabili să apre-cieze înțelepciunea și bunătatea caracterului Său, precum și dreptatea cerințelor Sale, și, în deplină libertate și cunoștință de cauză, să asculte sau să nu asculte de El. [...] Fără libertatea de a alege, ascultarea [...] nu avea să fie voluntară, ci forțată” (Ellen G. White, Patriarhi și profeți, p. 48, 49).",
+                "preguntaLunes1": "Compară Geneza 3:1-8 cu Ieremia 23:24 și Evrei 4:13! De ce au încercat Adam și Eva să se ascundă de Creatorul lor după ce au dat dovadă de neascultare?",
+                "textoLunes5": "După conversația epică dintre șarpe (Satana) și Eva, primii noștri părinți au fost ispitiți să mănânce din pomul cunoașterii binelui și rău-lui, lucru care le fusese interzis. Satana a folosit puterea cuvintelor, a emoțiilor și a ispitelor plăcute pentru a o convinge pe Eva, care apoi l-a convins pe Adam să acționeze împotriva poruncii divine. Eva a obser-vat că pomul era „bun de mâncat”, „plăcut de privit” și „de dorit ca să deschidă cuiva mintea” (Geneza 3:6). Promisiunea lui Satana că aveau să fie „ca Dumnezeu, cunoscând binele și răul” (Geneza 3:5) a părut irezistibilă.\nÎn realitate, Satana a spus minciuni și le-a ascuns consecințele neas-cultării. Imediat după neascultare li s-au „deschis” ochii și au văzut că erau „goi”. Haina de lumină a lui Dumnezeu (Psalmii 104:1,2), care reflecta „chipul” divin, dispăruse. Nu mai erau acoperiți de ceea ce le oferise Dumnezeu. Nu e de mirare că Adam și Eva s-au ascuns de Crea-torul lor (ca și cum cineva chiar s-ar putea ascunde de Dumnezeu). Au încercat să se ascundă pentru că păcatul ne face să ne simțim vinovați și, în vinovăția noastră, vrem să fugim de prezența lui Dumnezeu.",
+                "conclusionLunes": "Ce formă a luat în viața ta rușinea și încercarea de a te ascunde de Dumnezeu după ce ai păcătuit?",
+                "textoMartes1": "Putem vedea din Geneza 3:9,10 că Dumnezeu a luat inițiativa de a-Și căuta copiii căzuți. Întrebarea „Unde ești?” era retorică, deoarece Dum-nezeu știa ce făcuseră Adam și Eva și unde se aflau. Totuși păcatul a întrerupt comunicarea obișnuită dintre El și primul cuplu uman. Grija imediată a lui Dumnezeu a fost să restaureze comunicarea cu copiii Săi, să îi întâlnească și să le dea speranță. De fapt verbul ebraic qara’, „a chema”, din Geneza 3:9, exprimă adesea apelul lui Dumnezeu la restabilirea comunicării cu poporul Său.",
+                "preguntaMartes1": "Cum reflectă parabola din Luca 15:11-32 ce s-a întâmplat în Geneza 3:9,10?",
+                "textoMartes4": "Faptul că Dumnezeu i-a căutat pe Adam și pe Eva dezvăluie iubirea Sa necondiționată pentru copiii Săi. Dumnezeu nu renunță niciodată la noi (vezi Luca 15). El face eforturi mari pentru a restabili părtășia cu noi, chiar și atunci când ne ascundem. Înainte de răstignirea Sa, când Petru L-a renegat de trei ori, Hristos „S-a întors și S-a uitat” la el (Luca 22:61). Chiar și fără cuvinte, El „i-a vorbit” lui Petru și a căutat să comu-nice cu prietenul Său rătăcit.\nObservă în Geneza 3:11-13 cum păcatul a schimbat brusc relația dintre Adam și Eva! În loc să-și mărturisească păcatul personal, ei au început să dea vina pe alții. Adam a dat vina pe Eva și, indirect, pe Dum-nezeu pentru că i-a dat-o pe Eva. „Femeia pe care mi-ai dat-o ca să fie lângă mine, ea mi-a dat din pom şi am mâncat”, a spus el (Geneza 3:12). Eva, la rândul ei, a dat vina pe șarpe pentru neascultarea ei. „Șarpele m-a amăgit și am mâncat” (Geneza 3:13), a fost scuza ei. Niciunul dintre ei, când a fost confruntat prima dată cu păcatul personal, nu și-a asu-mat propria vină. Cât de puține lucruri s-au schimbat în 6.000 de ani!\nRealitatea este că păcatul i-a afectat pe toți oamenii. Pavel ne descrie bine condiția, în Romani 7:15-24, afirmând că vrem să facem ce este bine, dar ne trezim că facem invers: „Căci nu ştiu ce fac: nu fac ce vreau, ci fac ce urăsc” (Romani 7:15). Cine nu subscrie la aceste cuvinte? Pavel spune ceva profund. Toți suntem oameni căzuți care continuă să facă lucruri pe care știu că nu ar trebui să le facă. Cine nu a trăit această realitate? Singura noastră speranță, spune Pavel, este eliberarea „prin Isus Hristos, Domnul nostru” (Romani 7:25). De aceea Dumnezeu conti-nuă să ne caute, pentru a ne conduce la Domnul Isus, singurul care ne poate modela după chipul Său și ne poate salva de devastarea cauzată de păcat.",
+                "textoMiercoles1": "O consecință majoră a păcatului lui Adam și al Evei a fost separarea de Dumnezeu. Au fost alungați din grădină și nu mai puteau vorbi direct cu Dumnezeu. Profetul Isaia avea să explice: „Nelegiuirile voastre pun un zid de despărţire între voi şi Dumnezeul vostru; păcatele voastre vă ascund Faţa Lui” (59:2). Deși Adam și Eva încă erau copiii lui Dumnezeu, rezultatul păcatului nu putea fi evitat, iar ei au trebuit să părăsească Edenul. Nimic nu avea să mai fie la fel după neascultarea lor.",
+                "preguntaMiercoles1": "În Geneza 3:14-24 vedem cum păcatul a schimbat omenirea în multe feluri. Cum a schimbat în mod special comunicarea noastră cu Dumnezeu? Vezi și Exodul 19:16-22!",
+                "textoMiercoles4": "Păcatul a schimbat în întregime viața umană în moduri inimaginabile pentru noi, pentru că nu cunoaștem decât o lume a păcatului. Din cauza acestuia, pământul a fost „blestemat” și trebuia să producă „spini și pălă-midă”. Oamenii aveau să simtă durere și să își asigure hrana prin „sudoa-rea feței”, iar în cele din urmă să moară și să se întoarcă în țărână. Dintre toate lucrurile care amintesc de păcat, moartea rămâne cel mai puternic lucru. În același timp, tot din cauza păcatului, am pierdut comunicarea față în față cu Dumnezeu. Totuși lui Adam și Evei li s-a promis o soluție la ravagiile păcatului. Deși nu mai aveau să-L vadă pe Dumnezeu și să-I vor-bească în mod direct, primii noștri părinți au părăsit Edenul cu speranță pentru prezent și pentru viitor. Dumnezeu a luat inițiativa și le-a expli-cat planul Său de salvare. Textul din Geneza 3:15, care conține „prima făgăduință a Evangheliei”, transmite multă speranță pentru ei (și pentru noi), în ciuda a tot ce se întâmplase. Răscumpărătorul promis urma să asigure ostilitatea prezentă față de păcat și speranța pentru salvarea vii-toare a omenirii. Faptul că Dumnezeu le-a oferit haine înainte ca Adam și Eva să iasă din grădină a fost un act care simboliza răscumpărarea lor viitoare. Prin moartea și învierea viitoare a Domnului Isus, comuniunea cu Dumnezeu urma să fie restaurată (Ioan 14:1-3). Așadar, chiar acolo, în Eden, imediat după intrarea păcatului, omenirii i-au fost date speranța și promisiunea că problema păcatului avea să fie rezolvată. Imediat ce a apărut păcatul, a apărut și perspectiva unui Mântuitor.",
+                "conclusionMiercoles": "Ce ai simțit după o faptă rea? Vinovăție? Rușine? Dezgust față de tine însuți? Care au fost consecințele? Cum te-au ajutat credința ta în Dumnezeu și pro-misiunea Evangheliei să nu renunți complet la credință?",
+                "preguntaJueves1": "Ce ne descoperă Evrei 1:1,2; Romani 1:19,20; Numeri 12:6; 2 Timotei 3:16,17; Ioan 14:7-9; 10:27-30 despre modul în care Dumnezeu i s-a adresat omenirii după apariția păcatului?",
+                "textoJueves7": "În ciuda păcatului, Dumnezeu a găsit multe modalități de comuni-care cu ființele umane căzute. Un mod prin care Dumnezeu ni Se des-coperă este prin creație. Natura este o revelație puternică a faptelor Sale minunate. Oamenii de știință sunt uimiți de minunile universului nostru și de complexitatea chiar și a celei mai „simple” forme de viață. Totuși natura prezintă și consecințele căderii în păcat, moartea fiecărei ființe vii fiind cel mai puternic exemplu.\nUn alt mod prin care Dumnezeu i-a vorbit omenirii este prin profeți – persoane pe care El le-a ales purtătoarele Sale de cuvânt. De pildă, Dumnezeu le-a vorbit lui Noe, lui Avraam, lui Moise și lui Daniel, descope-rindu-Și voia pentru poporul Său. În esență, mesajele profetice de la Dumnezeu sunt o reamintire a faptului că El nu Și-a uitat copiii și că încă este cu ei. În timp ce unii profeți au consemnat în scris ceea ce a ajuns până la noi ca Scriptură, alții nu au scris niciodată vreo carte a Bibliei.\nTotuși multe dintre cuvintele profeților au fost transmise prin Scrip-tură (2 Timotei 3:16,17). Biblia este o revelație a lui Dumnezeu Însuși. Din cuvintele Sale aflăm cine este El, vedem dragostea Sa neobosită și descoperim îndrumarea Sa privind modul în care trebuie să trăim. Mai mult, tot prin Biblie înțelegem cine suntem noi, de unde venim și încotro ne îndreptăm. Acolo găsim scopul lui Dumnezeu pentru viața noastră.\nÎnsă cel mai eficient mod prin care ne-a vorbit Dumnezeu este prin Isus Hristos, care, desigur, ne este descoperit tot în Biblie. Așa cum Dumnezeu i-a căutat pe Adam și pe Eva în grădina Eden, Domnul Hris-tos a venit „să caute și să mântuiască ce era pierdut” (Luca 19:10). „Cine M-a văzut pe Mine a văzut pe Tatăl”, a declarat Isus Hristos (Ioan 14:9). Prin viața, moartea și învierea Sa, Hristos a împlinit promisiunea făcută lui Adam și Evei în Eden. El a venit și a murit în locul nostru pentru ca noi să avem viață veșnică prin El. După înălțarea Domnului Isus la cer, Duhul Sfânt a continuat să ne îndrume „în tot adevărul” și să ne vor-bească despre „lucrurile viitoare” (Ioan 16:13).",
+                "conclusionJueves": "Câtă mângâiere găsești în cunoașterea faptului că Domnul Isus, prin dragos-tea Sa, prin caracterul Său și prin jertfa Sa de Sine, ne descoperă cum este cu adevărat Dumnezeu Tatăl?",
+                "textoViernes1": "Comunicarea lui Dumnezeu nu s-a limitat la timpurile biblice. Dum-nezeu le vorbește continuu ființelor umane, iar cuvintele Sale vor lua forme moderne până la revenirea lui Hristos. Ellen Gould Harmon (White) și sora ei geamănă, Elizabeth, s-au născut la 26 noiembrie 1827, în Gorham, Maine, SUA. Erau cele mai mici dintre cei opt copii ai lui Eunice și Robert Harmon. După câțiva ani, familia s-a mutat în Portland, Maine, unde Robert Harmon spera să-și extindă afacerea de confecționare de pălării. La nouă ani, Ellen a suferit un accident care a afectat-o fizic, emoțional și social. O colegă furioasă i-a aruncat o piatră în față, lăsând-o mai multe săptămâni într-o stare de semiconștiență. Ellen n-a mai mers la școală și a avut probleme de sănătate pe tot parcursul vieții. Rănile faciale au complexat-o, limitându-i interacțiunile sociale.\nÎn acest context de incertitudine, tânăra Ellen Harmon a început să se gândească la destinul ei spiritual. Îi era frică de Dumnezeu și se simțea nevrednică de cer. Aceste temeri s-au intensificat când familia ei a acceptat doctrina millerită despre a doua venire a lui Isus în curând. Chiar și după botezul prin scufundare în Biserica Metodistă, în 1842, Ellen nu se simțea demnă de iubirea lui Dumnezeu. Credea că este\n„pierdută pentru totdeauna” (Schițe din viața mea, p. 29; vezi și p. 20-31). Măcinată de aceste gânduri sumbre, tânăra Ellen a avut două vise care au început să-i schimbe percepția despre Dumnezeu. Însă abia după ce l-a întâlnit pe Levi Stockman, un predicator metodist, a înțeles și a simțit dragostea și harul lui Dumnezeu. „De acum, credința pusese stă-pânire pe inima mea”, a scris ea mai târziu. „Simțeam o iubire nespus de mare față de Dumnezeu și aveam din partea Duhului Sfânt dovada că păcatele îmi erau iertate. Ideile mele despre Dumnezeu s-au schimbat. Acum Îl înțelegeam ca pe un părinte duios și bun și nu ca pe un tiran care îi obligă pe oameni la o ascultare oarbă. Inima îmi tresălta într-o iubire profundă și arzătoare față de El” (Schițe din viața mea, p. 39).\nÎn același timp, Ellen Harmon [White] a înțeles și doctrina privind starea morților și a ajuns treptat să înțeleagă că nu există iad care arde veșnic. Noua ei înțelegere despre Dumnezeu și iubirea Sa i-a schimbat complet atitudinea. Așa cum vom învăța în fiecare vineri în săptămânile care urmează, Ellen White s-a îndrăgostit profund de Domnul Isus și I-a slujit pentru tot restul vieții ei.",
+                "preguntaDiaria1": "",
+                "preguntaDiaria2": "",
+                "preguntaDiaria3": "",
+                "preguntaDiaria4": "",
+                "preguntaDiaria5": ""
+            },
+            "textos_biblicos": {
+                "textoDomingo2": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoDomingo3": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoDomingo4": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoLunes2": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoLunes3": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoLunes4": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoMartes2": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoMartes3": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoMiercoles2": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoMiercoles3": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoJueves1": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoJueves2": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoJueves3": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoJueves4": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoJueves5": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                },
+                "textoJueves6": {
+                    "libro": "",
+                    "capitulo": "",
+                    "rango": "",
+                    "texto": ""
+                }
+            },
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 6,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 6
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Chemarea la rolul de profet",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "8 Am auzit glasul Domnului întrebând: „Pe cine să trimit şi cine va merge pentru Noi?” Eu am răspuns: „Iată-mă, trimite-mă!”",
+                "referencia": "Isaia 6:8",
+                "tituloDomingo": "Avraam, apărătorul legământului",
+                "tituloLunes": "Mesajul lui Ilie",
+                "tituloMartes": "Isaia, profetul evangheliei",
+                "tituloMiercoles": "Daniel, văzătorul credincios",
+                "tituloJueves": "Ioan botezătorul pregătește un popor",
+                "tituloViernes": "Chemată la o lucrare profetică",
+                "textoSabado1": "Profeții au jucat adesea roluri esențiale în istoria poporului lui Dumnezeu. Uneori se aflau în centrul atenției, având roluri importante, chiar cruci-ale în viața comunității. Dar a fi profet era o chemare dificilă. Viața lor adesea nu era ușoară, ci plină de durere, de respingere, de neînțelegere și frustrare. Deseori profeții nu și-au acceptat ușor chemarea la slujirea profetică. Și nu e de mirare. Mulți s-au confruntat cu o opoziție cruntă din partea celor care ar fi trebuit să le primească mesajele. Unii au fost ignorați, ridiculizați, bătuți sau întemnițați. Alții au fost uciși cu pietre sau vânați ca niște animale sălbatice. Mai mulți au fost martirizați.\nAstăzi, într-o generație inundată de violență, de lăcomie, de imorali-tate, exploatare și de tot felul de influențe satanice, vocea profetică este adesea respinsă sau pur și simplu ignorată. Suntem chemați să luăm aminte la vocea profeților lui Dumnezeu și să fim mesageri ai speranței oferite prin profeți. Săptămâna trecută am învățat că, după cădere, în Eden, Dumnezeu a acționat pentru restabilirea comunicării cu oame-nii. Săptămâna aceasta vom examina câteva situații monumentale din istorie în care Dumnezeu a chemat profeți pentru a-Și readuce poporul în armonie cu mesajele Sale pentru o lume căzută.",
+                "textoDomingo1": "Din Geneza până la Apocalipsa, Dumnezeu a avut o rămășiță credin-cioasă care a acceptat chemarea la ascultare ca răspuns la harul Său (vezi Ieremia 31:7,31-34). De exemplu, la ani după risipirea de la Babel, Dumnezeu l-a ales pe Avram (mai târziu Avraam) pentru a fi un exemplu de credință în cadrul legământului, nu doar pentru familia lui, ci pen-tru toate generațiile viitoare. Înconjurat de apostazie, Avram s-a dovedit fidel chemării divine (vezi Geneza 12:1-9). Dumnezeu i-a comunicat ter-menii legământului și i-a arătat cum avea să fie realizată salvarea ome-nirii prin jertfa lui Hristos (Geneza 15:6-17). Pentru a i se testa credința și a se ilustra jertfa viitoare a Fiului lui Dumnezeu, Avraam a fost che-mat să-l aducă jertfă pe Isaac, fiul său (Geneza 22:1-17). Ce încercare chinuitoare pentru tatăl credincioșilor! Gândește-te la toate motivele pe care Avraam le-ar fi putut invoca pentru a ignora porunca explicită a lui Dumnezeu! Totuși el a ascultat cu credincioșie. Dumnezeu l-a împiedi-cat pe Avraam să-l omoare pe Isaac și i-a dat un berbec în loc.\nNu toți profeții au fost chemați să anunțe o distrugere iminentă. Toți au fost chemați însă să readucă poporul la credincioșie și adesea să avertizeze în privința apostaziei, a asupririi celor nevoiași și în privința călcării legământului. Mai presus de toate însă, profeții trebuiau să facă cunoscută promisiunea salvării prin Mesia. Mărturia durabilă a profeților biblici și a Duhului lui Dumnezeu în era noastră postapos-tolică ne cheamă să-i avertizăm pe alții cu privire la criza iminentă a lumii. Totuși miezul acestei avertizări este vestea bună a răscumpărării pentru poporul credincios al Domnului Isus, cei care au rămas într-o relație de legământ cu El (Apocalipsa 12:17).",
+                "preguntaDomingo1": "Studiază Geneza 15:6; Galateni 3:6-9 și Evrei 11:8! Ce anume din viața și ca-racterul lui Avraam l-a calificat pentru slujirea lui Dumnezeu, chiar dacă era, evident, un om cu defecte?",
+                "textoDomingo5": "Asemenea păgânismului și idolatriei din vremea lui Avraam, astăzi multe dintre ideologiile concurente ale lumii urmăresc să elimine sau să marginalizeze creștinismul. La polul opus față de cultura dominantă, poporul lui Dumnezeu actual este chemat să reflecte fidel chipul Său în interacțiunile zilnice, inclusiv prin proclamarea mesajelor celor trei îngeri (Apocalipsa 14:6-12).",
+                "conclusionDomingo": "Citește Geneza 15:6! Cum vezi perspectiva Evangheliei exprimată cu putere în acest text? Ce speranță găsești tu însuți în el?",
+                "preguntaLunes1": "Ce aflăm din 1 Regi 18:19-39 despre cum funcționează slujirea profetică?",
+                "textoLunes2": "Chemarea lui Ilie și felul său de a vorbi reflectau rolul lui de mesager al lui Dumnezeu. Pentru a opri apostazia, Dumnezeu l-a trimis pe Ilie la regele Ahab să anunțe o secetă de mai mulți ani, prin intermediul căreia Dumnezeu voia să-Și întoarcă poporul de la idolatrie la ascultare. Regele și țara l-au învinuit pe Ilie pentru suferința lor și căutau să îl omoare. Pe muntele Carmel, Ilie s-a confruntat cu profeții lui Baal și ai Astarteei, făcând un apel plin de Duhul Sfânt ca poporul să renunțe la dumnezeii falși și să se întoarcă la Domnul. Poporul știa că din cauza propriilor alegeri ajunsese la apostazie națională și era acum gata să-L accepte din nou pe Dumnezeul lui Ilie, care Se dovedise superior dum-nezeilor falși, în realitate inexistenți.\nChiar înainte de a doua venire a lui Hristos, Dumnezeu îi poruncește bisericii Sale să proclame din nou mesajul lui Ilie, ca oamenii să renunțe la „idolii” lor și să fie gata de marea zi a Domnului. Dumnezeu continuă să comunice cu poporul Său prin mijloacele alese de El. Cuvântul Său și darul profeției oferă mustrare, avertizare, sfat și încurajare. „Cea mai mare şi mai urgentă dintre toate nevoile noastre este renaşterea ade-văratei evlavii printre noi. Căutarea acesteia ar trebui să fie prioritatea noastră. Este necesar un efort stăruitor pentru a obţine binecuvântarea Domnului, nu pentru că Dumnezeu nu este dornic să Îşi reverse bine-cuvântarea asupra noastră, ci pentru că noi nu suntem pregătiţi să o primim” (Ellen G. White, Solii alese, vol. 1, p. 121).",
+                "preguntaLunes2": "Conform Maleahi 4:5,6, ce impact are mesajul lui Ilie asupra familiilor celor care Îl urmează pe Dumnezeu?",
+                "textoLunes4": "Adevărata redeșteptare începe în inimă și în familie, care este pia-tra de temelie a bisericii și o componentă indispensabilă a comunității. Redeșteptarea de acasă răspândește o dragoste cerească în biserică, în comunitate și în țară. Acesta este scopul lui Dumnezeu pentru familia creștină. Revirimentul îi motivează pe copiii lui Dumnezeu în direcția misiunii.",
+                "conclusionLunes": "Ce fel de idoli, dacă există, se găsesc astăzi în casele, în inimile și în bisericile noastre?",
+                "textoMartes1": "Isaia, unul dintre marii profeți ai Vechiului Testament, a fost che-mat la slujire profetică direct de Dumnezeu (vezi Isaia 6:1-8). Copleșit de sfințenia și de măreția lui Dumnezeu, Isaia și-a dat seama de nevred-nicia lui. În acel moment, un serafim a zburat la Isaia cu un cărbune aprins de pe altarul ceresc și i-a „curățit” păcatele. Citește în Isaia 6:8 întrebarea lui Dumnezeu și răspunsul lui Isaia! Așa ar trebui să răspun-dem și noi azi. Chemarea lui Isaia a venit într-un moment de cotitură din istoria lui Israel. În ciuda eșecurilor, avertizarea poporului și a con-ducătorilor cu privire la păcate era foarte importantă. Profețiile lui Isaia sunt pasaje esențiale din Scriptură, exprimând o înțelegere profundă a naturii lui Dumnezeu, a naturii omului și a planului de mântuire. Profeția cea mai elocventă nu doar despre moartea Domnului Isus, ci și despre ce a realizat ea pentru lume se găsește în Isaia 53.",
+                "preguntaMartes1": "Cum ne este dezvăluită moartea lui Hristos pentru noi în profeția vibrantă din Isaia 53, scrisă cu peste jumătate de mileniu înainte de cruce? Ce ar tre-bui să ne învețe această profeție despre darul profetic?",
+                "textoMartes3": "Profețiile lui Isaia au prevestit scopul și misiunea lui Mesia (Isaia 53:3-5), explicând de ce Hristos a fost „ca un miel pe care-l duci la măce-lărie” (Isaia 53:7) și cum jertfa Sa ispășitoare i-a salvat pe oameni din păcate. Aspectul înlocuitor al morții lui Hristos este redat explicit, ară-tând fundamentul ispășirii făcute în numele întregii omeniri. Citește Isaia 53:6! Aici apare natura universală a păcatului, precum și natura universală a crucii, soluția la păcat. Acest capitol, poate mai mult decât altele din Vechiul și din Noul Testament, prezintă planul de salvare în termeni foarte clari, lipsiți de ambiguitate.\nChemarea profetică a lui Isaia nu a fost ușoară. Oamenii au consi-derat absurde previziunile lui sumbre despre distrugerea lor, așa cum fac mulți și astăzi când sunt avertizați despre consecințele păcatului (Romani 6:23). Vocea profetică a lui Isaia pentru vremea sa și pentru vremea noastră este clară (vezi Isaia 2:4; 5:20). Refuzul de a face dreptate și reformă a dus la distrugerea Ierusalimului. Același păcat va marca dis-trugerea locuitorilor răi ai pământului atunci când Hristos Se va întoarce.",
+                "conclusionMartes": "Subliniază în Isaia 53 tot ce face Domnul Isus pentru noi! Ce mare speranță poți găsi în ceea ce a transmis profetul despre realizările morții lui Hristos pentru noi?",
+                "textoMiercoles1": "Majoritatea creștinilor cunosc istoria lui Daniel, care a rămas fidel principiilor de sănătate învățate din copilărie, fiind un model de cre-dincioșie (Daniel 1:8). A refuzat delicatesele regale și a insistat să mănânce doar alimente vegetale și să bea doar apă (Daniel 1:12-16). Acesta a fost un test mic în comparație cu ce avea să urmeze, de exemplu în Daniel 6, când credincioșia i-ar fi putut aduce cu ușurință moartea.",
+                "preguntaMiercoles1": "Ce ne spun Daniel 2:46-48; 4:18; 5:13,14 și 6:25-27 despre ce fel de martor a fost Daniel pentru păgânii din jurul lui?",
+                "textoMiercoles6": "Oricât de diferite, toate aceste mărturii ale păgânilor despre puterea Dumnezeului lui Daniel dezvăluie un principiu crucial: prin viața noas-tră, prin credincioșia noastră și prin puterea lui Dumnezeu care lucrează în noi și prin noi, alții pot și ar trebui să afle despre Dumnezeul cerului și despre faptul că El este „Dumnezeul dumnezeilor și Domnul împăraților”. În plus, pentru că tema recurentă a profețiilor lui Daniel este judecata, care culminează cu a doua venire a lui Hristos (victoria supremă a lui Dumnezeu), sensul numelui Daniel – „Dumnezeu este Judecătorul meu” – i se potrivește perfect. Scrierile lui merită studiate meticulos, fiind rele-vante și astăzi. Profețiile lui ne reamintesc să rămânem vigilenți și să păzim poruncile lui Dumnezeu, chiar și în lucrurile „mici” ale vieții.\nTotodată, Daniel a prezis ridicarea și căderea națiunilor și conse-cințele neascultării lor față de Dumnezeu. Prin viziunile sale el a des-coperit planul divin și victoria finală a împărăției lui Dumnezeu (Daniel 7:13,14). De pildă, în capitolul 2, scris cu 500 de ani înainte de Hristos, Daniel a descris fidel ridicarea și prăbușirea celor patru mari imperii, ajungând până în vremea noastră (cea a picioarelor și a degetelor sta-tuii), cu referire clară la statele Europei moderne, care „se vor amesteca prin legături omeneşti de căsătorie, dar nu vor fi lipiţi unul de altul, după cum fierul nu se poate uni cu lutul” (Daniel 2:43). Astfel, în ciuda căsătoriilor între rude și a tuturor încercărilor de unificare, continentul a rămas alcătuit din națiuni distincte, cu legi, obiceiuri și tradiții pro-prii. În timp ce niciun serviciu de informații nu a prevăzut căderea Uni-unii Sovietice nici măcar cu câțiva ani înainte, profeția din Daniel 12 ne oferă motive întemeiate să avem încredere în profeții lui Dumnezeu.",
+                "conclusionMiercoles": "Ce ne spune succesiunea imperiilor din Daniel 2 despre cât de demnă de în-credere este profeția care anunță venirea împărăției veșnice a lui Dumnezeu (Daniel 2:44)?",
+                "preguntaJueves1": "Care a fost scopul lucrării lui Ioan Botezătorul, așa cum ne este prezentat în Marcu 1:2-5?",
+                "textoJueves2": "Venirea lui Ioan Botezătorul a fost împlinirea profeției lui Isaia (40:3). Viața lui Ioan a fost marcată de credincioșie față de Dumnezeu. Satana se temea că își va pierde stăpânirea asupra omenirii după ce a auzit gla-sul lui Ioan în pustie (vezi Ellen G. White, Hristos, Lumina lumii/Viața lui Iisus, p. 224). Răutatea ascultătorilor lui Ioan era demascată într-un mod care îl făcea pe Satana să tremure. Influența lui Satana asupra poporului Israel era amenințată. El a încercat fără succes să-l abată în repetate rânduri pe Botezător de la stilul său de viață credincios și de la încrede-rea sa în Mesia.",
+                "preguntaJueves2": "Cum a întărit Domnul Isus, în Matei 11:1-6, credința lui Ioan în timp ce acesta se afla în închisoare?",
+                "textoJueves4": "Satana nu a reușit să-L ispitească pe Domnul Isus să păcătuiască, iar înfrângerea sa în pustie l-a înfuriat. Atunci și-a schimbat tacticile, făcând ca Ioan, vărul lui Isus, să fie închis. Întemnițarea lui Ioan L-a durut pe Isus, acesta fiind modul lui Satana de a-l frânge pe Ioan și împovărând totodată inima Mântuitorului. Dar Ioan a primit încurajare de la Domnul Isus. Și, în ciuda condițiilor sale cumplite și fără a înțelege de ce era în închisoare dacă Domnul Isus era atât de puternic, Ioan a rămas credincios, până la moarte.\nAsemenea profeților din vechime, și noi suntem chemați să pro-clamăm un mesaj de pocăință și credință și deplinătatea neprihănirii lui Hristos (Apocalipsa 14:6-12). Așa cum a făcut cu Ioan Botezătorul, Satana ne poate face să ne îndoim de misiunea lui Dumnezeu pentru viața noastră. Nu ne putem descuraja dacă ne amintim că Dumnezeu ne călăuzește viața, mai ales atunci când nu ne merge bine, cum a fost cazul lui Ioan, care a fost întemnițat și apoi ucis prin acțiunile unei femei rele și ale unui bărbat slab de caracter. Orice ne-ar face oamenii, putem veni la Dumnezeu prin credință, iar El ne va răspunde. Ne-a promis putere pentru a împlini voia Sa (Faptele 1:8).\nÎn lumea postcreștină și necreștină, este imperativ să fim martori credincioși pentru Hristos, indiferent de circumstanțe.",
+                "conclusionJueves": "Te-ai aflat în vreo situație negativă, ca Ioan în închisoare, în care pur și simplu nu înțelegeai de ce te afli? Cum ți-ai menținut credința și încrederea în Dumnezeu?",
+                "textoViernes1": "Dumnezeu cheamă profeți în momente precise, cu scopuri speci-ale și cu mesaje necesare perioadelor respective. Adventiștii cred că Ellen White a fost o astfel de persoană, care a demonstrat o manifes-tare modernă a darului profetic, funcționând într-un mod asemănător unui profet necanonic. Ellen Harmon [White] a primit prima chemare în decembrie 1844 la câteva săptămâni după ce milleriții așteptaseră ca Domnul Isus să revină, pe baza profeției din Daniel 8:14. Deși William Miller nu a stabilit niciodată o dată exactă, adepții lui au ajuns la data de 22 octombrie 1844 pe baza calculului biblic privind Ziua Ispășirii drept data la care Hristos urma să revină pe pământ. Această convingere a trezit o așteptare extraordinară la zeci de mii de oameni din America de Nord și din alte regiuni ale lumii. Și Miller a fost cuprins de același entuziasm odată cu aparenta apropiere a revenirii Mântuitorului.\nÎnsă Hristos nu a revenit, iar milleriții au trăit unul dintre cele mai devastatoare evenimente din istorie: Marea Dezamăgire. Acesta este contextul în care Dumnezeu i-a dat lui Ellen Harmon [White] prima viziune. Mesajul principal a fost acela de a o încuraja atât pe ea, cât și pe credincioșii dezamăgiți, cum că Dumnezeu încă era cu ei, în ciuda interpretării lor greșite. Viziunea indica o cale care pornea de pe acest pământ și ducea spre Ierusalimul ceresc. Pe această cale se aflau credincioși așteptători ai revenirii care se îndreptau spre Cetatea Sfântă, iar „dacă își țineau ochii ațintiți asupra lui Isus, care era chiar înaintea lor, conducându-i spre cetate, erau în siguranță” (Ellen G. White, Spiri-tual Gifts, vol. 2, p. 31).\nAceastă viziune a fost o veste bună. Dumnezeu începea să creeze o mișcare nouă din confuzia dezamăgirii. Domnul Isus încă era cu ei. El avea să revină și continua să-i conducă pe calea salvării. Tot ce aveau ei de făcut era să-și țină ochii „ațintiți” asupra Lui. Aveau motive înteme-iate să nu-și piardă speranța, în ciuda atâtor frământări și dezamăgiri. Astfel, Ellen G. Harmon [White], o adolescentă de 17 ani, a fost chemată la slujire profetică. Drumul ei nu a fost unul ușor, mai ales la început. Deși treptat acest dar a fost acceptat și considerat autentic, Ellen White se temea să fie mesagerul lui Dumnezeu. Lucrarea de profet nu a fost niciodată ușoară sau prestigioasă.\nSăptămâna viitoare vom privi mai atent la lucrarea specială și la dificultățile cu care s-au confruntat profeții Vechiului Testament, unele dintre acestea regăsindu-se și în viața și slujirea lui Ellen White.",
+                "preguntaDiaria1": "",
+                "preguntaDiaria2": "",
+                "preguntaDiaria3": "",
+                "preguntaDiaria4": "",
+                "preguntaDiaria5": ""
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 5,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 4
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Profeții din Vechiul Testament",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "20 A doua zi, au pornit dis-de-dimineaţă spre pustia Tecoa. La plecarea lor, Iosafat a venit şi a zis: „Ascultaţi-mă, Iuda şi locuitorii Ierusalimului! Încredeţi-vă în Domnul Dumnezeul vostru şi veţi fi întăriţi; încredeţi-vă în prorocii Lui, şi veţi izbuti.”",
+                "referencia": "2 Cronici 20:20",
+                "tituloDomingo": "Natura umană a profeților",
+                "tituloLunes": "Semnele profeților autentici",
+                "tituloMartes": "Rolul profeților",
+                "tituloMiercoles": "Profetesele",
+                "tituloJueves": "Profeții falși",
+                "tituloViernes": "Nu perfectă, dar dispusă",
+                "textoSabado1": "Sistemul de Poziționare Globală (GPS) îi ajută pe călători să știe unde se află, încotro se îndreaptă și chiar îi avertizează cu privire la pericole. Și călătorii spirituali, aflați în drumul lor spre cer, au nevoie de îndru-mare acum și în viitor din partea unui „sistem de poziționare” ceresc. Un mod în care Dumnezeu a asigurat acest lucru în trecut a fost slujirea profeților din Vechiul Testament. În relatările, sfaturile, profețiile, poe-ziile și cântările lor descoperim multe despre zecile de profeți care au transmis mesaje din partea lui Dumnezeu.\nÎn această săptămână explorăm descrierile profeților din Vechiul Testament, care ne ajută să înțelegem darul profeției manifestat de unii dintre acești slujitori ai lui Dumnezeu. Vom vedea că aceștia erau oameni asemenea nouă, adică ființe umane fragile, supuse fricii, mâniei și des-curajării. Viața lor nu a fost ușoară, ci plină de greutăți, așa cum este pentru noi toți. Ce putem învăța așadar privind la câțiva dintre acești slujitori ai lui Dumnezeu, chemați într-un mod special?",
+                "textoDomingo1": "Așa cum am văzut săptămâna trecută, Domnul l-a folosit pe profetul Ilie pentru a face o lucrare extraordinară în Israel, în ciuda opoziției înverșunate. Ceea ce realizase Domnul prin el fusese incredibil. Totuși ce s-a întâmplat după aceea?",
+                "preguntaDomingo1": "Cum îl prezintă Iacov pe profetul Ilie în Iacov 5:17,18? Ce crezi că înseamnă faptul că „Ilie era un om supus acelorași slăbiciuni ca și noi”?",
+                "textoDomingo3": "Ilie a avut un succes răsunător pe muntele Carmel (1 Regi 18). Dum-nezeu lucrase într-un mod impresionant prin el, având loc una dintre cele mai uluitoare minuni descrise în istoria Vechiului Testament: ca urmare a cuvintelor rostite de Ilie, efectiv s-a coborât foc din cer (1 Regi 18:38). Era de așteptat ca acest om al lui Dumnezeu să fie extrem de fericit după un asemenea eveniment.",
+                "preguntaDomingo2": "Ce ne spune 1 Regi 19:1-16 despre starea emoțională a profetului lui Dum-nezeu?",
+                "textoDomingo5": "„Destul! Acum, Doamne, ia-mi sufletul, căci nu sunt mai bun decât părinţii mei” (1 Regi 19:4). Pare un om suferind de o formă de depresie. De ce? Cu siguranță, cele întâmplate pe muntele Carmel nu erau ușor de gestionat. Totuși aici este vorba și de altceva.\nPoate că principalul indiciu se găsește în cuvintele lui: „Am fost plin de râvnă pentru Domnul Dumnezeul oştirilor, căci copiii lui Israel au părăsit legământul Tău, au sfărâmat altarele Tale şi au ucis cu sabia pe prorocii Tăi; am rămas numai eu singur, şi caută să-mi ia viaţa!” (1 Regi 19:10). Pare că Ilie deplânge niște presupuse eșecuri personale în slujire. Apostazia persista în ciuda celor mai bune eforturi ale lui, de parcă numai el ar fi putut opri acel val. Indiferent de explicație, putem vedea aici umanitatea și fragilitatea acestui om al lui Dumnezeu. Cu alte cuvinte, „Ilie era un om supus acelorași slăbiciuni ca și noi”.",
+                "conclusionDomingo": "De ce uneori am putea ajunge ușor la impresia că „eșuăm” în propria viață sau în strădaniile noastre? Ce promisiuni biblice poți cere să se împlinească, pentru a depăși descurajarea?",
+                "textoLunes1": "În istoria timpurie a lui Israel se găsesc dovezi că existau falși profeți (Deuteronomul 18:20). Dar Dumnezeu nu Și-a lăsat poporul fără îndru-mare cu privire la semnele adevăraților Săi profeți. Ca primitori ai revelației și inspirației divine, adevărații profeți au transmis cu fideli-tate, exactitate și onestitate mesajele lui Dumnezeu, chiar dacă uneori acest lucru îi făcea indezirabili în ochii celor aflați la putere.",
+                "preguntaLunes1": "Ce ne spune 1 Împărați 22:1-14 despre modul în care acționează profeții credincioși?",
+                "textoLunes3": "Faptul că un rege afirmă despre un profet: „Îl urăsc, căci nu-mi pro-roceşte nimic bun, nu prorocește decât rău” (1 Regi 22:8) spune multe despre respectivul rege, dar și mai multe despre profet. Acesta din urmă nu se temea, evident, să spună adevărul, nici măcar în fața rege-lui – ceea ce, în cel mai bun caz, nu era tocmai o modalitate de a câștiga favoarea regală.\nMica a înfruntat de unul singur 400 de profeți falși, prezentând ade-vărul care îi fusese descoperit. Presat să modifice mesajele negative venite de la Domnul, pentru a-i face pe plac regelui nelegiuit Ahab și soției sale, Izabela (1 Regi 22:13,14), Mica a prezentat adevărul lui Dum-nezeu, indiferent de modul în care urma să fie primit.",
+                "preguntaLunes2": "Ce ne spune 1 Samuel 9:3-14 despre felul în care erau văzuți profeții cre-dincioși ai lui Dumnezeu?",
+                "textoLunes5": "Există numeroase exemple în Biblie despre calitatea vieții trăite de profeți. În acest caz, Saul a fost trimis de tatăl său, Chis, să caute niște măgărițe pierdute. Slujitorul care îl însoțea pe Saul i-a sugerat să nu abandoneze căutarea, deoarece „în cetatea aceasta se află un om al lui Dumnezeu, un om respectat” (1 Samuel 9:6, NTR). Descrierea făcută aici profetului Samuel ilustrează calitățile așteptate de la profeții lui Dumnezeu. Despre profeții adevărați din Scriptură se afirmă că erau\n„oameni ai lui Dumnezeu”, aleși în parte pentru a-I reflecta caracte-rul. În același timp, faptul că unii dintre „oamenii lui Dumnezeu” sunt profeți nu înseamnă că sunt ființe umane fără cusur.",
+                "conclusionLunes": "Cunoști pe cineva, chiar și dintre cei mai respectați „oameni ai lui Dumne-zeu”, care să fi fost fără greșeală?",
+                "preguntaMartes1": "Care era, conform 1 Samuel 8:4-22 și Leviticul 8:10-13, rolul profeților în ra-port cu regii și preoții?",
+                "textoMartes3": "Profeții interacționau cu regii în situații și plăcute, și neplăcute. Când a cerut un rege (1 Samuel 8:4-22), poporul Israel a exemplificat pericolul cu care s-a confruntat poporul lui Dumnezeu în fiecare epocă: dorința de a fi ca cei din jur. Israeliții nu aveau nicio idee despre consecințele acestei cereri, deși fuseseră avertizați de Dumnezeu prin profetul Său (1 Samuel 8:11-18). La dorința lor și în ciuda avertizării lui, Samuel l-a uns curând pe primul rege al lui Israel, Saul.\nCărțile 1 și 2 Împărați (Regi), precum și 1 și 2 Cronici consemnează tipul și calitatea domniei regilor lui Israel și ai lui Iuda. Istoria sacră arată că regii care au făcut rău au fost mult mai numeroși decât cei care au făcut bine înaintea lui Dumnezeu. Una dintre funcțiile centrale ale profeților era să-i ajute pe regii necredincioși să se întoarcă la asculta-rea de legea lui Dumnezeu. Drept urmare, acești profeți s-au confruntat cu amenințări, unii având chiar de suferit, inclusiv moartea, din partea regilor care au îndepărtat poporul lui Dumnezeu de El (1 Regi 18:4-19; 2 Cronici 24:20-22).\nProfeții interacționau și cu preoții. Moise, profet al lui Dumnezeu, i-a uns pe Aaron și pe fiii acestuia ca primii preoți ai poporului Israel (Leviticul 8:10-13). Au existat momente când preoții au primit cuvinte de mustrare din partea lui Dumnezeu prin profeți (Osea 6:9; Maleahi 2:1-3). Un exemplu grăitor în acest sens este întreaga casă a lui Eli, care a fost trasă la răspundere pentru practicile ei corupte (1 Samuel 2:27-36). Au fost mustrări foarte aspre la adresa corupției generalizate din rândul celor care primiseră privilegii.\nProfeții erau și învățători (2 Cronici 34), prezentând mesaje de la Dumnezeu preoților, regilor și poporului (Ieremia 5:31; Ezechiel 22:26). De asemenea, ei s-au adresat și popoarelor vecine, prezentându-le pla-nul divin pentru ele – o temă repetată des în mesajele profeților vete-rotestamentari (Isaia 60:1-3; 62:1,2). De la profeți se aștepta nu doar să transmită fidel mesajele divine încredințate, ci uneori li s-a cerut și să le scrie și să le păstreze (2 Cronici 13:22). Deși marcați de trăsăturile lor omenești (și de limitările condiției umane), profeții au fost femei și bărbați ai rugăciunii, ai Cuvântului și ai slujirii față de Dumnezeu și poporul Său (Ieremia 42:4; 2 Regi 22:15-17).",
+                "preguntaMiercoles1": "Ce ne învață Exodul 15:20; Judecătorii 4:4; 2 Împărați 22:14 și Neemia 6:14 despre rolul profetic?",
+                "textoMiercoles5": "Există dovezi numeroase în Scriptură că Dumnezeu a chemat femei să fie profetese. (Vezi folosirea termenului ebraic nevi’ah [Exodul 15:20] și a termenului grecesc prophētis [Luca 2:36].) În Mica 6:4, Maria este menționată alături de Moise și de Aaron printre cei trimiși la popor. Ea este prezentată ca o profetesă care a cântat un imn de biruință atunci când israeliții au trecut Marea Roșie (Exodul 15:20,21). Totuși această profetesă, asemenea omologilor ei bărbați, nu a fost fără greșeală, așa cum o arată atitudinea ei nedemnă față de Moise și față de soția lui, fapte pentru care profetesa a fost pedepsită corespunzător (vezi Numeri 12:1-10).\nDebora a fost o altă femeie profet, care a slujit ca judecătoare în Israel (Judecătorii 4:1-4). De fapt, există dovezi clare că Debora (4:4) a primit revelație de la Dumnezeu (4:4-9,14-22). Imnul ei de biruință (5:2-31) este o recunoaștere a intervenției lui Dumnezeu și a avut o semnificație teo-logică profundă pentru națiune la acel moment din istorie.",
+                "preguntaMiercoles2": "De ce au mers la Hulda oamenii regelui Iosia, în 2 Regi 22:11-14? Ce ar trebui să ne spună acest lucru despre rolul ei important în popor?",
+                "textoMiercoles7": "„Prorocița” Hulda a fost consultată de cei mai de seamă oameni din consiliul regelui Iosia (2 Regi 22:14; 2 Cronici 34:22), după ce i-au citit regelui cuvintele „cărții legii” (care se consideră a fi cartea Deuterono-mul; vezi 2 Regi 22:8), iar regele, ca reacție, „și-a sfâșiat hainele” (2 Regi 22:11). Era evident o chestiune extrem de serioasă, iar regele a tratat-o ca atare, motiv pentru care oamenii lui au mers direct la Hulda. Ea pri-mise un mesaj de la Dumnezeu cu privire la judecata iminentă asupra lui Iuda. Reformele lui Iosia au fost rezultatul mesajelor profetice ale Huldei și au abătut judecata lui Dumnezeu de la poporul Său.",
+                "conclusionMiercoles": "Bărbații și femeile profeți, deși chemați de Dumnezeu, erau și ei păcătoși care aveau nevoie de har. Ce speranță îți insuflă istoriile lor de viață?",
+                "textoJueves1": "Indiferent ce face Dumnezeu, Satana realizează imitații. La fel se întâmplă și cu profeții. Poporul Israel s-a confruntat atât cu profeți reali, cât și cu profeți falși. Cheia era să faci diferența între ei.",
+                "preguntaJueves1": "Ce se întâmplă în Ieremia 14:1-15 și cum îi privea Domnul pe cei care rosteau falsități ca „proroci” în numele Său?",
+                "textoJueves3": "Dumnezeu i-a dat lui Ieremia un mesaj despre judecată pentru Iuda, o judecată care urma să vină sub forma sabiei (război), a foametei și a ciumei. Profeții falși din acea vreme au contrazis mesajul lui Ieremia, care s-a referit la ei în termeni foarte clari: „Dar Domnul mi-a răspuns:\n«Prorocii lor prorocesc minciuni în Numele Meu; Eu nu i-am trimis, nu le-am dat poruncă şi nu le-am vorbit, ci ei vă prorocesc nişte vedenii mincinoase, prorociri deşarte, înşelătorii şi închipuiri scoase din inima lor»” (Ieremia 14:14).\nFalșii profeți sunt corupți deoarece sursa pretențiilor lor profetice sunt adesea „dumnezeii” falși cărora le slujesc (Ieremia 23:13,14). Dum-nezeu avertizează: „Eu nu i-am trimis, nu le-am dat poruncă şi nu le-am vorbit” (v. 14). Ei prorocesc „înșelătoriile inimii lor” (Ieremia 23:26). Ezechiel a fost instruit să prorocească împotriva profeților care „proro-cesc după gustul inimii lor” (Ezechiel 13:2).\nProfeții imitatori urmează adesea opiniile populare, cum a fost cazul în 1 Regi 22, când 400 de „proroci” s-au strâns la porunca regelui Ahab (1 Regi 22:6). Într-un glas, ei l-au sfătuit pe rege să pornească la luptă împotriva Ramotului din Galaad. Ahab s-a sfătuit cu Iosafat, regele lui Iuda, după ce amândoi au ascultat sfatul profetic al profeților Astarteei. Iosafat l-a îndemnat pe Ahab să-l consulte pe profetul Mica pentru a vedea dacă trebuie sau nu să meargă la război. „Solul care se dusese să cheme pe Mica i-a vorbit aşa: «Iată că prorocii, într-un glas, prorocesc bine împăratului; să fie dar şi cuvântul tău ca al fiecăruia din ei! Ves-teşte-i bine!»” (1 Regi 22:13).\nPresiunea pe care a simțit-o Mica să mintă era probabil aceeași cu cea resimțită de așa-zișii profeți ai Astarteei, însă Mica nu a urmat această opinie populară. În schimb, el a așteptat ca Dumnezeu să-i spună ce să rostească (1 Regi 22:14).",
+                "conclusionJueves": "Profet sau nu, întotdeauna este ușor să urmezi ceea ce este popular. Având în vedere cât de viciată poate fi cultura umană în general, de ce niciodată aceasta nu este o idee bună?",
+                "textoViernes1": "Viața profeților din Vechiul Testament arată clar că nu a fost nicio-dată ușor să fii mesagerul lui Dumnezeu. Ellen White a trăit aceleași neliniști ca profeții biblici. Era tânără, timidă și cu o stare de sănătate precară când a primit chemarea divină. Deși o a doua viziune i-a con-firmat chemarea, Ellen Harmon [White] a rămas sceptică în privința chemării de la Dumnezeu, scriind: „După aproximativ o săptămână, Domnul mi-a dat o altă viziune și mi-a arătat încercările prin care tre-buia să trec, că trebuia să merg și să le spun altora ceea ce îmi descope-rise, că aveam să întâmpin o mare opoziție și să sufăr o adâncă neliniște sufletească. [...] Această viziune m-a tulburat nespus de mult. Sănătatea mea era precară și aveam doar 17 ani. [...] M-am rugat cu stăruință ca această povară să fie pusă asupra altcuiva, dar toată lumina pe care o primeam era: «Fă cunoscut altora ceea ce ți-am descoperit.» Nu eram împăcată cu ideea de a ieși în lume. Aveam în mod natural foarte puțină încredere. [...] Priveam cu dor spre mormânt. Moartea mi se părea de dorit în locul responsabilităților pe care trebuia să le port” (Spiritual Gifts, vol. 2, p. 35, 36).\nDupă multă rugăciune și încurajare din partea altor credincioși, a consimțit și și-a dedicat restul vieții împlinirii „voinței Lui” (Ibidem, p. 38). Avea să devină cea mai influentă voce care i s-a adresat viitoa-rei Biserici Adventiste de Ziua a Șaptea, ajungând chiar să o reprezinte. Dar Ellen Harmon [White] era om și avea propriile limitări și dificultăți fizice, provocări familiale și conflicte interpersonale. Însă, în umanita-tea ei, vedem o lecție importantă: Dumnezeu alege oameni imperfecți care sunt dispuși să-I slujească.\nSub călăuzirea Duhului Sfânt, lucrarea profetică a lui Ellen White avea să-i încurajeze pe credincioși și să-i conecteze la adevărurile Bibliei. În 1860 ea deja exercitase un rol important în formarea tinerei confesiuni adventiste și în misiunea acesteia de a proclama lumii cele trei solii îngerești. Dumnezeu avea să-i conducă pe acești credincioși să organizeze Biserica Adventistă de Ziua a Șaptea, în anul 1863. În deceni-ile următoare, vocea profetică a lui Ellen White a influențat înființarea sistemelor globale adventiste de sănătate și de educație. Totuși, cea mai importantă contribuție a lucrării ei o reprezintă scrierile, însumând aproximativ 100.000 de pagini. Scrierile inspirate ale lui Ellen White continuă să vorbească în întreaga lume și astăzi.",
+                "preguntaDiaria1": "",
+                "preguntaDiaria2": "",
+                "preguntaDiaria3": "",
+                "preguntaDiaria4": "",
+                "preguntaDiaria5": ""
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 5,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 4
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Profeții din Noul Testament",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "4 Sunt felurite daruri, dar este acelaşi Duh;\n5 sunt felurite slujbe, dar este acelaşi Domn;\n6 sunt felurite lucrări, dar este acelaşi Dumnezeu, care lucrează totul în toţi.",
+                "referencia": "1 Corinteni 12:4-6",
+                "tituloDomingo": "Domnul Isus ca profet",
+                "tituloLunes": "Apostoli și profeți",
+                "tituloMartes": "Rolul profeților din Noul Testament",
+                "tituloMiercoles": "Profetesele și tinerii asociați în lucrarea pastorală",
+                "tituloJueves": "Falșii profeți din Noul Testament",
+                "tituloViernes": "Domnul Isus și cuvântul Său",
+                "textoSabado1": "În timp ce tatăl conducea, fiul analiza mașinile care treceau, încercând să le identifice pe cele identice cu cea a tatălui său. La un moment dat, tatăl a arătat spre o mașină și a exclamat: „Uite, mașina aceea este la fel ca prima mea mașină!” Când au ajuns acasă, tatăl a făcut o comparație între prima lui mașină și mașina actuală. I-a arătat cu atenție fiului caracteristicile fiecărui vehicul, evidențiind lucrurile care erau la fel și ceea ce se schimbase. Totuși, când tatăl a comparat motoarele, totul era identic. Multe lucruri se schimbaseră, dar nu și motorul.\nDumnezeu a vorbit prin profeți în Vechiul și în Noul Testament, iar con-tinuitatea și armonia mesajelor lor se datorează faptului că Duhul Sfânt – Sursa sau „Motorul” inspirației divine – a rămas același. Duhul Sfânt îi împuternicește întotdeauna pe adevărații profeți prin darul profeției. De asemenea, El Îl așază pe Hristos în centrul mesajelor profeților, așa cum arată clar Epistola către evrei (Evrei 1:1-3). În această săptămână vom examina darul profeției în Noul Testament, analizând ce au făcut profeții, cine a avut rolul de profet, care sunt asemănările și deosebi-rile dintre profeți și apostoli și care este pericolul profeților mincinoși.",
+                "textoDomingo1": "Moise a prezis: „Domnul Dumnezeul tău îţi va ridica din mijlocul tău, dintre fraţii tăi, un proroc ca mine: să ascultaţi de el” (Deuterono-mul 18:15). Cine era acest proroc? Scriptura clarifică acest lucru: Moise se referea la Isus Însuși. „În adevăr, Moise a zis părinţilor noştri: «Dom-nul Dumnezeul vostru vă va ridica dintre fraţii voştri un proroc ca mine; pe El să-L ascultaţi în tot ce vă va spune [...]»” (Faptele apostolilor 3:22; vezi și Ioan 6:14).",
+                "preguntaDomingo1": "Conform Matei 16:13-16; Marcu 8:27-29; Luca 9:18-20, care a fost rolul profetic al Domnului Isus? Ce răspuns a primit această întrebare în vremea Domnului Isus?",
+                "textoDomingo5": "Isus, ca Hristosul, Mesia, este Cel spre care au arătat toți profeții Vechiului Testament. În Noul Testament, Isus este recunoscut ca împli-nirea profețiilor mesianice. În Luca 24:13-35, El Se prezintă ca Acela spre care indicau profețiile mesianice. De fapt, în Ioan 1:1-5, descrierea Cuvântului nu se potrivește niciunei ființe umane sau vreunui simplu profet uman. Cuvântul este identificat drept Creatorul, pentru că „toate lucrurile au fost făcute prin El; și nimic din ce a fost făcut n-a fost făcut fără El” (Ioan 1:3). Cu alte cuvinte, El a creat tot ceea ce există, adică întregul cosmos, estimat astăzi la aproximativ 93 de miliarde de ani-lumină în diametru.\nÎn fiecare „Dumnezeu a zis” din Geneza 1 Îl auzim pe Domnul Isus vorbind. Cel care a spus: „Să fie lumină!” (Geneza 1:3) este și „lumina oamenilor” (Ioan 1:4), iar prin planul de salvare (Ioan 1:4,5) El a risipit întu-nericul pământului. Cuvintele profetice ale lui Dumnezeu sunt adevărate și confirmate. Atunci când sunt ascultate, ele sunt „o lumină care strălu-ceşte într-un loc întunecos, până se va crăpa de ziuă şi va răsări luceafă-rul de dimineaţă în inimile voastre” (2 Petru 1:19). Profeția va continua să aducă lumină lumii noastre păcătoase până când Domnul Isus, „luceafă-rul de dimineaţă” și Sursa acelei lumini profetice, Își va instaura împărăția veșnică. Până atunci, prin viața, moartea și învierea Sa, Hristos ne oferă tuturor viața veșnică. Singura întrebare este dacă o vom primi sau nu.",
+                "conclusionDomingo": "Meditează la faptul că Domnul Isus, Creatorul (Ioan 1:1-3), este și Cel care a murit pe cruce pentru păcatele tale! Ce ne învață acest adevăr uimitor des-pre realitatea iubirii lui Dumnezeu pentru noi?",
+                "textoLunes1": "Noul Testament menționează lucrarea profeților și a apostolilor. Apostolii erau „mesageri” sau „trimiși” ai lui Dumnezeu, așa cum îi definește cuvântul grecesc apostolos. În evanghelii termenul „apostol” se referă la cei 12 ucenici. Restul Noului Testament susține această idee și include alte persoane care nu făceau parte dintre primii ucenicii ai lui Hristos. Pavel se numește „apostol” de 12 ori în epistolele sale. În Romani 1:1,2 el leagă chemarea sa apostolică și conținutul predicării sale de mesajul profeților din Vechiul Testament. Pavel se prezintă ca\n„apostol al neamurilor” (Romani 11:13), chemat „prin voia lui Dumne-zeu” (1 Corinteni 1:1).\nSpre deosebire de preoți, care aveau această funcție din tată în fiu, Dumnezeu numea profeți și apostoli potrivit voii Sale. Când apostolatul i-a fost pus sub semnul întrebării, Pavel și-a apărat chemarea (1 Corin-teni 9:1,2). El considera că apostolatul său se bazează pe lucrarea lui Hristos, temelia bisericii (Efeseni 2:20). Ca destinatari ai revelației lui Dumnezeu, apostolii dețin așadar același nivel de inspirație ca profeții (Efeseni 3:1-5).\nÎn 2 Petru 3:1,2 Petru face referire la profeții care au fost înainte și ale căror cuvinte au fost importante, însă acum apostolii sunt prezentați ca având aceeași autoritate. În aceste versete se face trimitere atât la vremurile Vechiului Testament, cât și la cele ale Noului Testament. Deși profeții pot părea mesagerii lui Dumnezeu din epoca Vechiului Testa-ment, iar apostolii mesagerii Lui din epoca Noului Testament, au existat și persoane care au profetizat sau au exercitat darul profetic fără a fi apostoli. Darul profeției nu a fost limitat la apostoli în vremurile Noului Testament. Și nu toți profeții au fost apostoli (Faptele apostolilor 15:32).",
+                "preguntaLunes1": "Cum funcționează apostolii și profeții în raport cu Hristos și cu biserica, po-trivit Efeseni 2:20 și 3:5?",
+                "textoLunes4": "După cum știm din Noul Testament, aproape tot ce au scris apostolii gravitează în jurul Domnului Isus. Într-un fel sau altul, viața, moartea, învierea, lucrarea Sa de Mare-Preot și revenirea Sa au constituit princi-pala lor preocupare.",
+                "conclusionLunes": "Singura consemnare oficială pe care o avem a cuvintelor apostolilor și pro-feților în legătură cu Domnul Isus, viața și lucrările Sale este Biblia. Ce îți spune aceasta despre motivul pentru care Biblia trebuie să aibă autoritate finală în privința convingerilor noastre religioase?",
+                "preguntaMartes1": "Ce ne spun 1 Corinteni 14:3; Efeseni 4:11-13 și Apocalipsa 22:6 despre rolul profeților din Noul Testament?",
+                "textoMartes4": "Versetele de mai sus, oricât de utile, nu oferă o imagine cuprinză-toare a ceea ce au făcut profeții din Noul Testament. O mare parte din ce au făcut reflectă ceea ce făcuseră și profeții din Vechiul Testament, asi-gurând astfel continuitate darului profetic. În 1 Corinteni 12:10 profeția este menționată printre alte daruri spirituale. În metafora trupului lui Hristos (1 Corinteni 12:27,28), profeții sunt menționați după apostoli, care au primit la rândul lor revelații de la Dumnezeu. Potrivit 1 Corin-teni 14:3, „cine proroceşte, dimpotrivă, vorbeşte oamenilor spre zidire, sfătuire şi mângâiere”.\nEfeseni 4:11-13 prezintă o enumerare similară de daruri spirituale, la fel ca 1 Corinteni 12. Prorocii sunt menționați alături de apostoli, evangheliști, păstori și învățători (Efeseni 4:11). Aceste persoane există\n„pentru desăvârşirea sfinţilor, în vederea lucrării de slujire, pentru zidi-rea trupului lui Hristos, până vom ajunge toţi la unirea credinţei şi a cunoştinţei Fiului lui Dumnezeu, la starea de om mare, la înălţimea sta-turii plinătăţii lui Hristos” (Efeseni 4:12,13). Așa cum se vede aici și în alte locuri, Domnul Isus este centrul mesajului lor.\nCartea Faptele apostolilor vorbește despre doi profeți, Iuda și Sila (niciunul dintre ei autor al vreunei cărți biblice), care „au îndemnat pe fraţi şi i-au întărit cu multe cuvinte” (Faptele 15:32). Deși, da, uneori tre-buie să rostească avertizări, chiar avertizări aspre, profeții rostesc – în funcție de împrejurări – și încurajări, mai ales în vremuri grele, cuvinte care au fost fără îndoială profund apreciate de cei care aveau nevoie să le audă, alături de speranța și de perspectiva pe care acestea le conțineau.\nLucrarea de încurajare este menționată în contextul prorocirii (1 Corinteni 14:31). În vremuri de necaz și persecuție, darul profeției a fost o sursă de încurajare și speranță. În Apocalipsa 22:6, Domnul Isus este prezentat ca „Domnul Dumnezeul duhurilor prorocilor”, ale cărui\n„cuvinte sunt vrednice de crezare și adevărate”. Desigur, orice provine de la slujitorii lui Dumnezeu, atunci când vorbesc în numele Lui, este de asemenea „vrednic de crezare și adevărat”.\nÎntr-o lume în care putem avea încredere în atât de puține lucruri, putem avea categoric încredere în ceea ce spun profeții Domnului, mai ales în Cuvântul Său, autoritatea noastră supremă.",
+                "preguntaMiercoles1": "Ce ne spun despre profetese Luca 2:36-38 și Faptele apostolilor 21:9?",
+                "textoMiercoles3": "În vremurile Vechiului Testament, Dumnezeu a chemat atât bărbați, cât și femei să fie mesagerii Săi. În vremurile Noului Testament, există dovezi clare ale existenței profeteselor. Ana a fost prima numită\n„prorociță” în Noul Testament. Ea este descrisă ca o persoană care „zi şi noapte slujea lui Dumnezeu cu post şi cu rugăciuni [...] şi a început să laude pe Dumnezeu şi să vorbească despre Isus” (Luca 2:37,38).\nFaptele apostolilor 21:9 afirmă că Filip avea „patru fete fecioare, care proroceau”. Istoricii Noului Testament, precum Eusebiu, au identificat texte mai târzii care menționează unde au locuit cel mai probabil și unde au fost înmormântate. Indiferent de detalii, vedem că erau femei, cel mai probabil tinere, care aveau darul profeției. Nu știm exact ce au prorocit sau care a fost amploarea slujirii lor. Un lucru însă este clar cu privire la aceste tinere cu dar profetic: niciunul dintre cuvintele lor pro-fetice nu a intrat în canonul biblic. Altfel spus, asemenea multor altora, ele au fost profeți necanonici, profeți adevărați, ale căror cuvinte sau scrieri nu au intrat în cărțile Bibliei.\nPe lângă profetese, pastori tineri au lucrat în strânsă colaborare cu apostolii. Apostolii au pregătit lideri tineri pentru slujire. Pavel, de exemplu, i se adresează lui Timotei numindu-l „adevăratul meu copil în credință” (1 Timotei 1:2; vezi și 4:12). Pavel l-a învățat pe Timotei elemen-tele de bază ale slujirii pastorale. Despre chemarea lui spune: „Porunca pe care ţi-o dau, fiule Timotei, după prorociile făcute mai înainte despre tine, este ca prin ele să te lupţi lupta cea bună” (1 Timotei 1:18).\nÎn Tit 1:4, Pavel îl prezintă pe Tit: „adevăratul meu copil în credinţa noastră, a amândurora”. Pavel i-a încredințat lui Tit sarcina de a numi conducători pentru credincioșii din Creta, o comunitate dificilă. I-a ofe-rit tânărului Tit îndrumare spirituală cu privire la modul de a aborda această responsabilitate importantă, apoi a încheiat: „Spune lucrurile acestea, sfătuieşte şi mustră cu deplină putere. Nimeni să nu te dispre-ţuiască” (Tit 2:15).",
+                "conclusionMiercoles": "Tineri, vârstnici, bărbați, femei – cu toții avem un rol de îndeplinit în lucrarea lui Dumnezeu. Care este rolul tău și cum ai putea face chiar mai mult decât atât?",
+                "preguntaJueves1": "Ce ne avertizează Domnul Isus în Matei 24:23,24? De ce ar trebui să luăm în serios acest avertisment?",
+                "textoJueves2": "Domnul Isus nu ar fi putut fi mai clar: „Căci se vor scula hristoşi min-cinoşi şi proroci mincinoşi, vor face semne mari şi minuni, până acolo încât să înşele, dacă va fi cu putinţă, chiar şi pe cei aleşi” (Matei 24:24). Înșelătoriile despre care avertizează El trebuie să fie foarte convingă-toare, dacă într-adevăr din ele vor face parte „semne mari și minuni”. Evenimentele supranaturale în sine nu sunt dovada lucrării lui Dumne-zeu, oricât de convingătoare ar putea părea. Avem dușmani supranatu-rali. Așa cum ne-a avertizat Pavel, „noi n-avem de luptat împotriva cărnii şi sângelui, ci împotriva căpeteniilor, împotriva domniilor, împotriva stăpânitorilor întunericului acestui veac, împotriva duhurilor răutăţii care sunt în locurile cereşti” (Efeseni 6:12). Iar aceste puteri lucrează prin profeți falși.\nDe fapt, falșii profeți nu sunt ceva nou. Noul Testament face referire la proroci mincinoși din vremurile Vechiului Testament (Luca 6:26). În Noul Testament, ei sunt asemănați cu „lupi răpitori”, care vin „îmbrăcați în haine de oi” (Matei 7:15), și ni se spune că „îi [vom] cunoaște după roadele lor” (Matei 7:16). Lucrarea lor principală este înșelarea (Matei 7:17-20). Isus Însuși a declarat că „Se vor scula mulţi proroci mincinoşi şi vor înşela pe mulţi” (Matei 24:11) și, „dacă va fi cu putință, chiar și pe cei aleși” (Matei 24:24; vezi și Marcu 13:22; 1 Ioan 4:1).",
+                "preguntaJueves2": "Potrivit Efeseni 6:10-18, cum ne putem proteja de orice fel de amăgire?",
+                "textoJueves4": "Trăind prin credință, îmbrăcând „platoșa neprihănirii”, fiind încinși cu „adevărul”, predându-ne Duhului Sfânt prin rugăciune și fiind ancorați în Cuvântul Său – iată căile prin care putem fi protejați de tot ceea ce altfel ne-ar duce pe căi greșite din punct de vedere spiritual și teologic!",
+                "conclusionJueves": "Ce poți face pentru a te înarma mai bine împotriva tuturor înșelăciunilor care cuprind lumea noastră?",
+                "textoViernes1": "Dumnezeu a chemat profeți în anumite momente și le-a încredințat sarcini importante. Funcția lor principală era să-i facă pe oameni să-L cunoască pe Dumnezeu și să aibă o relație fidelă cu El. La fel a fost și în cazul lui Ellen White. Lucrarea ei a avut două funcții majore: să-i conducă pe oameni la Domnul Isus și să-i îndrepte către Cuvântul Său, Biblia. Ea a avut toată viața o pasiune pentru Domnul Isus, precum și dorința să le împărtășească altora dragostea lui Dumnezeu. Faimoasa ei serie în cinci volume „Conflictul veacurilor” începe și se încheie cu cuvintele „Dumnezeu este dragoste”. În Calea către Hristos, poate cea mai cunoscută carte a ei, Ellen White a scris: „Creşterea noastră în har, bucuria noastră, capacitatea de a fi folositori – toate depind de legă-tura noastră cu Domnul Hristos. Comuniunea noastră cu El, rămâne-rea noastră în Hristos, zi de zi, oră de oră, constituie singura noastră modalitate de a creşte în har” (p. 69). În anii 1890, când lucra la Hristos, Lumina lumii/Viața lui Iisus, a scris în jurnal: „Atunci când scriu despre viața lui Hristos, sunt profund impresionată. Uit să respir așa cum ar trebui. Nu pot îndura intensitatea sentimentului care mă cuprinde când mă gândesc la ceea ce a suferit Hristos în lumea noastră” (Manuscrisul 70, 1897).\nBiblia a fost al doilea punct central al lucrării lui Ellen White. Ea își vedea scrierile ca pe o „lumină mai mică” ce îi conduce pe oameni la\n„lumina mai mare”, Biblia (Solii alese, vol. 3, p. 29). I-a încurajat întot-deauna pe oameni să meargă la Scriptură, unde Dumnezeu Își descoperă caracterul iubitor și planul de mântuire: „Îţi recomand, dragă cititorule, Cuvântul lui Dumnezeu ca regulă de credință și practică” (Ibidem, p. 30).\n„Domnul dorește să vă studiați Bibliile. El nu a dat nicio lumină supli-mentară care să ia locul Cuvântului Său. [...] Dacă este consumat și dige-rat, [Cuvântul Său] este ca sângele dătător de viață pentru suflet. Atunci faptele bune vor fi văzute ca lumină strălucind în întuneric” (Scrisoarea 130, 1901). Ellen White a mai crezut că toți aceia care pretind haina pro-fetică a lui Hristos trebuie să-i învețe pe alții „ceea ce îi învăța Hristos pe alții. Se cuprind aici cele spuse de El nu numai în persoană, ci şi prin toţi profeţii şi învăţătorii Vechiului Testament. Învăţătura omenească este exclusă” (Hristos, Lumina lumii/Viața lui Iisus, p. 826). Ellen White L-a plasat pe Domnul Isus și Scriptura în centrul experienței ei creștine. Vinerea viitoare vom explora viziunea ei asupra revelației și inspirației.",
+                "preguntaDiaria1": "",
+                "preguntaDiaria2": "",
+                "preguntaDiaria3": "",
+                "preguntaDiaria4": "",
+                "preguntaDiaria5": ""
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 4,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Revelația și inspirația",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "1 Descoperirea lui Isus Hristos, pe care I-a dat-o Dumnezeu, ca să arate robilor Săi lucrurile care au să se întâmple în curând. Şi le-a făcut-o cunoscută trimiţând prin îngerul Său la robul Său Ioan,\n2 care a mărturisit despre Cuvântul lui Dumnezeu şi despre mărturia lui Isus Hristos şi a spus tot ce a văzut.",
+                "referencia": "Apocalipsa 1:1,2",
+                "tituloDomingo": "Revelația generală și specială",
+                "tituloLunes": "Procesul inspirației",
+                "tituloMartes": "Mesajele orale",
+                "tituloMiercoles": "Mesajele scrise",
+                "tituloJueves": "Ilustrare dramatică, simboluri și parabole",
+                "tituloViernes": "Despre revelație și inspirație",
+                "textoSabado1": "Apostolul Ioan făcuse parte din cercul restrâns al celor 12 apostoli (Luca 8:51; Matei 17:1; 26:36,37). După înălțarea lui Hristos, el și-a continuat lucrarea în Ierusalim, dar, înainte de căderea cetății (anul 70 d.H.), s-a mutat la Efes pentru a supraveghea bisericile din provincia romană Asia Mică. În timpul persecuției creștine sub împăratul Domițian, aposto-lul a fost exilat pe Patmos, o insulă din Marea Egee. Aici Ioan a primit mesaje profetice adresate nu doar celor șapte biserici din Asia Mică, ci și creștinilor de-a lungul veacurilor (Apocalipsa 1:1-3,9-11). Lanțul de transmitere a mesajului profetic arăta astfel: Dumnezeu Tatăl, către Isus Hristos, către înger, către apostolul Ioan și apoi către cititori și ascultători. Este un exemplu clasic al procesului de revelație-inspirație, prin care Dumnezeu folosește profeți pentru a-Și comunica mesajele pentru oameni.\nÎn această săptămână studiem procesul multiform al revelației-inspi-rației, în special modalitățile orale, scrise și dramatice de comunicare a mesajului divin ființelor umane.",
+                "preguntaDomingo1": "Citește Evrei 1:1,2! De ce este Dumnezeu atât de interesat să ne vorbească? Ce ne spune prin Domnul Isus și prin profeți?",
+                "textoDomingo2": "Ce ar avea Creatorul cosmosului să ne spună? Și mai ales de ce? Pen-tru că suntem ființe umane căzute, trăim într-o lume păcătoasă și ne confruntăm cu moartea, cu suferința și cu încercările. El vrea să știm de ce suntem aici, de ce lucrurile sunt atât de rele și de ce, în ciuda tuturor acestora, putem avea speranță în dragostea Lui pentru noi. Revelația generală a lui Dumnezeu, cea din lumea naturală, vorbește elocvent despre puterea Sa infinită și despre dragostea Sa plină de grijă. Citește ce spun David, în Psalmii 19:1, și Pavel, în Romani 1:20, despre acest tip de revelație!\nEste impresionantă în același timp și puterea restauratoare a lui Dumnezeu, manifestată în procesele misterioase de vindecare din lumea noastră. Fără îndoială, „puterea vindecătoare a lui Dumnezeu se manifestă peste tot în natură. Dacă un copac este tăiat, dacă un om este rănit sau i se rupe vreun os, natura începe imediat procesul de repara-ţie. Agenţii vindecători stau în aşteptare chiar înainte să fie nevoie de intervenţie şi, de îndată ce un organ este rănit, toată energia este direc-ţionată înspre acţiunea de remediere” (Ellen G. White, Educație, p. 113). Oricât de frumoasă și plină de învățăminte ar putea fi ea, lumea natu-\nrală nu dezvăluie doar puterea și dragostea lui Dumnezeu, ci și prezența răului (vezi Geneza 3:14-19; Matei 13:24-30). Acest mesaj contradictoriu poate fi înțeles corect doar în lumina revelației speciale a lui Dumne-zeu – atât prin Isus Hristos, Cuvântul lui Dumnezeu întrupat, cât și prin Biblie, Cuvântul scris al lui Dumnezeu, care dă mărturie despre El (Ioan 5:39).\nScripturile sunt consemnarea inspirată a mesajelor lui Dumnezeu către toate ființele umane de-a lungul veacurilor. Ele ne vorbesc des-pre crearea lumii și despre căderea ei tragică, precum și despre planul uimitor al lui Dumnezeu de răscumpărare și restaurare finală a plane-tei Pământ. Oricât de scurte și de fragmentare ar fi unele dintre ele, narațiunile biblice sunt întotdeauna demne de încredere, pentru că Dumnezeu este Cel care ne vorbește (vezi 2 Timotei 3:16; 2 Petru 1:19-21).",
+                "conclusionDomingo": "Deși natura indică fără echivoc realitatea puterii și a dragostei Creatorului, de ce mai avem încă o atât de disperată nevoie de Cuvântul scris? Ce lucruri ne spune Cuvântul pe care natura, de una singură, nu ni le spune?",
+                "textoLunes1": "Multe cărți și scrieri, nu doar Biblia, au ajuns la noi de-a lungul secolelor. Totuși noi considerăm Biblia Cuvântul lui Dumnezeu. Ce o deosebește de alte scrieri?",
+                "preguntaLunes1": "Ce mesaj important ar trebui să desprindem din 2 Timotei 3:15-17 și Iacov 1:17?",
+                "textoLunes4": "Există unele discuții cu privire la cea mai bună traducere a versetu-lui 16 din 2 Timotei 3, însă majoritatea traducerilor biblice redau acest text într-un mod similar, subliniind faptul că întreaga Scriptură este de origine divină (vezi 2 Petru 1:20,21). Un comentator biblic explică faptul că „pare mai probabil ca Pavel să aibă aici în vedere Scriptura ca întreg când spune că este «de folos ca să înveţe, să mustre, să îndrepte, să dea înţelepciune în neprihănire», decât ideea că fiecare pasaj al Scripturii este folositor în aceste moduri” (G.W. Knight III, The Pastoral Epistles: A Commentary on the Greek Text, 1992, p. 445).\nDar cum ar trebui să înțelegem procesul inspirației în urma căruia s-a născut Biblia? Ar trebui să conștientizăm că inspirația profetică con-stă în faptul că Duhul Sfânt i-a asistat pe profeții adevărați în vederea comunicării fidele a mesajelor divine. Această asistență este oferită nu doar în procesul primirii mesajelor, ci și în comunicarea lor clară către destinatarii lor.\nMesajele lui Dumnezeu au venit prin viziuni și vise (Numeri 12:6; Isaia 6:1,8). Dumnezeu a folosit de asemenea martori oculari (1 Ioan 1:1-3), cercetarea istorică inspirată de Duhul (Luca 1:1-3) și impresii divine asupra minții (2 Petru 1:21). Indiferent de mijloacele folosite de Duhul Sfânt, profeților și autorilor biblici li s-au încredințat mesaje obiective, nu subiective privind adevărul ce trebuia transmis. Cu alte cuvinte, mesajele lui Dumnezeu nu trebuiau să fie alterate sau distor-sionate în vreun fel de către mesagerii Săi, chiar dacă aceștia au folosit propriile lor cuvinte pentru a le exprima.\nMisiunea transmiterii mesajelor profetice către destinatarii lor inițiali putea fi îndeplinită oral (2 Petru 1:19-21), în formă scrisă (Ioan 20:30,31) sau chiar prin dramatizare (Ezechiel 4:1-8).",
+                "conclusionLunes": "Deși rămân multe întrebări despre cum a fost inspirată Biblia sau cum funcționează inspirația în general, de ce este atât de important să avem în-credere în calitatea Bibliei de Cuvânt inspirat al lui Dumnezeu, indiferent de ceea ce nu înțelegem pe deplin?",
+                "preguntaMartes1": "Ce asigurare găsim în 2 Petru 1:18-21 în legătură cu faptul că mesajele orale transmise de profeți erau la fel de inspirate și de sigure ca cele scrise?",
+                "textoMartes2": "Dumnezeu le-a vorbit lui Adam și Evei înainte de cădere (Geneza 2:16,17) și după aceea (Geneza 3:9-19). În ambele situații, ei au înțeles perfect cuvintele Lui. Vocea Sa a fost auzită în termeni clari și la Sinai (Exodul 20:1-20), precum și la botezul și la schimbarea la față a Domnu-lui Isus (Matei 3:17; 17:5). Putem interpreta greșit mesajele transmise de alții. Dar, cu siguranță, atunci când Dumnezeu vorbește cu cineva, nu va exista nicio înțelegere greșită sau amăgire.\nBiblia afirmă că „Dumnezeu a mai vorbit lui Moise și i-a zis: «Eu sunt Domnul»” (Exodul 6:2). Mulți scriitori biblici au recunoscut că au auzit vocea lui Dumnezeu atunci când El le-a vorbit. Acesta a fost cazul lui Isaia (Isaia 8:1,11), al lui Ieremia (Ieremia 1:4,9,11) și al lui Ezechiel (Ezechiel 3:16; 6:1). Orice încercare de a nega aceste afirmații și altele similare ajunge să pună sub semnul întrebării onestitatea profeților și credibilitatea Bibliei înseși.\nAșa cum Dumnezeu le-a vorbit profeților într-un limbaj omenesc inteligibil, la fel și profeții le-au vorbit ascultătorilor lor. De pildă, Noe a fost un adevărat profet al lui Dumnezeu și un credincios „propovăduitor al neprihănirii” (2 Petru 2:5). El nu a scris nicio parte a Bibliei, dar a transmis oral mesajul lui Dumnezeu către contemporanii săi, iar mesa-jul său nu a fost mai puțin inspirat decât scrierile profeților canonici.\nAlți câțiva profeți, inclusiv Natan, Ilie, Elisei și Ioan Botezătorul, nu au scris nicio parte a Bibliei; în schimb, ei și-au transmis mesajul oral.\nDar despre Isus Hristos Însuși ce putem spune? Relatarea Evanghe-liei menționează că, în timpul lucrării Sale pământești, a scris „cu dege-tul pe pământ” (Ioan 8:6). Atât. Nu avem nicio consemnare că Domnul ar fi scris altceva. Însă El i-a învățat pe oameni și le-a predicat oral „ca unul care avea putere” (Matei 7:29). Unii dintre ascultătorii Săi chiar au mărturisit: „Niciodată n-a vorbit vreun om ca omul acesta” (Ioan 7:40,46). Isus Hristos a transmis în primul rând oral mesajele lui Dum-nezeu. Mesajele Sale nu au avut mai puțină autoritate și nici nu au fost mai puțin obligatorii doar pentru că El Însuși nu a scris niciuna dintre cărțile Bibliei.",
+                "conclusionMartes": "Cât de fascinant este faptul că Dumnezeu are profeți care nu au scrieri în Bi-blie! De ce au autoritate și acești profeți necanonici?",
+                "textoMiercoles1": "Unele discursuri celebre au avut un impact profund asupra vieții oamenilor și chiar au schimbat cursul istoriei. Dacă acestea nu ar fi fost consemnate, cuvintele s-ar fi pierdut sau s-ar fi distorsionat odată cu trecerea timpului. Scrisul conferă permanență cuvântului rostit, iar această permanență face ca mesajul să fie transmis de-a lungul timpului. La scurt timp după ce israeliții au părăsit Egiptul și i-au învins pe amaleciți, Dumnezeu i-a poruncit lui Moise să „scrie lucrul acesta în carte, ca să se păstreze aducerea aminte” (Exodul 17:14). Începând cu Moise, care a scris primele cinci cărți ale Bibliei, Psalmul 90 și cartea Iov, Duhul Sfânt i-a îndrumat pe profeții canonici să producă scrierile\ncare alcătuiesc astăzi cele 66 de cărți ale Bibliei.",
+                "preguntaMiercoles1": "Potrivit Exodul 17:14; Ioan 20:30,31; 1 Corinteni 10:11 și Apocalipsa 1:19, de ce le-a cerut Dumnezeu profeților Săi să consemneze în scris mesajele date de El?",
+                "textoMiercoles6": "Cărțile Bibliei reflectă stilul și abilitățile literare ale celor care le-au scris. Așa cum vom vedea în studiul de săptămâna viitoare, nuanțele personale și stilurile variate ale autorilor nu le diminuează acestora mesajele, deoarece nu există „grade” de inspirație. Unele părți ale Bibliei sunt, în mod evident, mai relevante și mai aplicabile vieții și credinței noastre de astăzi decât sunt altele. Însă acest adevăr nu face ca o parte a Bibliei să fie mai inspirată decât o altă parte.\nUneori scriitorii biblici au consemnat mesajele inspirate pe care le-au transmis inițial oral, fie ei înșiși, fie printr-un asociat de încre-dere. În cartea Deuteronomul, Moise a consemnat ultimele cuvântări adresate israeliților înainte de moartea sa. Cele patru evanghelii înre-gistrează multe dintre predicile și învățăturile Domnului Isus din timpul lucrării Sale pământești. Dar există și situații în care profeții au citat surse neinspirate (Faptele apostolilor 17:28; 1 Corinteni 15:33; Tit 1:12) și chiar cuvintele lui Satana (Geneza 3:1-5; Matei 4:1-11).\nAr trebui să ne amintim că, atunci când au consemnat sentimen-tele și dorințele altor oameni, profeții și-au exprimat și propriile reacții omenești (vezi Daniel 8:27; Apocalipsa 22:8,9). În plus, Biblia prezintă multe exemple bune, de urmat, dar și multe exemple rele, de evitat (1 Corinteni 10:1-11). Citind Biblia ar trebui să ținem minte că, deși nu este scrisă într-un limbaj perfect, ea transmite un mesaj infailibil, care va rezista probei timpului.",
+                "textoJueves1": "Biblia are o varietate de imagini sugestive și de metafore. De exem-plu, întregul sistem de jertfe din Vechiul Testament, cu altarele patriar-hale, cu tabernaculul mozaic și cu templul din Ierusalim, a constituit o reprezentare vizuală a jertfei ispășitoare a lui Hristos pe cruce și a preoției Sale cerești (Evrei 8:1-6).\nÎn profețiile lui Daniel, imperiile și puterile lumii au fost repre-zentate prin diferitele părți ale unei mari statui (Daniel 2:31-45), prin diverse animale și coarne (Daniel 7 și 8) și prin doi împărați (Daniel 11). Reprezentări similare apar și în cartea Apocalipsa, ca în cazul celor două fiare din capitolul 13.\nÎn învățăturile Sale, Domnul Isus S-a referit la Sine, de pildă, ca la Pâinea vieții (Ioan 6:35,41-58), Lumina lumii (Ioan 8:12; 9:5) și adevărata Viță (Ioan 15:1-8). Iar prin parabola semănătorului (Matei 13:1-9,18-23) și prin multe altele (Matei 13:24-52 etc.), Domnul Isus a ilustrat natura și creșterea împărăției Sale.",
+                "preguntaJueves1": "Studiază Ezechiel 4:1-8! De ce crezi că Dumnezeu nu doar a exprimat verbal, ci a și ilustrat dramatic unele mesaje?",
+                "textoJueves3": "O puternică dramatizare profetică apare în Ezechiel 4:1-8, unde Dumnezeu i-a cerut profetului să facă un model în miniatură al Ieru-salimului și să se culce mai întâi pe partea stângă, timp de 390 de zile, reprezentând casa lui Israel, iar apoi pe partea dreaptă, timp de 40 de zile, reprezentând casa lui Iuda. O altă punere în scenă dramatică a fost căsătoria rânduită de Dumnezeu între Osea și Gomera, o prostituată, care reprezenta infidelitatea spirituală a lui Israel față de Dumnezeu (Osea 1:2-9).\nActele de ilustrare dramatică ale lui Ezechiel și ale lui Osea pot părea astăzi destul de șocante. Dar acesta era și scopul: trebuiau să fie șocante, nu doar pentru noi, ci și pentru oamenii de atunci. Într-o vreme în care avertizările profeților erau respinse pe față (vezi 2 Cronici 36:15-21), ultimul act al milei divine a fost acela de a-i alerta în mod dramatic pe oameni cu privire la starea lor reală pentru a-i conduce la o pocăință autentică. Astfel de puneri în scenă ar fi trebuit cu siguranță să le arate cât de în serios ar fi trebuit să ia avertizarea lui Dumnezeu.",
+                "conclusionJueves": "Ce fel de ilustrație dramatică ar putea folosi cineva astăzi pentru a ne aver-tiza, de pildă, cu privire la starea de laodiceeni? (Vezi Apocalipsa 3:14-18.)",
+                "textoViernes1": "Adventiștii de ziua a șaptea cred că Ellen White a fost inspirată divin. Scrierile, viața și lucrarea ei îndeplinesc criteriile unui adevărat pro-fet. Ea a deținut aceeași calitate a inspirației ca profeții Bibliei, deși nu și-a considerat niciodată scrierile egale cu Scriptura. Dimpotrivă, ea a înălțat întotdeauna Biblia. Dar cum a înțeles ea însăși revelațiile pro-fetice primite de ea de la Dumnezeu și propriul proces de inspirație?\n(I) Ellen White a considerat întotdeauna Biblia revelația infailibilă și de referință a lui Dumnezeu. Biblia dezvăluie adevărul lui Dumne-zeu și planul Său de salvare pentru omenirea căzută. Astfel, așa cum învățăm în acest trimestru, El folosește profeți pentru a-Și comunica mesajele. (II) Ellen White a recunoscut că procesul inspirației implică interacțiune divino-umană. Dumnezeu comunica mesajele Sale, iar apoi profetul transmitea indicația divină folosind propriile cuvinte: „Nu cuvintele Bibliei sunt inspirate, ci oamenii sunt inspiraţi. Inspiraţia acţi-onează nu asupra cuvintelor sau expresiilor omului, ci asupra omului însuşi, care, sub influenţa Duhului Sfânt, primeşte gânduri. [...] Mintea şi voinţa divină se combină cu mintea şi voinţa omului; astfel cuvintele omului reprezintă cuvântul lui Dumnezeu” (Solii alese, vol. 1, p. 21). În ce privește viziunile și visele profetice, Ellen White a înțeles „inspira-rea gândurilor” ca pe o unire a revelației divine cu experiența umană:\n„Biblia, cu adevărurile ei date de Dumnezeu şi exprimate în limbajul oamenilor, prezintă o unire dintre divin şi uman” (Ibidem, p. 25). Dum-nezeu a folosit multe modalități ca mintea mesagerului Său să înțeleagă mesajul transmis, cum ar fi: reprezentări vizuale, cuvinte și gânduri care angajau toate simțurile profetului. Experiența lui Ellen White a fost similară cu cea a scriitorilor biblici. (III) Ellen White a remarcat că nu toate experiențele și comunicările ei omenești au fost inspirate. „Sunt situaţii în care trebuie spuse lucruri obişnuite”, a spus ea, „când mintea trebuie ocupată cu gânduri obişnuite, când trebuie scrise scrisori obiş-nuite şi rostite informaţii transmise de la un lucrător la altul. Astfel de cuvinte şi de informaţii nu sunt redate sub inspiraţia specială a Duhului lui Dumnezeu” (Ibidem, p. 39). Este important să conștientizăm această distincție atunci când citim și ne raportăm la scrierile și la experiențele ei, în special la corespondența și la jurnalele ei.\nCunoașterea modului în care Ellen White a înțeles revelația și inspi-rația ne ajută să evităm extremele și să citim sfaturile ei cu discernă-mânt și cu prudență.",
+                "preguntaDiaria1": "",
+                "preguntaDiaria2": "",
+                "preguntaDiaria3": "",
+                "preguntaDiaria4": "",
+                "preguntaDiaria5": ""
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 4,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 4
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Scrierile profetice",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "4 Şi tot ce a fost scris mai înainte a fost scris pentru învăţătura noastră, pentru ca, prin răbdarea şi prin mângâierea pe care o dau Scripturile, să avem nădejde.",
+                "referencia": "Romani 15:4",
+                "tituloDomingo": "Chemarea la scris",
+                "tituloLunes": "Genuri și stiluri literare",
+                "tituloMartes": "Asistenții literari",
+                "tituloMiercoles": "Sursele literare",
+                "tituloJueves": "Mesajul divin și limitele umane",
+                "tituloViernes": "Scrierile lui Ellen White"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "„Ascultați lucrul acesta!”",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "11 Aceste lucruri li s-au întâmplat ca să ne slujească drept pilde şi au fost scrise pentru învăţătura noastră, peste care au venit sfârşiturile veacurilor.",
+                "referencia": "1 Corinteni 10:11",
+                "tituloDomingo": "Furie la adresa mesagerului",
+                "tituloLunes": "Eliminarea mesajului (I)",
+                "tituloMartes": "Eliminarea mesajului (II)",
+                "tituloMiercoles": "Ipocrizie",
+                "tituloJueves": "Pentru avertizarea noastră",
+                "tituloViernes": "Primirea și transmiterea de mesaje"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Interpretarea scrierilor profetice",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "27 Şi a început de la Moise şi de la toţi prorocii şi le-a tâlcuit, în toate Scripturile, ce era cu privire la El.",
+                "referencia": "Luca 24:27",
+                "tituloDomingo": "Biblia, propriul interpret",
+                "tituloLunes": "Contextul cultural-istoric",
+                "tituloMartes": "Contextul literar",
+                "tituloMiercoles": "Semnificația textului",
+                "tituloJueves": "Prezentarea bibliei",
+                "tituloViernes": "Citirea scrierilor lui Ellen White"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 6,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 5
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Testarea profeților",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "1 Preaiubiţilor, să nu daţi crezare oricărui duh, ci să cercetaţi duhurile dacă sunt de la Dumnezeu; căci în lume au ieşit mulţi proroci mincinoşi.",
+                "referencia": "1 Ioan 4:1",
+                "tituloDomingo": "Rolul supranaturalului",
+                "tituloLunes": "Armonia cu Biblia",
+                "tituloMartes": "Întruparea lui Hristos",
+                "tituloMiercoles": "Roade bune",
+                "tituloJueves": "Profeții împlinite",
+                "tituloViernes": "„Gustați și vedeți”"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 4,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 5,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 5
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Autoritatea și relevanța profetică",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "12 Căci Cuvântul lui Dumnezeu este viu şi lucrător, mai tăietor decât orice sabie cu două tăişuri: pătrunde până acolo că desparte sufletul şi duhul, încheieturile şi măduva, judecă simţirile şi gândurile inimii.",
+                "referencia": "Evrei 4:12",
+                "tituloDomingo": "Medierea autorității lui Dumnezeu",
+                "tituloLunes": "Autoritatea Domnului Isus",
+                "tituloMartes": "Autoritatea Bibliei",
+                "tituloMiercoles": "Autoritatea organizației",
+                "tituloJueves": "Profeții canonici și necanonici",
+                "tituloViernes": "Autoritatea mesajelor"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 8,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 6
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 4,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 4
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 4,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Manifestarea profetică în momente decisive",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "7 Nu, Domnul Dumnezeu nu face nimic fără să-Şi descopere taina Sa slujitorilor Săi, prorocii.",
+                "referencia": "Amos 3:7",
+                "tituloDomingo": "Avertizare cu privire la dezastru",
+                "tituloLunes": "O mamă în Israel",
+                "tituloMartes": "O chemare la pocăință",
+                "tituloMiercoles": "Speranță în exil",
+                "tituloJueves": "Un profet pentru timpul de așteptare",
+                "tituloViernes": "Vocea profetică"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Revelații profetice pentru zilele finale",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "28 După aceea, voi turna Duhul Meu peste orice făptură; fiii şi fiicele voastre vor proroci, bătrânii voştri vor visa visuri şi tinerii voştri vor avea vedenii.\n29 Chiar şi peste robi şi peste roabe voi turna Duhul Meu în zilele acelea.",
+                "referencia": "Ioel 2:28,29",
+                "tituloDomingo": "Promisiunea lui Ioel",
+                "tituloLunes": "Cincizecimea",
+                "tituloMartes": "Darurile duhului",
+                "tituloMiercoles": "Rămășița de la sfârșitul timpului",
+                "tituloJueves": "Manifestări moderne",
+                "tituloViernes": "Totul pentru misiune"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 4,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 3
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Binecuvântări prin cuvântul profetic",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "16 Toată Scriptura este insuflată de Dumnezeu şi de folos ca să înveţe, să mustre, să îndrepte, să dea înţelepciune în neprihănire,\n17 pentru ca omul lui Dumnezeu să fie desăvârşit şi cu totul destoinic pentru orice lucrare bună.",
+                "referencia": "2 Timotei 3:16,17",
+                "tituloDomingo": "Profeția îl înalță pe Hristos",
+                "tituloLunes": "Profeția înalță Biblia",
+                "tituloMartes": "Profeția, detectorul divin de adevăr",
+                "tituloMiercoles": "Profeția mângâie poporul lui Dumnezeu",
+                "tituloJueves": "Profeția unește trupul lui Hristos",
+                "tituloViernes": "Încearcă din nou!"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 3,
+                    "num_preguntas": 2,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 1,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 2,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": true,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
