@@ -23,6 +23,8 @@ from ..constantes import (
     _NOMBRE_A_SLUG, _NOMBRES_LIBROS,
 )
 from ..pdf_markdown import pdf_a_markdown, OpcionesConversion
+from ..exportar_pdf import docx_a_pdf
+from ..anexo_pdf import crear_anexo_biblico
 from ..i18n import _TEXTOS, TEMAS
 from ..biblia import (
     _contar_versiculos_capitulo, _obtener_texto_versiculos,
@@ -232,6 +234,7 @@ class GeneradorDocumentos:
         self.notebook.tab(self.frame_preguntas, text=self.T('tab_preguntas'))
         self.notebook.tab(self.frame_plantilla, text=self.T('tab_plantilla'))
         self.notebook.tab(self.frame_pdf_md, text=self.T('tab_pdf_md'))
+        self.notebook.tab(self.frame_pdf_biblico, text=self.T('tab_pdf_biblico'))
         self.actualizar_lista_lecciones()
         self.actualizar_lista_preguntas()
         sel = self.listbox_preguntas.curselection()
@@ -444,6 +447,10 @@ class GeneradorDocumentos:
         self.frame_pdf_md = ttk.Frame(self.notebook)
         self.notebook.add(self.frame_pdf_md, text=self.T('tab_pdf_md'))
         self.crear_interfaz_pdf_md(self.frame_pdf_md)
+
+        self.frame_pdf_biblico = ttk.Frame(self.notebook)
+        self.notebook.add(self.frame_pdf_biblico, text=self.T('tab_pdf_biblico'))
+        self.crear_interfaz_pdf_biblico(self.frame_pdf_biblico)
 
         self.notebook.select(self.frame_word)
         self.notebook.bind("<<NotebookTabChanged>>", self.on_tab_change)
@@ -1905,6 +1912,170 @@ class GeneradorDocumentos:
         threading.Thread(target=_ejecutar, daemon=True).start()
 
     # ------------------------------------------------------------------ tab 5: PDF a Markdown
+
+    # ------------------------------------------------------ tab 6: PDF bíblico
+
+    def crear_interfaz_pdf_biblico(self, parent) -> None:
+        parent.columnconfigure(1, weight=1)
+        parent.rowconfigure(6, weight=1)
+
+        c = TEMAS[self.tema]
+
+        lbl_h = ttk.Label(parent, text=self.T('pdfbib_titulo'), style="Header.TLabel")
+        lbl_h.grid(row=0, column=0, columnspan=3, pady=16)
+        self._i18n.append(lambda w=lbl_h, k='pdfbib_titulo': w.configure(text=self.T(k)))
+
+        lbl_in = ttk.Label(parent, text=self.T('pdfbib_entrada'))
+        lbl_in.grid(row=1, column=0, sticky="w", padx=10)
+        self._i18n.append(lambda w=lbl_in, k='pdfbib_entrada': w.configure(text=self.T(k)))
+
+        self._pdfbib_entrada = tk.StringVar()
+        ttk.Entry(parent, textvariable=self._pdfbib_entrada, state='readonly').grid(
+            row=1, column=1, sticky="ew", padx=5)
+        ttk.Button(parent, text="...", width=3,
+                   command=self._pdfbib_seleccionar).grid(row=1, column=2, padx=10)
+
+        self._pdfbib_subrayar = tk.BooleanVar(value=True)
+        cb = ttk.Checkbutton(parent, variable=self._pdfbib_subrayar,
+                             text=self.T('pdfbib_subrayar'))
+        cb.grid(row=2, column=0, columnspan=3, sticky="w", padx=14, pady=(8, 0))
+        self._i18n.append(lambda w=cb, k='pdfbib_subrayar': w.configure(text=self.T(k)))
+
+        self._pdfbib_comentarios = tk.BooleanVar(value=True)
+        cb2 = ttk.Checkbutton(parent, variable=self._pdfbib_comentarios,
+                              text=self.T('pdfbib_comentarios'))
+        cb2.grid(row=3, column=0, columnspan=3, sticky="w", padx=14)
+        self._i18n.append(lambda w=cb2, k='pdfbib_comentarios': w.configure(text=self.T(k)))
+
+        self._pdfbib_solo_parrafos = tk.BooleanVar(value=False)
+        cb3 = ttk.Checkbutton(parent, variable=self._pdfbib_solo_parrafos,
+                              text=self.T('pdfbib_solo_parrafos'))
+        cb3.grid(row=4, column=0, columnspan=3, sticky="w", padx=14)
+        self._i18n.append(lambda w=cb3, k='pdfbib_solo_parrafos': w.configure(text=self.T(k)))
+
+        btn = ttk.Button(parent, text=self.T('pdfbib_generar'), style="Accent.TButton",
+                         command=self._pdfbib_generar)
+        btn.grid(row=5, column=0, columnspan=3, pady=16)
+        self._i18n.append(lambda w=btn, k='pdfbib_generar': w.configure(text=self.T(k)))
+
+        self._pdfbib_informe = tk.Text(
+            parent, height=14, wrap="word", font=("Consolas", 9),
+            bg=c.get('surface', '#FFFFFF'), fg=c['fg'],
+            relief="flat", borderwidth=1, state="disabled",
+        )
+        self._pdfbib_informe.grid(row=6, column=0, columnspan=3,
+                                  sticky="nsew", padx=20, pady=(0, 16))
+
+    def _pdfbib_seleccionar(self) -> None:
+        ruta = filedialog.askopenfilename(filetypes=[
+            ("Documentos Word o PDF", "*.docx *.pdf"),
+            ("Word", "*.docx"), ("PDF", "*.pdf"),
+        ])
+        if ruta:
+            self._pdfbib_entrada.set(ruta)
+
+    def _pdfbib_escribir_informe(self, lineas: list) -> None:
+        self._pdfbib_informe.configure(state="normal")
+        self._pdfbib_informe.delete("1.0", "end")
+        self._pdfbib_informe.insert("1.0", "\n".join(lineas))
+        self._pdfbib_informe.configure(state="disabled")
+
+    def _pdfbib_generar(self) -> None:
+        entrada = self._pdfbib_entrada.get()
+        if not entrada or not os.path.exists(entrada):
+            messagebox.showerror("Error", "Seleccione un archivo .docx o .pdf válido.")
+            return
+
+        es_docx = entrada.lower().endswith(".docx")
+        salida = filedialog.asksaveasfilename(
+            defaultextension=".pdf", filetypes=[("PDF", "*.pdf")],
+            initialfile=os.path.splitext(os.path.basename(entrada))[0] + "_con_textos.pdf",
+        )
+        if not salida:
+            return
+
+        subrayar = self._pdfbib_subrayar.get()
+        comentarios = self._pdfbib_comentarios.get()
+        solo_parrafos = self._pdfbib_solo_parrafos.get()
+        dlg = ProgressDialog(self.root, "Generando PDF con textos bíblicos…", 100)
+        dlg.start()
+
+        # Reparto aproximado de la barra entre las fases del proceso.
+        pesos = {
+            "Convirtiendo a PDF":     (0, 10),
+            "Buscando referencias":   (10, 20),
+            "Recuperando versículos": (20, 75),
+            "Componiendo el anexo":   (75, 85),
+            "Enlazando":              (85, 97),
+            "Guardando":              (97, 100),
+        }
+
+        def _progreso(fase, hechas, total):
+            ini, fin = pesos.get(fase, (0, 100))
+            pct = ini + (fin - ini) * (hechas / max(total, 1))
+            dlg.after(0, lambda p=int(pct), m=f"{fase}…": dlg.update_progress(p, m))
+
+        def _ejecutar():
+            temporales = []
+            try:
+                ruta_pdf = entrada
+                if es_docx:
+                    _progreso("Convirtiendo a PDF", 0, 1)
+                    tmp = tempfile.NamedTemporaryFile(delete=False, suffix='.pdf')
+                    tmp.close()
+                    temporales.append(tmp.name)
+                    ruta_pdf = docx_a_pdf(entrada, tmp.name)
+                    _progreso("Convirtiendo a PDF", 1, 1)
+
+                informe = crear_anexo_biblico(
+                    ruta_pdf, salida, progreso=_progreso,
+                    subrayar=subrayar, comentarios=comentarios,
+                    solo_parrafos=solo_parrafos)
+
+                def _fin():
+                    dlg.cerrar()
+                    lineas = [
+                        f"PDF generado: {informe['ruta']}",
+                        "",
+                        f"Páginas totales      : {informe['paginas_totales']}"
+                        f"  ({informe['paginas_anexo']} de anexo)",
+                        f"Referencias halladas : {informe['apariciones']}"
+                        f"  ({informe['unicas']} únicas)",
+                        f"Entradas del anexo   : {informe['resueltas']}"
+                        f"  (una por cita y página de origen)",
+                        f"Enlaces creados      : {informe['enlaces']}",
+                        f"Comentarios emergentes: {informe['comentarios']}",
+                        f"Omitidas (versículo ya volcado): "
+                        f"{informe.get('fuera_de_parrafo', 0)}",
+                    ]
+                    if informe['sin_resolver']:
+                        lineas += ["", "Sin texto (revise la referencia en el documento):"]
+                        lineas += [f"  - {r}" for r in informe['sin_resolver']]
+                    if informe.get('no_localizadas'):
+                        lineas += ["", "Detectadas pero no situadas en la página:"]
+                        lineas += [f"  - {r}" for r in informe['no_localizadas']]
+                    self._pdfbib_escribir_informe(lineas)
+                    messagebox.showinfo(
+                        "PDF generado",
+                        f"{informe['enlaces']} referencias enlazadas.\n\n{informe['ruta']}")
+
+                self.root.after(0, _fin)
+
+            except Exception as exc:
+                def _err(e=str(exc)):
+                    dlg.cerrar()
+                    self._pdfbib_escribir_informe([f"Error: {e}"])
+                    messagebox.showerror("Error", e)
+
+                self.root.after(0, _err)
+            finally:
+                for t in temporales:
+                    try:
+                        os.unlink(t)
+                    except OSError:
+                        pass
+
+        threading.Thread(target=_ejecutar, daemon=True).start()
 
     def crear_interfaz_pdf_md(self, parent) -> None:
         parent.columnconfigure(1, weight=1)

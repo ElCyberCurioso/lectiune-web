@@ -55,6 +55,18 @@ CAPITULOS_POR_LIBRO = {
     "1-ioan": 5, "2-ioan": 1, "3-ioan": 1, "iuda": 1, "apocalipsa": 22,
 }
 
+# Nombres alternativos que aparecen en los cuadernos: otras ediciones rumanas
+# usan "Regi" donde Cornilescu usa "Împărați".
+ALIAS_LIBROS = {
+    "1 Regi": "1-imparati",
+    "2 Regi": "2-imparati",
+    "3 Regi": "1-imparati",
+    "4 Regi": "2-imparati",
+    # Formas abreviadas de "Faptele Apostolilor"
+    "Faptele": "faptele-apostolilor",
+    "Fapte": "faptele-apostolilor",
+}
+
 _NOMBRE_A_SLUG = {nombre: slug for nombre, slug in LIBROS_BIBLIA}
 _NOMBRES_LIBROS = [n for n, _ in LIBROS_BIBLIA]
 

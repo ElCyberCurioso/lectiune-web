@@ -1,6 +1,8 @@
 # ---------------------------------------------------------------------------
 # Scraping de versículos bíblicos desde biblia.resursecrestine.ro
 # ---------------------------------------------------------------------------
+import json
+import os
 import re
 import threading
 import unicodedata
@@ -8,7 +10,7 @@ import unicodedata
 import requests
 from bs4 import BeautifulSoup
 
-from .constantes import CAPITULOS_POR_LIBRO, LIBROS_BIBLIA
+from .constantes import CAPITULOS_POR_LIBRO, LIBROS_BIBLIA, ALIAS_LIBROS
 
 
 def _normalizar(texto: str) -> str:
@@ -23,6 +25,8 @@ _NORM_A_SLUG: dict[str, str] = {}
 for _nombre, _slug in LIBROS_BIBLIA:
     _NORM_A_SLUG[_normalizar(_nombre)] = _slug
     _NORM_A_SLUG[_normalizar(_slug.replace('-', ' '))] = _slug
+for _alias, _slug in ALIAS_LIBROS.items():
+    _NORM_A_SLUG[_normalizar(_alias)] = _slug
 
 
 def parsear_referencia_biblica(texto: str):
@@ -55,6 +59,34 @@ def parsear_referencia_biblica(texto: str):
 # Caché thread-safe: {(slug, capitulo): {num: texto}}
 _cache_capitulos: dict = {}
 _cache_lock = threading.Lock()
+
+# Caché en disco: un .json por capítulo, para no repetir descargas entre
+# sesiones (el enlazado del PDF resuelve cientos de capítulos de una vez).
+_DIR_CACHE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "versiculos")
+
+
+def _ruta_cache(slug: str, capitulo: int) -> str:
+    return os.path.join(_DIR_CACHE, f"{slug}_{capitulo}.json")
+
+
+def _leer_cache_disco(slug: str, capitulo: int) -> dict[int, str] | None:
+    try:
+        with open(_ruta_cache(slug, capitulo), encoding='utf-8') as f:
+            return {int(k): v for k, v in json.load(f).items()}
+    except (OSError, ValueError):
+        return None
+
+
+def _guardar_cache_disco(slug: str, capitulo: int, versiculos: dict) -> None:
+    if not versiculos:
+        return
+    try:
+        os.makedirs(_DIR_CACHE, exist_ok=True)
+        with open(_ruta_cache(slug, capitulo), 'w', encoding='utf-8') as f:
+            json.dump(versiculos, f, ensure_ascii=False)
+    except OSError:
+        pass   # la caché es un extra: si falla, se sigue descargando
 
 
 def _parsear_rango_versiculos(rango_str: str) -> list[int]:
@@ -90,6 +122,12 @@ def _scrape_pagina_capitulo(slug: str, capitulo) -> dict[int, str]:
     with _cache_lock:
         if key in _cache_capitulos:
             return _cache_capitulos[key]
+
+    en_disco = _leer_cache_disco(slug, cap)
+    if en_disco:
+        with _cache_lock:
+            _cache_capitulos[key] = en_disco
+        return en_disco
 
     url = (
         f"https://biblia.resursecrestine.ro/pdf/{slug}"
@@ -141,6 +179,7 @@ def _scrape_pagina_capitulo(slug: str, capitulo) -> dict[int, str]:
 
         with _cache_lock:
             _cache_capitulos[key] = versiculos
+        _guardar_cache_disco(slug, cap, versiculos)
         return versiculos
     except Exception:
         return {}
