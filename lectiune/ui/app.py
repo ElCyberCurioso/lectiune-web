@@ -26,6 +26,7 @@ from ..pdf_markdown import pdf_a_markdown, OpcionesConversion
 from ..exportar_pdf import docx_a_pdf
 from ..anexo_pdf import crear_anexo_biblico
 from ..i18n import _TEXTOS, TEMAS
+from .rueda import neutralizar_rueda
 from ..biblia import (
     _contar_versiculos_capitulo, _obtener_texto_versiculos,
     parsear_referencia_biblica,
@@ -121,6 +122,8 @@ class GeneradorDocumentos:
         self.tema = 'claro'
         self._i18n: list = []  # callables que actualizan texto al cambiar idioma
         self._configurar_estilos()
+        # La rueda no debe cambiar el valor de un desplegable ya elegido.
+        neutralizar_rueda(self.root)
 
         self.titulo_leccion = tk.StringVar()
         self.trimestre = tk.StringVar()
