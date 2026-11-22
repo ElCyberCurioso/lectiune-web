@@ -1,0 +1,1745 @@
+{
+    "version": 2,
+    "titulo_leccion": "Mari profeţii apocaliptice",
+    "trimestre": "01",
+    "anio": "2027",
+    "num_lecciones": "13",
+    "fecha_inicio": "2026-12-26",
+    "plantilla_inicial": "D:/Proyectos/lectiuneAudioGhid/plantillaLectiune.docx",
+    "plantilla_repetida": "D:/Proyectos/lectiuneAudioGhid/plantillaStudiu.docx",
+    "directorio_salida": "D:/Proyectos/lectiuneAudioGhid/ediciones/2027/trim01",
+    "nombre_archivo_salida": "2027T1",
+    "usar_plantilla_inicial": true,
+    "usar_plantilla_repetida": true,
+    "lecciones": [
+        {
+            "titulo_estudio": "Interpretarea profețiilor apocaliptice",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "27 Daniel a răspuns înaintea împăratului şi a zis: „Ce cere împăratul este o taină pe care înţelepţii, cititorii în stele, vrăjitorii şi ghicitorii nu sunt în stare s-o descopere împăratului.\n28 Dar este în ceruri un Dumnezeu care descoperă tainele şi care face cunoscut împăratului Nebucadneţar ce se va întâmpla în vremurile de pe urmă. Iată visul tău şi vedeniile pe care le-ai avut în patul tău.",
+                "referencia": "Daniel 2:27,28",
+                "tituloDomingo": "Istoria, dintr-o privire",
+                "tituloLunes": "Metoda Domnului Isus",
+                "tituloMartes": "Interpretarea simbolurilor",
+                "tituloMiercoles": "Perspectiva lui Pavel asupra profeției",
+                "tituloJueves": "Interpretarea Hristocentrică",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Daniel 2 și 7: Abecedarul profețiilor apocaliptice",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "27 Dar domnia, stăpânirea şi puterea tuturor împărăţiilor care sunt pretutindeni sub ceruri se vor da poporului sfinţilor Celui Preaînalt. Împărăţia Lui este o împărăţie veşnică şi toate puterile Îi vor sluji şi-L vor asculta!’",
+                "referencia": "Daniel 7:27",
+                "tituloDomingo": "Două viziuni paralele",
+                "tituloLunes": "A patra fiară",
+                "tituloMartes": "Cornul cel mic (1)",
+                "tituloMiercoles": "Cornul cel mic (2)",
+                "tituloJueves": "Prima profeție apocaliptică temporală",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Fiul Omului și judecata finală",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "10 Un râu de foc curgea şi ieşea dinaintea Lui. Mii de mii de slujitori Îi slujeau şi de zece mii de ori zece mii stăteau înaintea Lui. S-a ţinut judecata şi s-au deschis cărţile.",
+                "referencia": "Daniel 7:10",
+                "tituloDomingo": "Dumnezeul care judecă",
+                "tituloLunes": "Procedura judiciară",
+                "tituloMartes": "A venit judecata",
+                "tituloMiercoles": "Judecarea celor nelegiuiți",
+                "tituloJueves": "Scopul judecății",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Daniel 8: „Căpetenia oștirii cerești”",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "17 El a venit atunci lângă locul unde eram şi, la apropierea lui, m-am înspăimântat şi am căzut cu faţa la pământ. El mi-a zis: „Fii cu luare aminte, fiul omului, căci vedenia priveşte vremea sfârşitului!”",
+                "referencia": "Daniel 8:17",
+                "tituloDomingo": "Recapitulare a istoriei mondiale",
+                "tituloLunes": "Cornul cel mic (1)",
+                "tituloMartes": "Cornul cel mic (2)",
+                "tituloMiercoles": "Falsa lucrare preoțească",
+                "tituloJueves": "„Până vor trece două mii trei sute de seri și dimineți”",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Daniel 9: Venirea lui Mesia",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "5 Dar El era străpuns pentru păcatele noastre, zdrobit pentru fărădelegile noastre. Pedeapsa care ne dă pacea a căzut peste El, şi prin rănile Lui suntem tămăduiţi.",
+                "referencia": "Isaia 53:5",
+                "tituloDomingo": "Rugăciunea lui Daniel",
+                "tituloLunes": "Legături între Daniel 8 și 9",
+                "tituloMartes": "Cele 70 de săptămâni",
+                "tituloMiercoles": "Venirea lui Mesia",
+                "tituloJueves": "Cronologia celor 70 de săptămâni",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Ziua escatologică a ispășirii",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "23 Dar, deoarece chipurile lucrurilor care sunt în ceruri au trebuit curăţite în felul acesta, trebuia ca înseşi lucrurile cereşti să fie curăţite cu jertfe mai bune decât acestea.",
+                "referencia": "Evrei 9:23",
+                "tituloDomingo": "Sanctuarul ceresc și cel pământesc",
+                "tituloLunes": "Slujbele zilnice",
+                "tituloMartes": "Ziua ispășirii (1)",
+                "tituloMiercoles": "Ziua ispășirii (2)",
+                "tituloJueves": "Semnificația zilei escatologice a ispășirii",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Matei 24: Predica Domnului Isus despre profeția apocaliptică",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "30 Atunci se va arăta în cer semnul Fiului omului, toate seminţiile pământului se vor boci şi vor vedea pe Fiul omului venind pe norii cerului cu putere şi cu o mare slavă.",
+                "referencia": "Matei 24:30",
+                "tituloDomingo": "Isus Hristos și viitorul poporului său",
+                "tituloLunes": "Semnele sfârșitului veacului",
+                "tituloMartes": "Căderea ierusalimului",
+                "tituloMiercoles": "Un semn al venirii Domnului",
+                "tituloJueves": "Un alt semn al revenirii",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Apocalipsa 12: Copilul, biserica și balaurul",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "11 Ei l-au biruit prin sângele Mielului şi prin cuvântul mărturisirii lor şi nu şi-au iubit viaţa chiar până la moarte.\n12 De aceea bucuraţi-vă, ceruri şi voi care locuiţi în ceruri! Vai de voi, pământ şi mare! Căci diavolul s-a coborât la voi cuprins de o mânie mare, fiindcă ştie că are puţină vreme.”",
+                "referencia": "Apocalipsa 12:11,12",
+                "tituloDomingo": "Femeia și copilul",
+                "tituloLunes": "Copilul și balaurul",
+                "tituloMartes": "Război în cer",
+                "tituloMiercoles": "Femeia și balaurul",
+                "tituloJueves": "Balaurul și rămășița",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Balaurul împotriva rămășiței (I)",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "10 Cine duce pe alţii în robie va merge şi el în robie. Cine ucide cu sabia trebuie să fie ucis cu sabie. Aici este răbdarea şi credinţa sfinţilor.",
+                "referencia": "Apocalipsa 13:10",
+                "tituloDomingo": "Descrierea fiarei din mare",
+                "tituloLunes": "Lucruri legate de fiară",
+                "tituloMartes": "Blasfemia fiarei",
+                "tituloMiercoles": "Cartea vieții Mielului",
+                "tituloJueves": "Îndemnuri",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Balaurul împotriva rămășiței (II)",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "1 Apoi m-am uitat şi iată că Mielul stătea pe muntele Sionului şi împreună cu El stăteau o sută patruzeci şi patru de mii, care aveau scris pe frunte Numele Său şi Numele Tatălui Său.",
+                "referencia": "Apocalipsa 14:1",
+                "tituloDomingo": "Descrierea fiarei din pământ",
+                "tituloLunes": "Unirea celor două fiare",
+                "tituloMartes": "Spiritismul, fiarele și minunile",
+                "tituloMiercoles": "Icoana fiarei",
+                "tituloJueves": "Semnul și numărul fiarei",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Soliile celor trei îngeri",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "7 El zicea cu glas tare: „Temeţi-vă de Dumnezeu şi daţi-I slavă, căci a venit ceasul judecăţii Lui, şi închinaţi-vă Celui ce a făcut cerul şi pământul, marea şi izvoarele apelor!”",
+                "referencia": "Apocalipsa 14:7",
+                "tituloDomingo": "Misiuni globale: Sionul și armaghedonul",
+                "tituloLunes": "Pecetea lui Dumnezeu și rămășița",
+                "tituloMartes": "Mesajul primului înger",
+                "tituloMiercoles": "Mesajul îngerului al doilea",
+                "tituloJueves": "Mesajul îngerului al treilea",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Apogeul așteptării apocaliptice: Fericita nădejde",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "20 Cel ce adevereşte aceste lucruri zice: „Da, Eu vin curând.” Amin! Vino, Doamne Isuse!\n21 Harul Domnului Isus Hristos să fie cu voi cu toţi! Amin.",
+                "referencia": "Apocalipsa 22:20,21",
+                "tituloDomingo": "Cel care vine",
+                "tituloLunes": "O prezență glorioasă și globală",
+                "tituloMartes": "O prezență puternică pentru poporul său",
+                "tituloMiercoles": "O prezență puternică împotriva inamicilor săi",
+                "tituloJueves": "Înapoi în Eden",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Pregătirea pentru împlinirea apocaliptică",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "17 El a venit astfel să aducă vestea bună a păcii vouă, celor ce eraţi departe, şi pace celor ce erau aproape.\n19 Aşadar, voi nu mai sunteţi nici străini, nici oaspeţi ai casei, ci sunteţi împreună-cetăţeni cu sfinţii, oameni din casa lui Dumnezeu,",
+                "referencia": "Efeseni 2:17,19",
+                "tituloDomingo": "Invitația",
+                "tituloLunes": "Răspunsul la invitație",
+                "tituloMartes": "În armonie cu Dumnezeu",
+                "tituloMiercoles": "Creșterea în Hristos",
+                "tituloJueves": "Umblarea cu Dumnezeu",
+                "tituloViernes": "Un gând de încheiere"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        }
+    ]
+}

@@ -27,6 +27,7 @@ from ..exportar_pdf import docx_a_pdf
 from ..anexo_pdf import crear_anexo_biblico
 from ..i18n import _TEXTOS, TEMAS
 from .rueda import neutralizar_rueda
+from .teclado import instalar_correccion_teclado
 from ..biblia import (
     _contar_versiculos_capitulo, _obtener_texto_versiculos,
     parsear_referencia_biblica,
@@ -124,6 +125,8 @@ class GeneradorDocumentos:
         self._configurar_estilos()
         # La rueda no debe cambiar el valor de un desplegable ya elegido.
         neutralizar_rueda(self.root)
+        # ș y ț llegan como "?" con el teclado rumano en Tk 8.6 (ver teclado.py).
+        instalar_correccion_teclado(self.root)
 
         self.titulo_leccion = tk.StringVar()
         self.trimestre = tk.StringVar()
