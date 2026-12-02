@@ -6,8 +6,9 @@
 //   \b  → lookbehind/lookahead con \w (el \b de JS solo entiende ASCII)
 
 import { LIBROS_BIBLIA, normalizarDiacriticos } from './constantes.ts'
+import { ESPACIO_PY } from './python.ts'
 
-const ESPACIO = '[\\t\\n\\v\\f\\r\\x1c-\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]'
+const ESPACIO = ESPACIO_PY
 const LETRA = '[\\p{L}\\p{Nl}\\p{No}]'
 const NO_PALABRA_ANTES = '(?<![\\p{L}\\p{N}_])'
 const NO_PALABRA_DESPUES = '(?![\\p{L}\\p{N}_])'

@@ -67,3 +67,27 @@ export function obtener(obj: unknown, clave: string, defecto: unknown): unknown 
 export function esObjeto(v: unknown): v is Record<string, unknown> {
   return Boolean(v) && typeof v === 'object' && !Array.isArray(v)
 }
+
+/** Clase de caracteres de `str.isspace()` / `\s` de Python (incluye \x1c-\x1f y \x85; no incluye ﻿). */
+export const ESPACIO_PY = '[\t\n\v\f\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]'
+
+const RE_EXTREMOS_PY = new RegExp(`^${ESPACIO_PY}+|${ESPACIO_PY}+$`, 'gu')
+const RE_FINAL_PY = new RegExp(`${ESPACIO_PY}+$`, 'u')
+
+/** `str.strip()` de Python. */
+export function stripPython(s: string): string {
+  return s.replace(RE_EXTREMOS_PY, '')
+}
+
+/** `str.rstrip()` de Python. */
+export function rstripPython(s: string): string {
+  return s.replace(RE_FINAL_PY, '')
+}
+
+/** `os.path.splitext(nombre)[0]` sobre un nombre de fichero sin carpetas. */
+export function sinExtension(nombre: string): string {
+  const punto = nombre.lastIndexOf('.')
+  // Los puntos iniciales no cuentan como extensión (".docx" no tiene extensión)
+  if (punto <= 0 || /^\.+$/.test(nombre.slice(0, punto + 1))) return nombre
+  return nombre.slice(0, punto)
+}

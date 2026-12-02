@@ -5,9 +5,13 @@
 //   - run.text (leer) = w:t, w:tab/w:ptab → "\t", w:br (salto de línea) / w:cr → "\n",
 //                       w:br de página o columna → "", w:noBreakHyphen → "-"
 //   - run.text (escribir) = borra todo salvo w:rPr; "\t" → w:tab, "\n"/"\r" → w:br,
-//                       resto agrupado en w:t (xml:space="preserve" si hay espacios en los extremos)
+//                       resto agrupado en w:t (xml:space="preserve" si `strip()` de Python
+//                       acorta el texto)
+//   - table.rows[i].cells = celdas de la rejilla: las combinadas (gridSpan / vMerge) se repiten
 import type { Element } from '@xmldom/xmldom'
-import { NS_W, NS_XML, atributoW, crearW, documentoDe, esElemento, hijosW } from './xml.ts'
+import { stripPython } from '../modelo/python.ts'
+import { ErrorDocx, comprobarTextoXml } from './errores.ts'
+import { NS_W, NS_XML, atributoW, crearW, documentoDe, esElemento, hijosW, primerHijoW } from './xml.ts'
 
 export function runs(p: Element): Element[] {
   return hijosW(p, 'r')
@@ -49,6 +53,16 @@ export function textoParrafo(p: Element): string {
   return s
 }
 
+/** `<w:t>` con el texto; `preservar` como en `_make_t` (siempre) o según `strip()` (run.text). */
+export function crearT(p: Element, texto: string, preservar: boolean): Element {
+  comprobarTextoXml(texto)
+  const doc = documentoDe(p)
+  const t = crearW(doc, 't')
+  t.appendChild(doc.createTextNode(texto))
+  if (preservar) t.setAttributeNS(NS_XML, 'xml:space', 'preserve')
+  return t
+}
+
 export function ponerTextoRun(r: Element, texto: string): void {
   const doc = documentoDe(r)
   for (let n = r.firstChild; n; ) {
@@ -60,10 +74,7 @@ export function ponerTextoRun(r: Element, texto: string): void {
   let pendiente = ''
   const volcar = () => {
     if (!pendiente) return
-    const t = crearW(doc, 't')
-    if (pendiente.trim().length < pendiente.length) t.setAttributeNS(NS_XML, 'xml:space', 'preserve')
-    t.appendChild(doc.createTextNode(pendiente))
-    r.appendChild(t)
+    r.appendChild(crearT(r, pendiente, stripPython(pendiente).length < pendiente.length))
     pendiente = ''
   }
 
@@ -81,13 +92,40 @@ export function ponerTextoRun(r: Element, texto: string): void {
   volcar()
 }
 
-/** Párrafos de un contenedor (w:body, w:hdr, w:ftr, w:tc) en el orden de python-docx:
+function enteroW(el: Element | null, defecto: number): number {
+  const v = el ? atributoW(el, 'val') : null
+  return v === null ? defecto : Number.parseInt(v, 10)
+}
+
+/** `_Table._cells` + `row_cells`: celdas (w:tc) de cada fila según la rejilla de la tabla. */
+export function celdasPorFila(tbl: Element): Element[][] {
+  const grid = primerHijoW(tbl, 'tblGrid')
+  const columnas = grid ? hijosW(grid, 'gridCol').length : 0
+  const celdas: Element[] = []
+  const filas = hijosW(tbl, 'tr')
+  for (const tr of filas) {
+    for (const tc of hijosW(tr, 'tc')) {
+      const tcPr = primerHijoW(tc, 'tcPr')
+      const span = enteroW(tcPr && primerHijoW(tcPr, 'gridSpan'), 1)
+      const vMerge = tcPr && primerHijoW(tcPr, 'vMerge')
+      const continua = vMerge !== null && (atributoW(vMerge, 'val') ?? 'continue') === 'continue'
+      for (let i = 0; i < span; i++) {
+        const celda = continua ? celdas.at(-columnas) : i > 0 ? celdas.at(-1) : tc
+        if (!celda) throw new ErrorDocx('tablaIrregular')
+        celdas.push(celda)
+      }
+    }
+  }
+  return filas.map((_, i) => celdas.slice(i * columnas, i * columnas + columnas))
+}
+
+/** Párrafos de un contenedor (w:body, w:hdr, w:ftr) en el orden de `sustituir_tags_documento`:
  *  primero los párrafos directos y después los de las celdas de las tablas directas. */
 export function parrafosParaSustituir(contenedor: Element): Element[] {
   const out = hijosW(contenedor, 'p')
   for (const tbl of hijosW(contenedor, 'tbl')) {
-    for (const tr of hijosW(tbl, 'tr')) {
-      for (const tc of hijosW(tr, 'tc')) out.push(...hijosW(tc, 'p'))
+    for (const fila of celdasPorFila(tbl)) {
+      for (const tc of fila) out.push(...hijosW(tc, 'p'))
     }
   }
   return out

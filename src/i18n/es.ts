@@ -49,6 +49,28 @@ export default {
     leccion: 'Lección {n} ({rango})',
     pendiente: 'La edición de cada lección y la generación del Word llegan en la Fase 4.',
   },
+  docx: {
+    errores: {
+      noEsWord: 'El archivo no es un documento de Word (.docx) válido.',
+      caracterNoValido: 'El texto contiene un carácter que Word no admite ({caracter}): {texto}',
+      tablaIrregular: 'Una tabla de la plantilla tiene filas con menos celdas que columnas.',
+      relacionRota: 'El documento hace referencia a una parte que no existe ({id}).',
+      sinEstilos: 'El documento base no tiene estilos.',
+      faltanDatosGenerales: 'Faltan datos generales: título de la lección, trimestre o año.',
+      faltaFecha: 'Falta la fecha de inicio o no es válida.',
+      faltaPlantillaInicial: 'Falta la plantilla inicial.',
+      faltaPlantillaRepetida: 'Falta la plantilla repetida.',
+      sinLecciones: 'El proyecto no tiene lecciones.',
+      sinContenido: 'No hay nada que generar: no se usa ninguna plantilla.',
+    },
+    avisos: {
+      preguntaViernesSinTag: 'La plantilla no tiene el tag {tag}; la pregunta del viernes no aparece en las lecciones {lecciones}.',
+      tagsSinSustituir: 'Tags sin sustituir en el documento: {tags}',
+      contenidoSinMarcador: 'No se encontró {tag}; el contenido de la lección {leccion} no se ha insertado.',
+      propiedadesPersonalizadas: 'Las propiedades personalizadas del documento añadido se han ignorado.',
+      notasAlPie: 'El documento añadido tiene notas al pie que no se han podido copiar.',
+    },
+  },
   diag: {
     titulo: 'Diagnóstico (Fase 0)',
     biblia: 'Probar descarga bíblica (Ioan 3)',

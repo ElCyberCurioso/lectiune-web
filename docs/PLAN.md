@@ -207,14 +207,18 @@ Reproduce la semántica de python-docx que usa el código actual, no toda la lib
 
 | Fichero | Contenido |
 |---|---|
-| `paquete.ts` | Abrir/guardar .docx con JSZip; leer/escribir `document.xml`, `styles.xml`, relaciones, `[Content_Types].xml` |
-| `parrafos.ts` | `parrafos(body)` = `w:p` hijos directos (como `doc.paragraphs`), también en tablas y cabeceras/pies; `runs(p)` = `w:r` hijos directos; `textoRun` (`w:tab`→`\t`, `w:br`/`w:cr`→`\n`); `ponerTextoRun` (conserva `w:rPr`, `\t`→`w:tab`, `\n`→`w:br`, `xml:space="preserve"`) |
-| `tags.ts` | `sustituirTagsParrafo` con los **dos intentos** (dentro de un run; si está partido, unir el texto en el primer run), `sustituirTagsDocumento`, `limpiarTags` |
-| `estilos.ts` | `RE_STYLE_REF`, `tipoDeTag`, `construirMapaEstilos` (primera aparición), `limpiarReferenciasEstilo` |
-| `expandir.ts` | `expandirContenido`: clonar párrafo de referencia, formato del primer run, versículos con número en superíndice y `w:br`, TAB = `w:br` + `w:tab`, `break_after` = párrafo vacío, borrar el marcador |
-| `componer.ts` | Subconjunto de docxcompose (§1.4): salto de página, copiar cuerpo sin `w:sectPr`, quitar `headerReference`/`footerReference`, estilos que falten (con su cadena `basedOn`), relaciones referenciadas, renumerar marcadores |
-| `generarWord.ts` | Paso 2 completo (portada, fechas, renombrados, unión, nombre de salida) |
-| `generarFinal.ts` | Paso 4 completo (numeración de preguntas, mapa de estilos, expansión, preguntas diarias, limpieza) |
+| `xml.ts` | Espacios de nombres, `@xmldom/xmldom` (parsear, serializar, recorrer, copiar entre documentos) |
+| `paquete.ts` | Paquete OPC con JSZip: partes con caché, relaciones (`rId` libre como python-docx), `[Content_Types].xml`, siguiente nombre de parte |
+| `documento.ts` | Abrir un .docx (`noEsWord`), secciones, cabecera/pie por defecto de cada sección (get-or-add de python-docx, misma plantilla XML) |
+| `errores.ts` | `ErrorDocx` y `AvisoDocx` con código + parámetros (textos en `i18n` → `docx.errores` / `docx.avisos`); caracteres que lxml rechaza |
+| `parrafos.ts` | `w:p` hijos directos (como `doc.paragraphs`) y celdas de tabla con la rejilla de python-docx (`gridSpan`/`vMerge` repetidos); `runs(p)` = `w:r` hijos directos; `textoRun` (`w:tab`→`	`, `w:br`/`w:cr`→`
+`); `ponerTextoRun` (conserva `w:rPr`, `	`→`w:tab`, `
+`→`w:br`, `xml:space="preserve"` con el `strip()` de Python) |
+| `tags.ts` | `sustituirTagsParrafo` con los **dos intentos** (dentro de un run; si está partido, unir el texto en el primer run), `sustituirTagsDocumento` (cuerpo, tablas, cabeceras y pies de cada sección), `limpiarTags`, `tagsRestantes` |
+| `expandir.ts` | `RE_STYLE_REF`, `tipoDeTag`, `construirMapaEstilos` (primera aparición), `limpiarReferenciasEstilo`, `expandirContenido`: clonar párrafo de referencia, formato del primer run, versículos con número en superíndice y `w:br`, TAB = `w:br` + `w:tab`, `break_after` = párrafo vacío, borrar el marcador |
+| `componer.ts` | Puerto de `Composer.append` de docxcompose 1.4.0 (§1.4) con sus mismas rarezas: estilos por nombre (con `basedOn`/`next`/`link`), numeraciones y reinicio de listas, imágenes (sin duplicar), diagramas, VML, notas al pie, hipervínculos, marcadores y `docPr` renumerados, secciones, cabeceras/pies |
+| `generarWord.ts` | Paso 2 completo (portada, fechas, renombrados, unión, nombre de salida, avisos) |
+| `generarFinal.ts` | Paso 4 completo (numeración de preguntas, mapa de estilos, expansión, preguntas diarias, limpieza, avisos) |
 
 Se ejecuta en el hilo principal con cesión entre lecciones (`await` + barra de progreso): son 13 documentos
 pequeños. Si resultara lento, el mismo código corre en un worker sin cambios gracias a `@xmldom/xmldom`
@@ -334,11 +338,23 @@ Para comprobar que la web produce lo mismo que Python sin tocar el proyecto orig
 - [x] Tests (750): ida y vuelta del `.json` byte a byte, migración v1→v2, tags, fechas, formato oración.
       En el navegador: abrir → guardar → mismo contenido byte a byte que el re-guardado de Python.
 
-### Fase 3 — Motor Word (L)
-- [ ] Módulos de §2.2.
-- [ ] Tests con plantillas reales: comparar `word/document.xml` normalizado con las salidas de Fase 1
-      (paso 2 y paso 4), incluidas las preguntas diarias del viernes.
-- [ ] Aviso si quedan tags sin sustituir o preguntas del viernes sin tag en la plantilla.
+### Fase 3 — Motor Word (L) · hecha
+- [x] Módulos de §2.2.
+- [x] Tests con plantillas reales: forma canónica (`tests/docx/normalizar.ts`) de documento, estilos, numeración,
+      ajustes, cabeceras, pies, notas, relaciones y tipos de contenido **idéntica** a la de Python en paso 2, paso 4
+      sin estilos, paso 4 con `plantillaEstilos` y pasos 2 + 4 hechos en la web; con el proyecto sintético (en el
+      repo) y con `2027T1_9.json` (local), incluidas las preguntas diarias del viernes.
+- [x] Unión de documentos contra docxcompose con un caso sintético que usa lo que las plantillas no tocan
+      (`herramientas/referencia/generar_componer.py` → `tests/fixtures/componer/`): listas que se reinician,
+      estilos con otro id, estilos y estilos enlazados que faltan, imágenes repetidas, hipervínculos, marcadores,
+      tablas, varias secciones y cabecera.
+- [x] Avisos `tagsSinSustituir` (sin contar los marcadores que rellena el paso 4), `preguntaViernesSinTag`
+      (más preguntas que tags en la plantilla, con las lecciones afectadas) y `contenidoSinMarcador`;
+      errores con código, textos en español y rumano (un test comprueba que no falta ninguno).
+- [x] Tests de unidad (python-docx: `preserve`, tabuladores, caracteres no válidos, celdas combinadas, cabecera
+      y pie creados; expansión; numeración de preguntas; bloque bíblico). 777 tests en total.
+- [x] Word abre sin reparar todo lo generado en la web (paso 2, paso 4, unión) y da el mismo número de páginas
+      que las salidas de Python (real: 94 y 168; sintético: 24 y 23; unión: 4).
 
 ### Fase 4 — Pestaña 2 + editor de lección (M)
 - [ ] Datos generales, cálculo y lista de lecciones ("Editar Lección N (dd mes – dd mes)").
@@ -392,7 +408,7 @@ Para comprobar que la web produce lo mismo que Python sin tocar el proyecto orig
 │  ├─ modelo/{tipos,estructura,migracion,fechas,constantes,texto}.ts
 │  ├─ stores/{proyecto,ajustes}.ts
 │  ├─ io/{archivos,persistencia}.ts
-│  ├─ docx/{paquete,parrafos,tags,estilos,expandir,componer,generarWord,generarFinal}.ts
+│  ├─ docx/{xml,paquete,documento,errores,parrafos,tags,expandir,componer,generarWord,generarFinal}.ts
 │  ├─ biblia/{libros,referencia,parser,cliente}.ts
 │  ├─ pdf/{pdf.worker,filtrar,referencias,anexo}.ts
 │  ├─ pestanas/{FiltrarPdf,GeneradorWord,DisenoEstructura,Contenido,PdfBiblico}.vue
@@ -414,7 +430,7 @@ Dependencias: `vue`, `pinia`, `vue-i18n`, `jszip`, `@xmldom/xmldom`, `idb-keyval
 | `\b` en JS solo reconoce letras ASCII: `\bși\b` o un libro que empiece por Ț fallarían | Usar `(?<![\p{L}\p{N}_])` / `(?![\p{L}\p{N}_])` con la bandera `u`; tests con los casos de Fase 1 |
 | Escritura de texto rumano en el anexo con mupdf.js | Validación en Fase 0; alternativa pdf-lib + fontkit para esas páginas |
 | Diferencias de extracción de texto (mupdf vs pypdf) en el filtrado | Comparar páginas conservadas con Fase 1 |
-| Unión de documentos distinta a docxcompose | Subconjunto documentado (§1.4) + comparación de `document.xml` |
+| Unión de documentos distinta a docxcompose | Puerto de `Composer.append` + comparación de todas las partes con Python (plantillas reales y caso sintético) |
 | La web bíblica cambia el HTML o quita CORS | Parser aislado y probado con HTML guardado; caché de lo ya consultado; mensaje claro de error |
 | Brave sin File System Access | Vía principal por subida/descarga (§4) |
 | Pérdida de trabajo al cerrar la pestaña | Autosave IndexedDB + aviso al cerrar + "Recuperar sesión" |

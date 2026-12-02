@@ -1,0 +1,112 @@
+// Paso 4: rellena el documento del paso 2 con el contenido de cada día (textos, preguntas
+// numeradas, conclusiones, textos bíblicos) y las preguntas del viernes
+// (puerto de App.generar_documento_preguntas del escritorio).
+import { DIAS_ORDEN, tagsDia } from '../modelo/estructura.ts'
+import { sinExtension, stripPython } from '../modelo/python.ts'
+import type { Leccion, Proyecto } from '../modelo/tipos.ts'
+import { abrirDocumento } from './documento.ts'
+import type { AvisoDocx } from './errores.ts'
+import { construirMapaEstilos, expandirContenido, limpiarReferenciasEstilo, type ParContenido } from './expandir.ts'
+import { avisosPreguntasSinTag, type DatosDocx, type ResultadoDocx } from './generarWord.ts'
+import { limpiarTagsDocumento, sustituirTagsDocumento, tagsRestantes, type Reemplazos } from './tags.ts'
+
+/**
+ * Campos de la lección con las preguntas de estudio numeradas ("1. …"); el contador empieza en 1
+ * en cada lección. Las preguntas diarias del viernes no se cuentan ni se numeran.
+ */
+export function camposNumerados(l: Leccion): Record<string, string> {
+  const campos = { ...l.campos_plan }
+  let q = 0
+  for (const dia of DIAS_ORDEN) {
+    const cfg = l.dia_configs[dia]
+    if (!cfg) continue
+    for (const tag of tagsDia(cfg, dia)) {
+      if (!tag.startsWith('pregunta') || tag.startsWith('preguntaDiaria')) continue
+      q++
+      const valor = campos[tag] ?? ''
+      if (valor) campos[tag] = `${q}. ${valor}`
+    }
+  }
+  return campos
+}
+
+/** Pares (tag, valor, línea en blanco) de un día, sin los tags del paso 2 ni las preguntas del viernes. */
+export function paresDia(l: Leccion, campos: Record<string, string>, dia: (typeof DIAS_ORDEN)[number]): ParContenido[] {
+  const pares: ParContenido[] = []
+  for (const t of tagsDia(l.dia_configs[dia], dia)) {
+    if (t.startsWith('titulo') || t === 'versiculoLeccion' || t === 'referencia') continue
+    if (t.startsWith('preguntaDiaria')) continue
+    const bib = l.textos_biblicos[t]
+    if (t.startsWith('texto') && bib?.libro) {
+      // Bloque bíblico: referencia y versículos juntos; la línea en blanco va al final
+      pares.push(['referencia', stripPython(`${bib.libro} ${bib.capitulo}:${bib.rango}`), false])
+      pares.push(['versiculoLeccion', bib.texto, true])
+    } else {
+      pares.push([t, campos[t] ?? '', true])
+    }
+  }
+  return pares
+}
+
+export function nombreFinal(nombreEntrada: string): string {
+  const base = nombreEntrada.slice(Math.max(nombreEntrada.lastIndexOf('/'), nombreEntrada.lastIndexOf('\\')) + 1)
+  return `${sinExtension(base)}_Final.docx`
+}
+
+/**
+ * @param entrada documento generado en el paso 2
+ * @param estilos plantilla de estilos con párrafos `<_ref_tipo>`; sin ella se buscan en el propio documento
+ */
+export async function generarFinal(
+  entrada: DatosDocx,
+  nombreEntrada: string,
+  p: Proyecto,
+  estilos: DatosDocx | null,
+  progreso?: (hecho: number, total: number) => void,
+): Promise<ResultadoDocx> {
+  const lecciones = p.lecciones.map((l) => ({ l, campos: camposNumerados(l) }))
+  const total = lecciones.length + 1
+  let hecho = 0
+  const avanzar = () => progreso?.(++hecho, total)
+  const avisos: AvisoDocx[] = []
+
+  const doc = await abrirDocumento(entrada)
+  const mapa = construirMapaEstilos(estilos ? await abrirDocumento(estilos) : doc)
+
+  lecciones.forEach(({ l, campos }, i) => {
+    for (const dia of DIAS_ORDEN) {
+      if (!l.dia_configs[dia]) continue
+      const pares = paresDia(l, campos, dia)
+      const marcador = `<contenido${dia}Leccion${i + 1}>`
+      if (!expandirContenido(doc, marcador, pares, mapa) && pares.some(([, v]) => v)) {
+        avisos.push({ codigo: 'contenidoSinMarcador', params: { tag: marcador, leccion: String(i + 1) } })
+      }
+    }
+    avanzar()
+  })
+  limpiarReferenciasEstilo(doc)
+
+  // Preguntas del viernes (renombradas por lección en el paso 2)
+  const reps: Reemplazos = {}
+  lecciones.forEach(({ l, campos }, i) => {
+    for (const tag of tagsDia(l.dia_configs.Viernes, 'Viernes')) {
+      if (tag.startsWith('preguntaDiaria')) reps[`<${tag}Leccion${i + 1}>`] = campos[tag] ?? ''
+    }
+  })
+  const encontrados = await sustituirTagsDocumento(doc, reps)
+  limpiarTagsDocumento(doc, /<preguntaDiaria\p{Nd}+Leccion\p{Nd}+>/u)
+
+  const faltan = new Map<string, number[]>()
+  for (const [tag, valor] of Object.entries(reps)) {
+    const m = /^<(preguntaDiaria\d+)Leccion(\d+)>$/.exec(tag)
+    if (m && valor && !encontrados.has(tag)) faltan.set(`<${m[1]}>`, [...(faltan.get(`<${m[1]}>`) ?? []), Number(m[2])])
+  }
+  avisos.push(...avisosPreguntasSinTag(faltan))
+
+  const restantes = await tagsRestantes(doc)
+  if (restantes.length) avisos.push({ codigo: 'tagsSinSustituir', params: { tags: restantes.join(' ') } })
+
+  const datos = await doc.paquete.generar()
+  avanzar()
+  return { datos, nombre: nombreFinal(nombreEntrada), avisos }
+}

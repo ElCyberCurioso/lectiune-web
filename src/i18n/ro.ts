@@ -49,6 +49,28 @@ export default {
     leccion: 'Lecția {n} ({rango})',
     pendiente: 'Editarea fiecărei lecții și generarea documentului Word vin în Faza 4.',
   },
+  docx: {
+    errores: {
+      noEsWord: 'Fișierul nu este un document Word (.docx) valid.',
+      caracterNoValido: 'Textul conține un caracter pe care Word nu îl acceptă ({caracter}): {texto}',
+      tablaIrregular: 'Un tabel din șablon are rânduri cu mai puține celule decât coloane.',
+      relacionRota: 'Documentul face referire la o parte care nu există ({id}).',
+      sinEstilos: 'Documentul de bază nu are stiluri.',
+      faltanDatosGenerales: 'Lipsesc datele generale: titlul lecției, trimestrul sau anul.',
+      faltaFecha: 'Data de început lipsește sau nu este validă.',
+      faltaPlantillaInicial: 'Lipsește șablonul inițial.',
+      faltaPlantillaRepetida: 'Lipsește șablonul repetat.',
+      sinLecciones: 'Proiectul nu are lecții.',
+      sinContenido: 'Nu este nimic de generat: nu se folosește niciun șablon.',
+    },
+    avisos: {
+      preguntaViernesSinTag: 'Șablonul nu are eticheta {tag}; întrebarea de vineri nu apare în lecțiile {lecciones}.',
+      tagsSinSustituir: 'Etichete neînlocuite în document: {tags}',
+      contenidoSinMarcador: 'Nu s-a găsit {tag}; conținutul lecției {leccion} nu a fost inserat.',
+      propiedadesPersonalizadas: 'Proprietățile personalizate ale documentului adăugat au fost ignorate.',
+      notasAlPie: 'Documentul adăugat are note de subsol care nu au putut fi copiate.',
+    },
+  },
   diag: {
     titulo: 'Diagnostic (Faza 0)',
     biblia: 'Test descărcare biblică (Ioan 3)',
