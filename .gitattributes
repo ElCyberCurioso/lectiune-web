@@ -1,0 +1,9 @@
+# Finales de línea LF en el repo y en la copia de trabajo (Windows incluido)
+* text=auto eol=lf
+
+# Binarios: nunca tocar
+*.docx binary
+*.pdf binary
+*.png binary
+*.ttf binary
+*.wasm binary
