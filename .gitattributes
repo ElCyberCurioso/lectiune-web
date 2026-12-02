@@ -7,3 +7,6 @@
 *.png binary
 *.ttf binary
 *.wasm binary
+
+# Ficheros de paridad con la versión de escritorio: bytes exactos (CRLF incluido), sin normalizar
+tests/fixtures/**/*.json -text

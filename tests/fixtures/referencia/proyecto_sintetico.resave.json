@@ -1,0 +1,715 @@
+{
+    "version": 2,
+    "titulo_leccion": "Lecții de probă",
+    "trimestre": "02",
+    "anio": "2027",
+    "num_lecciones": "3",
+    "fecha_inicio": "2027-04-01",
+    "plantilla_inicial": "",
+    "plantilla_repetida": "",
+    "directorio_salida": "",
+    "nombre_archivo_salida": "",
+    "usar_plantilla_inicial": true,
+    "usar_plantilla_repetida": true,
+    "lecciones": [
+        {
+            "titulo_estudio": "Studiul 1: titlu de probă",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "„Verset de memorat al lecției 1.”",
+                "referencia": "Ioan 1:2",
+                "textoSabado1": "Paragraf textoSabado1 L1. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "tituloDomingo": "Titlu Domingo L1",
+                "textoDomingo1": "Paragraf textoDomingo1 L1. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "tituloLunes": "Titlu Lunes L1",
+                "tituloMartes": "Titlu Martes L1",
+                "tituloMiercoles": "Titlu Miercoles L1",
+                "tituloJueves": "Titlu Jueves L1",
+                "tituloViernes": "Titlu Viernes L1",
+                "textoViernes1": "Paragraf textoViernes1 L1. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "preguntaDiaria1": "Întrebare zilnică 1 L1",
+                "preguntaDiaria2": "Întrebare zilnică 2 L1",
+                "preguntaDiaria3": "Întrebare zilnică 3 L1",
+                "preguntaDiaria4": "Întrebare zilnică 4 L1",
+                "preguntaDiaria5": "Întrebare zilnică 5 L1"
+            },
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Studiul 2: titlu de probă",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "„Verset de memorat al lecției 2.”",
+                "referencia": "Ioan 2:3",
+                "textoSabado1": "Paragraf textoSabado1 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "tituloDomingo": "Titlu Domingo L2",
+                "textoDomingo1": "Paragraf textoDomingo1 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "preguntaDomingo1": "Întrebare preguntaDomingo1 L2?",
+                "textoDomingo4": "Paragraf textoDomingo4 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "conclusionDomingo": "Concluzie Domingo L2.",
+                "tituloLunes": "Titlu Lunes L2",
+                "textoLunes1": "Paragraf textoLunes1 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "preguntaLunes1": "Întrebare preguntaLunes1 L2?",
+                "textoLunes4": "Paragraf textoLunes4 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "conclusionLunes": "Concluzie Lunes L2.",
+                "tituloMartes": "Titlu Martes L2",
+                "textoMartes1": "Paragraf textoMartes1 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "preguntaMartes1": "Întrebare preguntaMartes1 L2?",
+                "textoMartes4": "Paragraf textoMartes4 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "conclusionMartes": "Concluzie Martes L2.",
+                "tituloMiercoles": "Titlu Miercoles L2",
+                "textoMiercoles1": "Paragraf textoMiercoles1 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "preguntaMiercoles1": "Întrebare preguntaMiercoles1 L2?",
+                "textoMiercoles4": "Paragraf textoMiercoles4 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "conclusionMiercoles": "Concluzie Miercoles L2.",
+                "tituloJueves": "Titlu Jueves L2",
+                "textoJueves1": "Paragraf textoJueves1 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "preguntaJueves1": "Întrebare preguntaJueves1 L2?",
+                "textoJueves4": "Paragraf textoJueves4 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "conclusionJueves": "Concluzie Jueves L2.",
+                "tituloViernes": "Titlu Viernes L2",
+                "textoViernes1": "Paragraf textoViernes1 L2. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "preguntaDiaria1": "Întrebare zilnică 1 L2",
+                "preguntaDiaria2": "Întrebare zilnică 2 L2",
+                "preguntaDiaria3": "Întrebare zilnică 3 L2"
+            },
+            "textos_biblicos": {
+                "textoDomingo2": {
+                    "libro": "Psalmii",
+                    "capitulo": "22",
+                    "rango": "2-3",
+                    "texto": "2 Verset biblic de probă.\n3 Alt verset."
+                },
+                "textoDomingo3": {
+                    "libro": "Psalmii",
+                    "capitulo": "22",
+                    "rango": "3-4",
+                    "texto": "3 Verset biblic de probă.\n4 Alt verset."
+                },
+                "textoLunes2": {
+                    "libro": "Psalmii",
+                    "capitulo": "22",
+                    "rango": "2-3",
+                    "texto": "2 Verset biblic de probă.\n3 Alt verset."
+                },
+                "textoLunes3": {
+                    "libro": "Psalmii",
+                    "capitulo": "22",
+                    "rango": "3-4",
+                    "texto": "3 Verset biblic de probă.\n4 Alt verset."
+                },
+                "textoMartes2": {
+                    "libro": "Psalmii",
+                    "capitulo": "22",
+                    "rango": "2-3",
+                    "texto": "2 Verset biblic de probă.\n3 Alt verset."
+                },
+                "textoMartes3": {
+                    "libro": "Psalmii",
+                    "capitulo": "22",
+                    "rango": "3-4",
+                    "texto": "3 Verset biblic de probă.\n4 Alt verset."
+                },
+                "textoMiercoles2": {
+                    "libro": "Psalmii",
+                    "capitulo": "22",
+                    "rango": "2-3",
+                    "texto": "2 Verset biblic de probă.\n3 Alt verset."
+                },
+                "textoMiercoles3": {
+                    "libro": "Psalmii",
+                    "capitulo": "22",
+                    "rango": "3-4",
+                    "texto": "3 Verset biblic de probă.\n4 Alt verset."
+                },
+                "textoJueves2": {
+                    "libro": "Psalmii",
+                    "capitulo": "22",
+                    "rango": "2-3",
+                    "texto": "2 Verset biblic de probă.\n3 Alt verset."
+                },
+                "textoJueves3": {
+                    "libro": "Psalmii",
+                    "capitulo": "22",
+                    "rango": "3-4",
+                    "texto": "3 Verset biblic de probă.\n4 Alt verset."
+                }
+            },
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 2
+                        },
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 0
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 3,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "texto",
+                            "num_textos": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "titulo_estudio": "Studiul 3: titlu de probă",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "Titlu vechi Domingo",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "Titlu vechi Lunes",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {
+                "versiculoLeccion": "„Verset de memorat al lecției 3.”",
+                "referencia": "Ioan 3:4",
+                "textoSabado1": "Paragraf textoSabado1 L3. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "preguntaDomingo1": "Întrebare preguntaDomingo1 L3?",
+                "conclusionDomingo": "Concluzie Domingo L3.",
+                "preguntaLunes1": "Întrebare preguntaLunes1 L3?",
+                "conclusionLunes": "Concluzie Lunes L3.",
+                "tituloMartes": "Titlu Martes L3",
+                "conclusionMartes": "Concluzie Martes L3.",
+                "textoMartes1": "Paragraf textoMartes1 L3. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "tituloMiercoles": "Titlu Miercoles L3",
+                "preguntaMiercoles1": "Întrebare preguntaMiercoles1 L3?",
+                "conclusionMiercoles": "Concluzie Miercoles L3.",
+                "tituloJueves": "Titlu Jueves L3",
+                "preguntaJueves1": "Întrebare preguntaJueves1 L3?",
+                "conclusionJueves": "Concluzie Jueves L3.",
+                "tituloViernes": "Titlu Viernes L3",
+                "textoViernes1": "Paragraf textoViernes1 L3. Șir cu diacritice: ăâîșț ĂÂÎȘȚ.",
+                "preguntaDiaria1": "Întrebare zilnică 1 L3",
+                "preguntaDiaria2": "Întrebare zilnică 2 L3",
+                "preguntaDiaria3": "Întrebare zilnică 3 L3",
+                "preguntaDiaria4": "Întrebare zilnică 4 L3",
+                "preguntaDiaria5": "Întrebare zilnică 5 L3",
+                "preguntaDiaria6": "Întrebare zilnică 6 L3",
+                "preguntaDiaria7": "Întrebare zilnică 7 L3"
+            },
+            "textos_biblicos": {
+                "textoDomingo1": {
+                    "libro": "Psalmii",
+                    "capitulo": "23",
+                    "rango": "1-2",
+                    "texto": "1 Verset biblic de probă.\n2 Alt verset."
+                },
+                "textoDomingo2": {
+                    "libro": "Psalmii",
+                    "capitulo": "23",
+                    "rango": "2-3",
+                    "texto": "2 Verset biblic de probă.\n3 Alt verset."
+                },
+                "textoLunes1": {
+                    "libro": "Psalmii",
+                    "capitulo": "23",
+                    "rango": "1-2",
+                    "texto": "1 Verset biblic de probă.\n2 Alt verset."
+                },
+                "textoLunes2": {
+                    "libro": "Psalmii",
+                    "capitulo": "23",
+                    "rango": "2-3",
+                    "texto": "2 Verset biblic de probă.\n3 Alt verset."
+                },
+                "textoMiercoles1": {
+                    "libro": "Psalmii",
+                    "capitulo": "23",
+                    "rango": "1-2",
+                    "texto": "1 Verset biblic de probă.\n2 Alt verset."
+                },
+                "textoMiercoles2": {
+                    "libro": "Psalmii",
+                    "capitulo": "23",
+                    "rango": "2-3",
+                    "texto": "2 Verset biblic de probă.\n3 Alt verset."
+                },
+                "textoJueves1": {
+                    "libro": "Psalmii",
+                    "capitulo": "23",
+                    "rango": "1-2",
+                    "texto": "1 Verset biblic de probă.\n2 Alt verset."
+                },
+                "textoJueves2": {
+                    "libro": "Psalmii",
+                    "capitulo": "23",
+                    "rango": "2-3",
+                    "texto": "2 Verset biblic de probă.\n3 Alt verset."
+                }
+            },
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [
+                        "tituloMartes",
+                        "conclusionMartes",
+                        "textoMartes1"
+                    ],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": [
+                        {
+                            "tipo": "pregunta",
+                            "num_textos": 1
+                        },
+                        {
+                            "tipo": "conclusion",
+                            "num_textos": 1
+                        }
+                    ]
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 7,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        }
+    ]
+}

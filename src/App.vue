@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { cambiarIdioma, type Idioma } from './i18n'
 import { tema } from './tema'
+import { useProyectoStore } from './stores/proyecto.ts'
+import BarraArchivo from './componentes/BarraArchivo.vue'
+import ResumenProyecto from './componentes/ResumenProyecto.vue'
 import Diagnostico from './diagnostico/Diagnostico.vue'
 
 const { t, locale } = useI18n()
+const store = useProyectoStore()
+onMounted(() => void store.iniciar())
 
 const mostrarDiagnostico = new URLSearchParams(location.search).has('diag')
 
@@ -45,6 +50,8 @@ function alCambiarIdioma(e: Event) {
     </div>
   </header>
 
+  <BarraArchivo />
+
   <nav class="pestanas" role="tablist">
     <button
       v-for="p in pestanas"
@@ -60,6 +67,7 @@ function alCambiarIdioma(e: Event) {
 
   <main class="contenido">
     <Diagnostico v-if="activa === 'diag'" />
+    <ResumenProyecto v-else-if="activa === 'generador'" />
     <p v-else class="suave">{{ t('comun.enConstruccion') }}</p>
   </main>
 </template>

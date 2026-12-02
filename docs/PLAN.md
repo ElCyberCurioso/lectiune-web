@@ -282,8 +282,9 @@ clásica, que funciona en cualquier navegador, y la API se usa solo si está dis
 
 **Compatibilidad del `.json`** (D6): se lee y escribe el esquema v2 con las mismas claves, `indent` 4 y
 caracteres sin escapar. Las claves `plantilla_*` y `directorio_salida` se conservan intactas (la web no las usa
-como rutas). Los campos legado se conservan. Única diferencia esperada al guardar: fin de línea LF en vez de CRLF.
-Test: abrir `2027T1_9.json` → guardar → comparar ignorando fin de línea = sin diferencias.
+como rutas). Los campos legado se conservan. La web escribe también CRLF, así que el fichero sale **byte a byte
+igual** que si lo guardara la versión de escritorio. Test: los 10 `.json` reales (`2027T1.json` … `2027T1_9.json`)
+abiertos y guardados = re-guardado de Python, sin una sola diferencia.
 
 ---
 
@@ -294,7 +295,8 @@ Tamaño: S (≤1 día) · M (2–4 días) · L (≥1 semana). Nada de lo siguien
 ### Fase 0 — Esqueleto y pruebas de viabilidad (S–M) · bloqueante
 - [x] Repo nuevo: Vite 8 + Vue 3.5 + TS 6 + Pinia + vue-i18n + Vitest; `base: '/lectiune-web/'`; AGPL-3.0-or-later.
 - [x] GitHub Actions (`.github/workflows/deploy.yml`): `npm ci` → `npm test` → `npm run build` → Pages.
-- [ ] Publicar en Pages y repetir `?diag` en Brave con Shields activos (pendiente: crear el repo en GitHub).
+- [x] Publicado en Pages: https://elcybercurioso.github.io/lectiune-web/
+- [ ] Repetir `?diag` en Brave con Shields activos (lo comprueba el usuario en su navegador).
 - [x] Descarga bíblica desde el navegador (build de producción, Chromium): HTTP 200, 36 versículos de Ioan 3, ~0,8 s.
 - [x] mupdf.js 1.28.6 (Node, PDF real de la guía):
   - Filtrado: 168 → 91 páginas, **las mismas 91 que Python** y con texto idéntico (~1,2 s).
@@ -310,21 +312,27 @@ Tamaño: S (≤1 día) · M (2–4 días) · L (≥1 semana). Nada de lo siguien
 Convención adoptada: imports con extensión `.ts` y solo sintaxis TypeScript «borrable» (`erasableSyntaxOnly`), para
 que Node 22 ejecute directamente los módulos de `src/` desde los scripts de `herramientas/`.
 
-### Fase 1 — Referencias de paridad (S)
+### Fase 1 — Referencias de paridad (S) · hecha
 Para comprobar que la web produce lo mismo que Python sin tocar el proyecto original:
-- [ ] Scripts en el repo nuevo (`herramientas/referencia/`) que **importan** `lectiune` desde la carpeta original
-      en solo lectura (`python -B`, sin `__pycache__`; la caché bíblica redirigida a una carpeta temporal) y generan:
-      paso 2 y paso 4 de `2027T1_9.json`, el PDF filtrado, la lista de citas detectadas y el anexo.
-- [ ] Tablas de casos para tests: `DiaConfig.tags()` de todas las configuraciones del proyecto,
-      `a_formato_oracion` de todos los títulos, `detectar_en_texto` del texto de cada página.
-- [ ] Salidas en `referencia/` (en `.gitignore`: contienen texto de la guía). En el repo solo fixtures sintéticos.
+- [x] `herramientas/referencia/generar_referencia.py [sinteticos|proyecto|word|pdf]` **importa** `lectiune` desde la
+      carpeta original en solo lectura (`python -B`; caché bíblica copiada a una carpeta temporal; diálogos de Tk
+      sustituidos) y comprueba al terminar, con una instantánea, que el original sigue intacto (sale con código 2 si no).
+      Genera: paso 2 y paso 4 (con y sin estilos) de `2027T1_9.json`, filtro del PDF (91 páginas), texto por página,
+      citas detectadas y el anexo en sus tres variantes (con textos, solo párrafos, sin comentarios).
+- [x] Tablas de casos: `DiaConfig.tags()`/`from_dict` de todas las configuraciones (sintéticas y del proyecto real),
+      migración, fechas, `a_formato_oracion` de todos los títulos, `normalizar_diacriticos`, `detectar_en_texto`.
+- [x] Salidas reales en `referencia/` (en `.gitignore`: contienen texto de la guía). En el repo solo fixtures
+      sintéticos (`tests/fixtures/referencia/`, con `-text` en `.gitattributes` para conservar el CRLF).
 
-### Fase 2 — Modelo y proyecto (M)
-- [ ] `modelo/tipos.ts` (esquema v2), `estructura.ts`, `fechas.ts`, `constantes.ts`, `texto.ts`, `migracion.ts`.
-- [ ] `stores/proyecto.ts`: nuevo, abrir, guardar, versión `_N`, marca de cambios, autosave (IndexedDB con
-      `idb-keyval`), `beforeunload`.
-- [ ] `io/archivos.ts` con la vía principal y la mejora progresiva de §4.
-- [ ] Tests: ida y vuelta del `.json`, migración v1→v2, tags, fechas, formato oración (contra Fase 1).
+### Fase 2 — Modelo y proyecto (M) · hecha
+- [x] `modelo/tipos.ts` (esquema v2), `estructura.ts`, `fechas.ts`, `constantes.ts`, `texto.ts`, `migracion.ts`,
+      `proyecto.ts` (abrir/serializar con la misma conversión de tipos que Tk) y `python.ts` (`int()`, booleanos Tcl…).
+- [x] `stores/proyecto.ts`: nuevo, abrir, guardar, guardar como, versión `_N`, marca de cambios, autoguardado en
+      IndexedDB (`idb-keyval`, 0,8 s tras el último cambio) con recuperación al abrir la página, `beforeunload`.
+- [x] `io/archivos.ts` con la vía principal y la mejora progresiva de §4.
+- [x] Barra de archivo (Ctrl+S / Ctrl+Shift+S) y datos generales + lista de lecciones en la pestaña 2.
+- [x] Tests (750): ida y vuelta del `.json` byte a byte, migración v1→v2, tags, fechas, formato oración.
+      En el navegador: abrir → guardar → mismo contenido byte a byte que el re-guardado de Python.
 
 ### Fase 3 — Motor Word (L)
 - [ ] Módulos de §2.2.

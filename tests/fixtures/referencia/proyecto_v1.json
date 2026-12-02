@@ -1,0 +1,146 @@
+{
+ "titulo_leccion": "Titlu de probă",
+ "trimestre": "02",
+ "anio": "2027",
+ "num_lecciones": 3,
+ "fecha_inicio": "2027-04-01",
+ "plantilla_inicial": "C:/plantillas/plantillaLectiune.docx",
+ "usar_plantilla_repetida": false,
+ "lecciones": [
+  {
+   "titulo_estudio": "Studiul unu",
+   "versiculo": "Versetul de memorat",
+   "referencia": "Ioan 3:16",
+   "texto_sabado": "Text sabat\ncu salt de linie\tși tab",
+   "texto_viernes": "Text vineri",
+   "preguntas": [
+    "Întrebarea 1",
+    "Întrebarea 2"
+   ],
+   "dias_semana": {
+    "Domingo": {
+     "titulo": "Titlu duminică",
+     "texto1": "T1"
+    },
+    "Lunes": {}
+   },
+   "campos_plan": {
+    "tituloLunes": "Titlu luni",
+    "textoLunes1": "Ghilimele \" și \\ backslash"
+   },
+   "dia_configs": {
+    "Sabado": {
+     "tiene_titulo": false,
+     "tiene_versiculo": true,
+     "tiene_referencia": true,
+     "num_parrafos": 1,
+     "num_preguntas": 0,
+     "tiene_conclusion": false,
+     "tag_order": [],
+     "bloques": []
+    },
+    "Viernes": {
+     "tiene_titulo": false,
+     "tiene_versiculo": false,
+     "tiene_referencia": false,
+     "num_parrafos": 1,
+     "num_preguntas": 5,
+     "tiene_conclusion": false,
+     "tag_order": [],
+     "bloques": []
+    }
+   }
+  },
+  {
+   "titulo_estudio": "Studiul doi   separator \u0001 control",
+   "num_preguntas_leccion": 2,
+   "preguntas_leccion": [
+    "P1"
+   ],
+   "num_versiculos_leccion": 1,
+   "versiculos_leccion": [],
+   "textos_biblicos": {
+    "textoDomingo2": {
+     "libro": "Ioan",
+     "capitulo": "3"
+    }
+   },
+   "dia_configs": {
+    "Sabado": {
+     "tiene_titulo": false,
+     "tiene_versiculo": true,
+     "tiene_referencia": true,
+     "num_parrafos": 1,
+     "num_preguntas": 0,
+     "tiene_conclusion": false,
+     "tag_order": [],
+     "bloques": []
+    },
+    "Domingo": {
+     "tiene_titulo": true,
+     "tiene_versiculo": false,
+     "tiene_referencia": false,
+     "num_parrafos": 0,
+     "num_preguntas": 0,
+     "tiene_conclusion": false,
+     "tag_order": [],
+     "bloques": []
+    },
+    "Lunes": {
+     "tiene_titulo": true,
+     "tiene_versiculo": false,
+     "tiene_referencia": false,
+     "num_parrafos": 0,
+     "num_preguntas": 0,
+     "tiene_conclusion": false,
+     "tag_order": [],
+     "bloques": []
+    },
+    "Martes": {
+     "tiene_titulo": true,
+     "tiene_versiculo": false,
+     "tiene_referencia": false,
+     "num_parrafos": 0,
+     "num_preguntas": 0,
+     "tiene_conclusion": false,
+     "tag_order": [],
+     "bloques": []
+    },
+    "Miercoles": {
+     "tiene_titulo": true,
+     "tiene_versiculo": false,
+     "tiene_referencia": false,
+     "num_parrafos": 0,
+     "num_preguntas": 0,
+     "tiene_conclusion": false,
+     "tag_order": [],
+     "bloques": []
+    },
+    "Jueves": {
+     "tiene_titulo": true,
+     "tiene_versiculo": false,
+     "tiene_referencia": false,
+     "num_parrafos": 0,
+     "num_preguntas": 0,
+     "tiene_conclusion": false,
+     "tag_order": [],
+     "bloques": []
+    },
+    "Viernes": {
+     "tiene_titulo": false,
+     "tiene_versiculo": false,
+     "tiene_referencia": false,
+     "num_parrafos": 1,
+     "num_preguntas": 5,
+     "tiene_conclusion": false,
+     "tag_order": [
+      "textoViernes1",
+      "preguntaDiaria1"
+     ],
+     "bloques": []
+    }
+   }
+  },
+  {}
+ ]
+}

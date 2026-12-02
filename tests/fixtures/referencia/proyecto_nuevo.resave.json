@@ -1,0 +1,140 @@
+{
+    "version": 2,
+    "titulo_leccion": "",
+    "trimestre": "",
+    "anio": "",
+    "num_lecciones": "1",
+    "fecha_inicio": "2027-01-02",
+    "plantilla_inicial": "",
+    "plantilla_repetida": "",
+    "directorio_salida": "",
+    "nombre_archivo_salida": "",
+    "usar_plantilla_inicial": true,
+    "usar_plantilla_repetida": true,
+    "lecciones": [
+        {
+            "titulo_estudio": "",
+            "versiculo": "",
+            "referencia": "",
+            "texto_sabado": "",
+            "texto_viernes": "",
+            "preguntas": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "dias_semana": {
+                "Domingo": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Lunes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Martes": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Miercoles": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                },
+                "Jueves": {
+                    "titulo": "",
+                    "texto1": "",
+                    "texto2": "",
+                    "conclusion": ""
+                }
+            },
+            "num_preguntas_leccion": 0,
+            "preguntas_leccion": [],
+            "num_versiculos_leccion": 0,
+            "versiculos_leccion": [],
+            "campos_plan": {},
+            "textos_biblicos": {},
+            "dia_configs": {
+                "Sabado": {
+                    "tiene_titulo": false,
+                    "tiene_versiculo": true,
+                    "tiene_referencia": true,
+                    "num_parrafos": 1,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Domingo": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Lunes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Martes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Miercoles": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Jueves": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 0,
+                    "num_preguntas": 0,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                },
+                "Viernes": {
+                    "tiene_titulo": true,
+                    "tiene_versiculo": false,
+                    "tiene_referencia": false,
+                    "num_parrafos": 1,
+                    "num_preguntas": 5,
+                    "tiene_conclusion": false,
+                    "tag_order": [],
+                    "bloques": []
+                }
+            }
+        }
+    ]
+}
