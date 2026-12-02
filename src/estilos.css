@@ -1,0 +1,45 @@
+:root {
+  --fondo: #f6f7f9;
+  --superficie: #ffffff;
+  --texto: #1d2430;
+  --texto-suave: #5b6576;
+  --borde: #d8dde5;
+  --acento: #1f5fae;
+  --ok: #1d7a3e;
+  --error: #b42318;
+  color-scheme: light;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+:root[data-tema='oscuro'] {
+  --fondo: #14181f;
+  --superficie: #1d232c;
+  --texto: #e6e9ee;
+  --texto-suave: #9aa4b2;
+  --borde: #323b48;
+  --acento: #6ea8fe;
+  --ok: #57c27c;
+  --error: #ff7b72;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}

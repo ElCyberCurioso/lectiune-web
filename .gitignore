@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.local
+*.tsbuildinfo
+.claude/
+
+# Salidas de paridad generadas desde el proyecto Python: contienen texto de la guía
+/referencia/
+
+# Material con derechos o datos de proyecto: nunca al repo público
+*.pdf
+/proyectos/
+!tests/fixtures/**/*.pdf
+
+# Fuentes del sistema usadas solo en pruebas locales
+/herramientas/**/*.ttf
