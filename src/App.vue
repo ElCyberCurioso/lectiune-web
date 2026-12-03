@@ -5,6 +5,7 @@ import { cambiarIdioma, type Idioma } from './i18n'
 import { tema } from './tema'
 import { useProyectoStore } from './stores/proyecto.ts'
 import BarraArchivo from './componentes/BarraArchivo.vue'
+import DisenoEstructura from './componentes/DisenoEstructura.vue'
 import ResumenProyecto from './componentes/ResumenProyecto.vue'
 import Diagnostico from './diagnostico/Diagnostico.vue'
 
@@ -68,6 +69,7 @@ function alCambiarIdioma(e: Event) {
   <main class="contenido">
     <Diagnostico v-if="activa === 'diag'" />
     <ResumenProyecto v-else-if="activa === 'generador'" />
+    <DisenoEstructura v-else-if="activa === 'estructura'" />
     <p v-else class="suave">{{ t('comun.enConstruccion') }}</p>
   </main>
 </template>

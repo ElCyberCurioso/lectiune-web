@@ -367,10 +367,13 @@ Para comprobar que la web produce lo mismo que Python sin tocar el proyecto orig
 - [x] Generar → progreso con tiempo restante → descarga + queda en memoria para la pestaña 4, con avisos y errores.
 - [ ] Pendiente para la Fase 8: "Cargar datos de prueba" (`?dev`) y "Vaciar caché bíblica".
 
-### Fase 5 — Pestaña 3: diseñador de estructura (M)
-- [ ] Navegación por lección, pestañas por día, secciones fijas (viernes: nº preguntas diarias 0–20, por defecto 5),
+### Fase 5 — Pestaña 3: diseñador de estructura (M) · hecha
+- [x] Navegación por lección, pestañas por día, secciones fijas (viernes: nº preguntas diarias 0–20, por defecto 5),
       bloques (añadir/↑/↓/×, nº de textos con mínimos; viernes solo "+ Texto/Párrafo"), vista previa de tags,
-      "Aplicar a TODAS", "Restablecer", "Aplicar y cerrar"; vista previa de la lección 1.
+      "Aplicar a TODAS", "Restablecer"; vista previa de la lección 1.
+- [x] Cambios al momento (sin "Aplicar y cerrar"): solo se reescribe el día que se edita, así que mirar no borra
+      el `tag_order` de proyectos antiguos. "Aplicar a TODAS" y "Restablecer" piden confirmación.
+- [x] Viernes sin bloques: no genera los 2 párrafos y la conclusión ocultos que dejaba el escritorio.
 
 ### Fase 6 — Pestaña 4: contenido (M–L)
 - [ ] Lista de lecciones + editor por día siguiendo los bloques (numeración corrida de preguntas), las preguntas
