@@ -43,3 +43,21 @@ textarea {
 button {
   cursor: pointer;
 }
+
+/* Aspecto base; los componentes pueden afinarlo */
+:where(button, select, textarea, input:not([type='checkbox'])) {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+:where(button:hover:not(:disabled)) {
+  border-color: var(--acento);
+}
+
+:where(button:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}

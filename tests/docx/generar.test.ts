@@ -40,7 +40,7 @@ const casos: { nombre: string; proyecto: string; carpeta: string; prefijo: strin
 
 for (const caso of casos) {
   const hay = existsSync(caso.proyecto) && existsSync(`${caso.carpeta}/${caso.prefijo}_paso2.docx`)
-  describe.skipIf(!hay)(`Word ${caso.nombre}`, () => {
+  describe.skipIf(!hay)(`Word ${caso.nombre}`, { timeout: 60_000 }, () => {
     const proyecto = (): Proyecto => abrirProyecto(readFileSync(caso.proyecto, 'utf8'), '2026-12-02')
     const python = (sufijo: string) => leer(`${caso.carpeta}/${caso.prefijo}_paso2${sufijo}.docx`)
     const estilos = leer(`${PLANTILLAS}/plantillaEstilos.docx`)

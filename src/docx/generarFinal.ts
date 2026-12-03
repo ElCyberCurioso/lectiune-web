@@ -62,18 +62,18 @@ export async function generarFinal(
   nombreEntrada: string,
   p: Proyecto,
   estilos: DatosDocx | null,
-  progreso?: (hecho: number, total: number) => void,
+  progreso?: (hecho: number, total: number) => void | Promise<void>,
 ): Promise<ResultadoDocx> {
   const lecciones = p.lecciones.map((l) => ({ l, campos: camposNumerados(l) }))
   const total = lecciones.length + 1
   let hecho = 0
-  const avanzar = () => progreso?.(++hecho, total)
+  const avanzar = async () => progreso?.(++hecho, total)
   const avisos: AvisoDocx[] = []
 
   const doc = await abrirDocumento(entrada)
   const mapa = construirMapaEstilos(estilos ? await abrirDocumento(estilos) : doc)
 
-  lecciones.forEach(({ l, campos }, i) => {
+  for (const [i, { l, campos }] of lecciones.entries()) {
     for (const dia of DIAS_ORDEN) {
       if (!l.dia_configs[dia]) continue
       const pares = paresDia(l, campos, dia)
@@ -82,8 +82,8 @@ export async function generarFinal(
         avisos.push({ codigo: 'contenidoSinMarcador', params: { tag: marcador, leccion: String(i + 1) } })
       }
     }
-    avanzar()
-  })
+    await avanzar()
+  }
   limpiarReferenciasEstilo(doc)
 
   // Preguntas del viernes (renombradas por lección en el paso 2)
@@ -107,6 +107,6 @@ export async function generarFinal(
   if (restantes.length) avisos.push({ codigo: 'tagsSinSustituir', params: { tags: restantes.join(' ') } })
 
   const datos = await doc.paquete.generar()
-  avanzar()
+  await avanzar()
   return { datos, nombre: nombreFinal(nombreEntrada), avisos }
 }

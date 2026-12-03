@@ -1,10 +1,11 @@
 <script setup lang="ts">
-// Datos generales del proyecto (parte superior de la pestaña 2 de escritorio) y lista de lecciones.
-// Plantillas, generación y editor de lección llegan en la Fase 4.
-import { computed } from 'vue'
+// Pestaña 2: datos generales, lista de lecciones (abre el editor), plantillas y generación del Word.
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { esFechaValida, rangoLeccion } from '../modelo/fechas.ts'
 import { useProyectoStore } from '../stores/proyecto.ts'
+import EditorLeccion from './EditorLeccion.vue'
+import GenerarDocumento from './GenerarDocumento.vue'
 
 const { t } = useI18n()
 const store = useProyectoStore()
@@ -23,13 +24,28 @@ function alCambiarFecha(e: Event) {
   else (e.target as HTMLInputElement).value = store.proyecto.fecha_inicio
 }
 
+// Lección abierta en el editor (null: lista)
+const editando = ref<number | null>(null)
+// Al cambiar de proyecto o quitar lecciones se vuelve a la lista
+watch(() => store.proyecto, () => (editando.value = null))
+watch(() => store.proyecto.lecciones.length, (n) => {
+  if (editando.value !== null && editando.value >= n) editando.value = null
+})
+
 const lecciones = computed(() =>
-  store.proyecto.lecciones.map((_, i) => t('proyecto.leccion', { n: i + 1, rango: rangoLeccion(store.proyecto.fecha_inicio, i) })),
+  store.proyecto.lecciones.map((_, i) => t('proyecto.editar', { n: i + 1, rango: rangoLeccion(store.proyecto.fecha_inicio, i) })),
 )
 </script>
 
 <template>
-  <section class="resumen">
+  <EditorLeccion
+    v-if="editando !== null && store.proyecto.lecciones[editando]"
+    :key="editando"
+    :indice="editando"
+    @ir="editando = $event"
+    @cerrar="editando = null"
+  />
+  <section v-else class="resumen">
     <h2>{{ t('proyecto.datosGenerales') }}</h2>
     <div class="campos">
       <label for="titulo-leccion">{{ t('proyecto.tituloLeccion') }}</label>
@@ -61,9 +77,11 @@ const lecciones = computed(() =>
 
     <h2>{{ t('proyecto.lecciones') }}</h2>
     <ol class="lecciones">
-      <li v-for="(texto, i) in lecciones" :key="i">{{ texto }}</li>
+      <li v-for="(texto, i) in lecciones" :key="i">
+        <button type="button" @click="editando = i">{{ texto }}</button>
+      </li>
     </ol>
-    <p class="suave">{{ t('proyecto.pendiente') }}</p>
+    <GenerarDocumento />
   </section>
 </template>
 
@@ -105,14 +123,21 @@ h2:first-child {
   max-height: 22rem;
   overflow-y: auto;
 }
-.lecciones li {
+.lecciones li button {
+  width: 100%;
   padding: 0.35rem 0.75rem;
+  border: none;
+  background: none;
+  color: var(--texto);
+  text-align: left;
+}
+.lecciones li button:hover {
+  color: var(--acento);
+}
+.lecciones li {
   border-bottom: 1px solid var(--borde);
 }
 .lecciones li:last-child {
   border-bottom: none;
-}
-.suave {
-  color: var(--texto-suave);
 }
 </style>

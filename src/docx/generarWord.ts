@@ -112,13 +112,13 @@ export function avisosPreguntasSinTag(faltan: Map<string, number[]>): AvisoDocx[
 export async function generarDocumento(
   p: Proyecto,
   plantillas: PlantillasPaso2,
-  progreso?: (hecho: number, total: number) => void,
+  progreso?: (hecho: number, total: number) => void | Promise<void>,
 ): Promise<ResultadoDocx> {
   validarPaso2(p, plantillas)
   const n = p.lecciones.length
   const total = (p.usar_plantilla_inicial ? 1 : 0) + (p.usar_plantilla_repetida ? n : 0) + 1
   let hecho = 0
-  const avanzar = () => progreso?.(++hecho, total)
+  const avanzar = async () => progreso?.(++hecho, total)
 
   const [ini, fin] = limitesTrimestre(p.fecha_inicio, n)
   const docs: DocumentoWord[] = []
@@ -134,7 +134,7 @@ export async function generarDocumento(
       '<fechaFinTrimestre>': fechaRumano(fin),
     })
     docs.push(portada)
-    avanzar()
+    await avanzar()
   }
 
   if (p.usar_plantilla_repetida && plantillas.repetida) {
@@ -149,7 +149,7 @@ export async function generarDocumento(
         if (p.lecciones[i].campos_plan[m[1]]) faltan.set(tag, [...(faltan.get(tag) ?? []), i + 1])
       }
       docs.push(doc)
-      avanzar()
+      await avanzar()
     }
   }
 
@@ -167,6 +167,6 @@ export async function generarDocumento(
   if (olvidados.length) avisos.push({ codigo: 'tagsSinSustituir', params: { tags: olvidados.join(' ') } })
 
   const datos = await maestro.paquete.generar()
-  avanzar()
+  await avanzar()
   return { datos, nombre: nombreSalida(p), avisos }
 }

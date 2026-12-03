@@ -356,13 +356,16 @@ Para comprobar que la web produce lo mismo que Python sin tocar el proyecto orig
 - [x] Word abre sin reparar todo lo generado en la web (paso 2, paso 4, unión) y da el mismo número de páginas
       que las salidas de Python (real: 94 y 168; sintético: 24 y 23; unión: 4).
 
-### Fase 4 — Pestaña 2 + editor de lección (M)
-- [ ] Datos generales, cálculo y lista de lecciones ("Editar Lección N (dd mes – dd mes)").
-- [ ] `SelectorBiblico.vue` reutilizable (libro → capítulos, "máx N", rango, Recuperar, Referencia + Buscar,
-      copiar) + `biblia/` (§2.4).
-- [ ] `EditorLeccion.vue` (← →, títulos por día con fecha, versículo del sábado, "Títulos a formato oración").
-- [ ] Plantillas: por defecto las de `public/plantillas/`, casillas "usar", "Usar otra".
-- [ ] Generar → progreso con tiempo restante → descarga + queda en memoria para la pestaña 4.
+### Fase 4 — Pestaña 2 + editor de lección (M) · hecha
+- [x] Datos generales y lista de lecciones ("Editar Lección N (dd mes – dd mes)").
+- [x] `SelectorBiblico.vue` reutilizable (libro → capítulos, "máx N", rango, Recuperar, Referencia + Buscar,
+      texto editable) + `biblia/{referencia,parser,cliente}.ts` (§2.4). El nombre del libro sale de
+      `modelo/constantes.ts`, así que no hace falta `libros.ts`.
+- [x] `EditorLeccion.vue` (anterior / siguiente, títulos por día con fecha, versículo del sábado,
+      "Títulos a formato oración").
+- [x] Plantillas: por defecto las de `public/plantillas/`, casillas "usar", "Usar otra" (recordada en IndexedDB).
+- [x] Generar → progreso con tiempo restante → descarga + queda en memoria para la pestaña 4, con avisos y errores.
+- [ ] Pendiente para la Fase 8: "Cargar datos de prueba" (`?dev`) y "Vaciar caché bíblica".
 
 ### Fase 5 — Pestaña 3: diseñador de estructura (M)
 - [ ] Navegación por lección, pestañas por día, secciones fijas (viernes: nº preguntas diarias 0–20, por defecto 5),
