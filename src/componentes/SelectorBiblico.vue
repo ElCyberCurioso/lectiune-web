@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Selector libro / capítulo / versículos con búsqueda por referencia y texto editable
 // (puerto de _crear_selector_versiculo). Reutilizable en la pestaña 4.
-import { computed, ref, useId, watch } from 'vue'
+import { computed, ref, useId, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { contarVersiculos, obtenerCapitulo, textoVersiculos } from '../biblia/cliente.ts'
 import { nombreDeSlug, parsearReferenciaBiblica, slugDeNombre } from '../biblia/referencia.ts'
@@ -10,6 +10,9 @@ import { stripPython } from '../modelo/python.ts'
 
 const referencia = defineModel<string>('referencia', { required: true })
 const texto = defineModel<string>('texto', { required: true })
+defineProps<{ soloLectura?: boolean }>()
+const area = useTemplateRef('area')
+defineExpose({ seleccionarTexto: () => area.value?.select() })
 const emit = defineEmits<{ recuperado: [{ libro: string; capitulo: string; rango: string }] }>()
 
 const { t } = useI18n()
@@ -153,7 +156,7 @@ function buscar() {
     <p v-if="mensaje" class="error" role="alert">{{ t(mensaje.clave, { error: mensaje.error ?? '' }) }}</p>
 
     <label :for="`${id}-texto`">{{ t('biblia.texto') }}</label>
-    <textarea :id="`${id}-texto`" v-model="texto" rows="3"></textarea>
+    <textarea :id="`${id}-texto`" ref="area" v-model="texto" rows="3" :readonly="soloLectura"></textarea>
   </div>
 </template>
 

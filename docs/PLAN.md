@@ -375,12 +375,14 @@ Para comprobar que la web produce lo mismo que Python sin tocar el proyecto orig
       el `tag_order` de proyectos antiguos. "Aplicar a TODAS" y "Restablecer" piden confirmación.
 - [x] Viernes sin bloques: no genera los 2 párrafos y la conclusión ocultos que dejaba el escritorio.
 
-### Fase 6 — Pestaña 4: contenido (M–L)
-- [ ] Lista de lecciones + editor por día siguiendo los bloques (numeración corrida de preguntas), las preguntas
+### Fase 6 — Pestaña 4: contenido (M–L) · hecha
+- [x] Lista de lecciones + editor por día siguiendo los bloques (numeración corrida de preguntas), las preguntas
       diarias del viernes y los grupos bíblicos plegables (renderizado diferido, como hoy).
-- [ ] Docx de entrada (recién generado o subido) y plantilla de estilos (ninguna por defecto, como en
+- [x] Docx de entrada (recién generado o subido) y plantilla de estilos (ninguna por defecto, como en
       `config.ini`; "Descargar plantilla de estilos" = copia de `public/plantillas/`).
-- [ ] "Generar Documento Final"; "Cargar datos de prueba" solo con `?dev`.
+- [x] "Generar Documento Final"; "Cargar datos de prueba" solo con `?dev`.
+- [x] Además: un texto suelto con cita guardada se edita como bíblico (el generador ya lo trataba así) y cada
+      hueco bíblico se puede vaciar.
 
 ### Fase 7 — Pestañas PDF (M–L)
 - [ ] 1 – Filtrar PDF (comparar la lista de páginas conservadas con Fase 1: la extracción de texto de mupdf puede

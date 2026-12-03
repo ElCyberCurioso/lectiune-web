@@ -4,7 +4,8 @@ import { defineStore } from 'pinia'
 import { reactive, shallowRef } from 'vue'
 import { TIPO_DOCX, abrirFichero } from '../io/archivos.ts'
 
-export type ClasePlantilla = 'inicial' | 'repetida'
+/** 'estilos' no se usa si el usuario no elige una. */
+export type ClasePlantilla = 'inicial' | 'repetida' | 'estilos'
 
 export interface Plantilla {
   nombre: string
@@ -14,11 +15,12 @@ export interface Plantilla {
 export const FICHERO_PLANTILLA: Readonly<Record<ClasePlantilla, string>> = {
   inicial: 'plantillaLectiune.docx',
   repetida: 'plantillaStudiu.docx',
+  estilos: 'plantillaEstilos.docx',
 }
 
 export const useGeneracionStore = defineStore('generacion', () => {
   /** Plantillas subidas por el usuario (null: la incluida en la web). Se recuerdan en IndexedDB. */
-  const propias = reactive<Record<ClasePlantilla, Plantilla | null>>({ inicial: null, repetida: null })
+  const propias = reactive<Record<ClasePlantilla, Plantilla | null>>({ inicial: null, repetida: null, estilos: null })
   /** Documento del paso 2, en memoria para la pestaña 4. */
   const documento = shallowRef<{ nombre: string; datos: Uint8Array } | null>(null)
 
@@ -28,7 +30,7 @@ export const useGeneracionStore = defineStore('generacion', () => {
   let cargadas: Promise<void> | null = null
   function cargar(): Promise<void> {
     return (cargadas ??= (async () => {
-      for (const clase of ['inicial', 'repetida'] as const) {
+      for (const clase of ['inicial', 'repetida', 'estilos'] as const) {
         try {
           const p = await get<Plantilla>(clase, base())
           if (p && !propias[clase]) propias[clase] = p
