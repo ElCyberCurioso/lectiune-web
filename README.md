@@ -14,23 +14,24 @@ El plan completo está en [docs/PLAN.md](docs/PLAN.md).
 
 Web publicada: https://elcybercurioso.github.io/lectiune-web/
 
-1. **Pestaña 1 – Filtrar PDF:** sube la guía del instructor y descarga `*_Filtrado.pdf`.
-2. **Pestaña 2 – Generador Word:** rellena los datos generales y el número de lecciones.
-3. **Pestaña 3 – Diseño Estructura:** define los bloques de cada día («Aplicar a TODAS» y ajustes).
-4. **Pestaña 2 → Editar Lección:** título del estudio, títulos de cada día y versículo del sábado.
-5. **Pestaña 2 → Generar Documento:** descarga el `.docx` del trimestre.
-6. **Pestaña 4 – Rellenar contenido:** textos, preguntas, conclusiones y textos bíblicos; «Generar
-   Documento Final» descarga `*_Final.docx`. La plantilla de estilos es opcional.
+1. **Paso 1 – Filtrar PDF:** sube la guía del instructor y descarga `*_Filtrado.pdf`.
+2. **Paso 2 – Generador Word:** rellena los datos generales y el número de lecciones.
+3. **Paso 3 – Diseño de estructura:** define los bloques de cada día («Aplicar a TODAS» y ajustes).
+4. **Paso 2 → Editar Lección:** título del estudio, títulos de cada día y versículo del sábado.
+5. **Paso 2 → Generar Documento:** descarga el `.docx` del trimestre.
+6. **Paso 4 – Rellenar contenido:** textos, preguntas, conclusiones y textos bíblicos; «Generar
+   Documento Final» descarga `*_Final.docx`. La plantilla de estilos es opcional. Los ficheros PDF y
+   Word también se pueden arrastrar sobre su recuadro.
 7. Revisa el documento en Word y expórtalo a PDF.
-8. **Pestaña 6 – PDF con textos bíblicos:** sube ese PDF y descarga `*_con_textos.pdf`, con el anexo
+8. **Paso 5 – PDF con textos bíblicos:** sube ese PDF y descarga `*_con_textos.pdf`, con el anexo
    «Texte biblice» enlazado.
 
 Guarda el proyecto (Ctrl+S) cuando quieras; los `.json` son los mismos que usa la versión de
 escritorio. Además hay una copia automática en el navegador, que se recupera al volver a abrir la
 página, pero no sustituye a guardar el fichero.
 
-En la pestaña 6 hay un botón para vaciar la caché bíblica. Con `?dev` en la URL aparecen los botones
-«Cargar datos de prueba» (pestañas 2 y 4).
+En el paso 5 hay un botón para vaciar la caché bíblica. Con `?dev` en la URL aparecen los botones
+«Cargar datos de prueba» (pasos 2 y 4).
 
 ## Desarrollo
 

@@ -2,9 +2,11 @@
 // Pestaña 1: PDF de la guía → solo las páginas de cada día
 import { ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { TIPO_PDF, abrirFichero, descargar } from '../io/archivos.ts'
+import { TIPO_PDF, descargar } from '../io/archivos.ts'
 import { sinExtension } from '../modelo/python.ts'
 import { ErrorPdf, ejecutarPdf } from '../pdf/cliente.ts'
+import Icono from './Icono.vue'
+import ZonaFichero from './ZonaFichero.vue'
 
 const { t } = useI18n()
 
@@ -13,10 +15,8 @@ const progreso = ref<{ hechas: number; total: number } | null>(null)
 const salida = shallowRef<{ nombre: string; datos: Uint8Array; paginas: number; total: number } | null>(null)
 const mensaje = ref<{ clave: string; error?: string } | null>(null)
 
-async function seleccionar() {
-  const elegido = await abrirFichero(TIPO_PDF)
-  if (!elegido) return
-  entrada.value = elegido.fichero
+function seleccionar(f: File) {
+  entrada.value = f
   salida.value = null
   mensaje.value = null
 }
@@ -47,44 +47,23 @@ async function filtrar() {
 </script>
 
 <template>
-  <section class="pdf">
-    <p>{{ t('pdf.filtrarAyuda') }}</p>
-    <div class="fila">
-      <button type="button" @click="seleccionar">{{ t('pdf.seleccionar') }}</button>
-      <code v-if="entrada">{{ entrada.name }}</code>
-    </div>
-    <div class="fila">
-      <button type="button" :disabled="!entrada || progreso !== null" @click="filtrar">{{ t('pdf.filtrar') }}</button>
-      <button v-if="salida" type="button" @click="descargar(salida.datos, salida.nombre, TIPO_PDF)">
-        {{ t('generar.descargar', { nombre: salida.nombre }) }}
+  <section class="pila">
+    <div class="alerta"><Icono nombre="info" />{{ t('pdf.filtrarAyuda') }}</div>
+    <ZonaFichero :tipo="TIPO_PDF" :nombre="entrada?.name" :etiqueta="t('pdf.seleccionar')" :deshabilitada="progreso !== null" @fichero="seleccionar" />
+
+    <div class="barra-accion">
+      <button type="button" class="principal grande" :disabled="!entrada || progreso !== null" @click="filtrar">
+        <Icono nombre="filtrar" />{{ t('pdf.filtrar') }}
       </button>
-      <span v-if="progreso" role="status">
+      <button v-if="salida" type="button" @click="descargar(salida.datos, salida.nombre, TIPO_PDF)">
+        <Icono nombre="descargar" />{{ t('generar.descargar', { nombre: salida.nombre }) }}
+      </button>
+      <span v-if="progreso" class="fila" role="status">
         <progress :value="progreso.hechas" :max="progreso.total"></progress>
-        {{ progreso.hechas }} / {{ progreso.total }}
+        <span class="suave">{{ progreso.hechas }} / {{ progreso.total }}</span>
       </span>
     </div>
-    <p v-if="salida" role="status">{{ t('pdf.filtrado', { n: salida.paginas, total: salida.total }) }}</p>
-    <p v-if="mensaje" class="error" role="alert">{{ t(mensaje.clave, { error: mensaje.error ?? '' }) }}</p>
+    <div v-if="salida" class="alerta ok" role="status"><Icono nombre="check" />{{ t('pdf.filtrado', { n: salida.paginas, total: salida.total }) }}</div>
+    <div v-if="mensaje" class="alerta error" role="alert"><Icono nombre="alerta" />{{ t(mensaje.clave, { error: mensaje.error ?? '' }) }}</div>
   </section>
 </template>
-
-<style scoped>
-.pdf {
-  max-width: 52rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-}
-.fila {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.9rem;
-  align-items: center;
-}
-p {
-  margin: 0;
-}
-.error {
-  color: var(--error);
-}
-</style>

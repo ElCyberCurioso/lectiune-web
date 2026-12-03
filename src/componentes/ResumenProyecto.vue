@@ -7,6 +7,7 @@ import { useProyectoStore } from '../stores/proyecto.ts'
 import { rellenarPruebaLegado } from '../modelo/contenido.ts'
 import EditorLeccion from './EditorLeccion.vue'
 import GenerarDocumento from './GenerarDocumento.vue'
+import Icono from './Icono.vue'
 
 const { t } = useI18n()
 const store = useProyectoStore()
@@ -36,7 +37,11 @@ watch(() => store.proyecto.lecciones.length, (n) => {
 })
 
 const lecciones = computed(() =>
-  store.proyecto.lecciones.map((_, i) => t('proyecto.editar', { n: i + 1, rango: rangoLeccion(store.proyecto.fecha_inicio, i) })),
+  store.proyecto.lecciones.map((l, i) => ({
+    rango: rangoLeccion(store.proyecto.fecha_inicio, i),
+    titulo: l.titulo_estudio.trim(),
+    editar: t('proyecto.editar', { n: i + 1, rango: rangoLeccion(store.proyecto.fecha_inicio, i) }),
+  })),
 )
 </script>
 
@@ -48,102 +53,151 @@ const lecciones = computed(() =>
     @ir="editando = $event"
     @cerrar="editando = null"
   />
-  <section v-else class="resumen">
-    <h2>{{ t('proyecto.datosGenerales') }}</h2>
-    <div class="campos">
-      <label for="titulo-leccion">{{ t('proyecto.tituloLeccion') }}</label>
-      <input id="titulo-leccion" v-model="store.proyecto.titulo_leccion" type="text" />
+  <section v-else class="pila">
+    <fieldset>
+      <legend>{{ t('proyecto.datosGenerales') }}</legend>
+      <div class="campos">
+        <label class="campo ancho">
+          <span>{{ t('proyecto.tituloLeccion') }}</span>
+          <input v-model="store.proyecto.titulo_leccion" type="text" />
+        </label>
+        <label class="campo">
+          <span>{{ t('proyecto.trimestre') }}</span>
+          <input v-model="store.proyecto.trimestre" type="text" />
+        </label>
+        <label class="campo">
+          <span>{{ t('proyecto.anio') }}</span>
+          <input v-model="store.proyecto.anio" type="text" />
+        </label>
+        <label class="campo">
+          <span>{{ t('proyecto.numLecciones') }}</span>
+          <input type="number" min="1" max="52" :value="store.proyecto.num_lecciones" @input="alCambiarNumLecciones" />
+        </label>
+        <label class="campo">
+          <span>{{ t('proyecto.fechaInicio') }}</span>
+          <input type="date" :value="store.proyecto.fecha_inicio" @change="alCambiarFecha" />
+        </label>
+        <label class="campo ancho">
+          <span>{{ t('proyecto.nombreSalida') }}</span>
+          <input v-model="store.proyecto.nombre_archivo_salida" type="text" />
+        </label>
+      </div>
+    </fieldset>
 
-      <label for="trimestre">{{ t('proyecto.trimestre') }}</label>
-      <input id="trimestre" v-model="store.proyecto.trimestre" type="text" />
+    <fieldset>
+      <legend>
+        <span class="fila entre">
+          {{ t('proyecto.lecciones') }}
+          <button v-if="modoDesarrollo" type="button" class="fantasma pequeno" @click="rellenarPruebaLegado(store.proyecto.lecciones)">
+            {{ t('contenido.datosPrueba') }}
+          </button>
+        </span>
+      </legend>
+      <ol class="lecciones">
+        <li v-for="(l, i) in lecciones" :key="i">
+          <button type="button" :title="l.editar" :aria-label="l.editar" @click="editando = i">
+            <span class="numero">{{ i + 1 }}</span>
+            <span class="datos">
+              <span class="titulo" :class="{ suave: !l.titulo }">{{ l.titulo || t('leccion.sinTitulo') }}</span>
+              <span class="suave pequeno">{{ l.rango }}</span>
+            </span>
+            <Icono nombre="contenido" class="lapiz" />
+          </button>
+        </li>
+      </ol>
+    </fieldset>
 
-      <label for="anio">{{ t('proyecto.anio') }}</label>
-      <input id="anio" v-model="store.proyecto.anio" type="text" />
-
-      <label for="num-lecciones">{{ t('proyecto.numLecciones') }}</label>
-      <input
-        id="num-lecciones"
-        class="corto"
-        type="number"
-        min="1"
-        max="52"
-        :value="store.proyecto.num_lecciones"
-        @input="alCambiarNumLecciones"
-      />
-
-      <label for="fecha-inicio">{{ t('proyecto.fechaInicio') }}</label>
-      <input id="fecha-inicio" class="corto" type="date" :value="store.proyecto.fecha_inicio" @change="alCambiarFecha" />
-
-      <label for="nombre-salida">{{ t('proyecto.nombreSalida') }}</label>
-      <input id="nombre-salida" v-model="store.proyecto.nombre_archivo_salida" type="text" />
-    </div>
-
-    <h2>{{ t('proyecto.lecciones') }}</h2>
-    <ol class="lecciones">
-      <li v-for="(texto, i) in lecciones" :key="i">
-        <button type="button" @click="editando = i">{{ texto }}</button>
-      </li>
-    </ol>
-    <p v-if="modoDesarrollo">
-      <button type="button" @click="rellenarPruebaLegado(store.proyecto.lecciones)">{{ t('contenido.datosPrueba') }}</button>
-    </p>
     <GenerarDocumento />
   </section>
 </template>
 
 <style scoped>
-.resumen {
-  max-width: 52rem;
-}
-h2 {
-  margin: 1.25rem 0 0.6rem;
-  font-size: 1rem;
-}
-h2:first-child {
-  margin-top: 0;
-}
 .campos {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.45rem 1rem;
-  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
 }
-.campos input {
-  padding: 0.3rem 0.5rem;
-  border: 1px solid var(--borde);
-  border-radius: 6px;
-  background: var(--superficie);
-  color: var(--texto);
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
 }
-.campos input.corto {
-  justify-self: start;
-  min-width: 9rem;
+.campo > span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.campo.ancho {
+  grid-column: span 3;
+}
+@media (max-width: 700px) {
+  .campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .campo.ancho {
+    grid-column: auto;
+  }
+}
+.entre {
+  justify-content: space-between;
 }
 .lecciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--borde);
-  border-radius: 6px;
-  background: var(--superficie);
-  max-height: 22rem;
-  overflow-y: auto;
 }
-.lecciones li button {
+.lecciones button {
   width: 100%;
-  padding: 0.35rem 0.75rem;
-  border: none;
-  background: none;
-  color: var(--texto);
+  height: 100%;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border-color: var(--borde);
+  background: var(--superficie-2);
   text-align: left;
 }
-.lecciones li button:hover {
+.lecciones button:hover {
+  background: var(--superficie);
+  box-shadow: var(--sombra-2);
+}
+.numero {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9px;
+  background: var(--acento-suave);
   color: var(--acento);
+  font-weight: 700;
 }
-.lecciones li {
-  border-bottom: 1px solid var(--borde);
+.datos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
-.lecciones li:last-child {
-  border-bottom: none;
+.titulo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.titulo.suave {
+  font-weight: 400;
+  font-style: italic;
+}
+.lapiz {
+  color: var(--texto-suave);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.lecciones button:hover .lapiz,
+.lecciones button:focus-visible .lapiz {
+  opacity: 1;
+  color: var(--acento);
 }
 </style>

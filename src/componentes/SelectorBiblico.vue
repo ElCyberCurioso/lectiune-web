@@ -28,6 +28,9 @@ const mensaje = ref<{ clave: string; error?: string } | null>(null)
 
 const capitulos = computed(() => CAPITULOS_POR_LIBRO[slugDeNombre(libro.value)] ?? 0)
 
+/** Solo la última petición actualiza el "máx N". */
+let peticion = 0
+
 // Desplegables a partir de la referencia guardada ("Libro Cap:Rango")
 const actual = stripPython(referencia.value)
 const encontrado = LIBROS_BIBLIA.find(([nombre]) => actual.startsWith(nombre))
@@ -42,8 +45,6 @@ if (encontrado) {
   }
 }
 
-/** Solo la última petición actualiza el "máx N". */
-let peticion = 0
 async function contar() {
   const slug = slugDeNombre(libro.value)
   const n = ++peticion
@@ -164,13 +165,26 @@ function buscar() {
 .selector {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.55rem;
 }
 .fila {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.9rem;
+  gap: 0.5rem 0.75rem;
+}
+.fila > label:not([for]) {
+  display: inline-flex;
+  gap: 0.4rem;
   align-items: center;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+.fila > label select,
+.fila > label input {
+  color: var(--texto);
+}
+label[for] {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
 }
 .corto {
   width: 8rem;
@@ -179,23 +193,24 @@ function buscar() {
   flex: 1;
   min-width: 14rem;
 }
-textarea {
-  resize: vertical;
-}
 .suave {
-  color: var(--texto-suave);
-  font-size: 0.9em;
+  font-size: 0.85em;
+}
+.estado {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--superficie-2);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 .estado.recuperado,
 .estado.guardado {
+  background: var(--ok-suave);
   color: var(--ok);
 }
 .estado.sinResultados,
-.estado.error,
-.error {
+.estado.error {
+  background: var(--error-suave);
   color: var(--error);
-}
-.error {
-  margin: 0;
 }
 </style>

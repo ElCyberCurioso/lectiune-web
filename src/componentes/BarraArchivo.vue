@@ -5,6 +5,7 @@ import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { siguienteVersion } from '../io/archivos.ts'
 import { useProyectoStore } from '../stores/proyecto.ts'
+import Icono from './Icono.vue'
 
 const { t, locale } = useI18n()
 const store = useProyectoStore()
@@ -51,112 +52,155 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="barra">
+  <section class="proyecto">
+    <div class="estado">
+      <span class="punto" :class="store.sucio ? 'sucio' : 'limpio'" aria-hidden="true"></span>
+      <div class="datos">
+        <strong class="nombre" :class="{ provisional: !store.nombre }" :title="nombreVisible">{{ nombreVisible }}</strong>
+        <span class="pequeno" :class="store.sucio ? 'sucio' : 'suave'">
+          {{ store.sucio ? t('archivo.cambios') : t('archivo.sinCambios') }}
+          <template v-if="horaAutoguardado"> · {{ t('archivo.autoguardado', { hora: horaAutoguardado }) }}</template>
+        </span>
+      </div>
+    </div>
+
+    <button type="button" class="principal guardar" title="Ctrl+S" @click="store.guardar()">
+      <Icono nombre="guardar" />{{ t('archivo.guardar') }}
+      <kbd>Ctrl+S</kbd>
+    </button>
     <div class="acciones">
-      <button type="button" @click="store.nuevo()">{{ t('archivo.nuevo') }}</button>
-      <button type="button" @click="store.abrir()">{{ t('archivo.abrir') }}</button>
-      <button type="button" class="principal" title="Ctrl+S" @click="store.guardar()">{{ t('archivo.guardar') }}</button>
-      <button type="button" title="Ctrl+Shift+S" @click="store.guardarComo()">{{ t('archivo.guardarComo') }}</button>
+      <button type="button" class="fantasma" @click="store.nuevo()"><Icono nombre="nuevo" />{{ t('archivo.nuevo') }}</button>
+      <button type="button" class="fantasma" @click="store.abrir()"><Icono nombre="abrir" />{{ t('archivo.abrir') }}</button>
+      <button type="button" class="fantasma" title="Ctrl+Shift+S" @click="store.guardarComo()">
+        <Icono nombre="guardarComo" />{{ t('archivo.guardarComo') }}
+      </button>
       <button
         type="button"
+        class="fantasma"
         :title="t('archivo.guardarVersionTitulo', { nombre: nombreVersion })"
         @click="store.guardarVersion()"
       >
-        {{ t('archivo.guardarVersion') }}
+        <Icono nombre="version" />{{ t('archivo.guardarVersion') }}
       </button>
     </div>
 
-    <div class="estado">
-      <strong class="nombre" :class="{ provisional: !store.nombre }">{{ nombreVisible }}</strong>
-      <span :class="store.sucio ? 'sucio' : 'limpio'">
-        {{ store.sucio ? t('archivo.cambios') : t('archivo.sinCambios') }}
-      </span>
-      <span v-if="horaAutoguardado" class="suave">{{ t('archivo.autoguardado', { hora: horaAutoguardado }) }}</span>
-    </div>
-
-    <div v-if="store.aviso" class="aviso" :class="store.aviso.tipo" role="status">
-      <span>{{ textoAviso }}</span>
-      <button type="button" class="cerrar" :aria-label="t('comun.cerrar')" @click="store.aviso = null">×</button>
-    </div>
+    <Transition name="aviso">
+      <div v-if="store.aviso" class="aviso alerta" :class="store.aviso.tipo" role="status">
+        <Icono :nombre="store.aviso.tipo === 'error' ? 'alerta' : store.aviso.tipo === 'ok' ? 'check' : 'info'" />
+        <span>{{ textoAviso }}</span>
+        <button type="button" class="fantasma icono cerrar" :aria-label="t('comun.cerrar')" @click="store.aviso = null">
+          <Icono nombre="cerrar" />
+        </button>
+      </div>
+    </Transition>
   </section>
 </template>
 
 <style scoped>
-.barra {
+.proyecto {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  align-items: center;
-  padding: 0.6rem 1.25rem;
-  border-bottom: 1px solid var(--borde);
-}
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.acciones button {
-  padding: 0.35rem 0.75rem;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem;
   border: 1px solid var(--borde);
-  border-radius: 6px;
-  background: var(--superficie);
-  color: var(--texto);
-}
-.acciones button:hover {
-  border-color: var(--acento);
-}
-.acciones button.principal {
-  border-color: var(--acento);
-  color: var(--acento);
-  font-weight: 600;
+  border-radius: var(--radio);
+  background: var(--superficie-2);
 }
 .estado {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.9rem;
-  align-items: baseline;
+  gap: 0.6rem;
+  align-items: center;
+}
+.datos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .nombre.provisional {
-  font-weight: normal;
+  font-weight: 500;
   font-style: italic;
   color: var(--texto-suave);
 }
+.punto {
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+}
+.punto.limpio {
+  background: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok-suave);
+}
+.punto.sucio {
+  background: var(--aviso);
+  box-shadow: 0 0 0 3px var(--aviso-suave);
+}
 .sucio {
-  color: var(--error);
+  color: var(--aviso);
 }
-.limpio {
-  color: var(--ok);
+.guardar {
+  width: 100%;
 }
-.suave {
-  color: var(--texto-suave);
-  font-size: 0.9em;
+kbd {
+  margin-left: auto;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.18);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+.acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.15rem;
+}
+.acciones button {
+  justify-content: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.4rem 0.4rem;
+  font-size: 0.83rem;
+  text-align: left;
 }
 .aviso {
-  flex-basis: 100%;
-  display: flex;
-  gap: 0.75rem;
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 50;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid var(--borde);
-  border-left-width: 4px;
-  border-radius: 6px;
+  width: min(28rem, calc(100vw - 2.5rem));
+  border-color: var(--borde);
   background: var(--superficie);
+  box-shadow: var(--sombra-2);
 }
 .aviso.ok {
-  border-left-color: var(--ok);
+  border-left: 4px solid var(--ok);
 }
 .aviso.error {
-  border-left-color: var(--error);
+  border-left: 4px solid var(--error);
 }
 .aviso.info {
-  border-left-color: var(--acento);
+  border-left: 4px solid var(--acento);
+}
+.aviso > span {
+  flex: 1;
 }
 .cerrar {
-  border: none;
-  background: none;
   color: var(--texto-suave);
-  font-size: 1.2rem;
-  line-height: 1;
+}
+.aviso-enter-active,
+.aviso-leave-active {
+  transition: opacity 0.2s, transform 0.2s;
+}
+.aviso-enter-from,
+.aviso-leave-to {
+  opacity: 0;
+  transform: translateY(0.75rem);
 }
 </style>

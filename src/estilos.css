@@ -1,27 +1,56 @@
+/* Sistema visual: colores, controles y utilidades comunes a todas las pestañas */
 :root {
-  --fondo: #f6f7f9;
+  --fondo: #f3f5f9;
   --superficie: #ffffff;
-  --texto: #1d2430;
-  --texto-suave: #5b6576;
-  --borde: #d8dde5;
-  --acento: #1f5fae;
-  --ok: #1d7a3e;
-  --error: #b42318;
+  --superficie-2: #f7f8fb;
+  --texto: #151b26;
+  --texto-suave: #5d6678;
+  --borde: #e1e5ed;
+  --borde-fuerte: #c9d0dc;
+  --acento: #3550d4;
+  --acento-hover: #2a41b3;
+  --acento-suave: rgb(53 80 212 / 0.1);
+  --sobre-acento: #ffffff;
+  --ok: #17803d;
+  --ok-suave: rgb(23 128 61 / 0.1);
+  --error: #c0262d;
+  --error-suave: rgb(192 38 45 / 0.09);
+  --aviso: #a75a06;
+  --aviso-suave: rgb(167 90 6 / 0.1);
+  --sombra-1: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.05);
+  --sombra-2: 0 10px 30px -12px rgb(16 24 40 / 0.25);
+  --radio: 12px;
+  --radio-sm: 8px;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
   color-scheme: light;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
   background: var(--fondo);
   color: var(--texto);
+  -webkit-font-smoothing: antialiased;
 }
 
 :root[data-tema='oscuro'] {
-  --fondo: #14181f;
-  --superficie: #1d232c;
-  --texto: #e6e9ee;
-  --texto-suave: #9aa4b2;
-  --borde: #323b48;
-  --acento: #6ea8fe;
-  --ok: #57c27c;
+  --fondo: #0e1219;
+  --superficie: #161c26;
+  --superficie-2: #1c2430;
+  --texto: #e8ebf1;
+  --texto-suave: #9aa4b5;
+  --borde: #273041;
+  --borde-fuerte: #36415a;
+  --acento: #7d94ff;
+  --acento-hover: #98aaff;
+  --acento-suave: rgb(125 148 255 / 0.14);
+  --sobre-acento: #0b1020;
+  --ok: #4fc47a;
+  --ok-suave: rgb(79 196 122 / 0.12);
   --error: #ff7b72;
+  --error-suave: rgb(255 123 114 / 0.12);
+  --aviso: #f0a64a;
+  --aviso-suave: rgb(240 166 74 / 0.12);
+  --sombra-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --sombra-2: 0 12px 32px -12px rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }
 
@@ -31,6 +60,24 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--acento);
+  text-underline-offset: 2px;
 }
 
 button,
@@ -38,26 +85,293 @@ select,
 input,
 textarea {
   font: inherit;
+  color: inherit;
 }
 
-button {
+/* ---- Botones ---- */
+:where(button) {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-sm);
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+:where(button:hover:not(:disabled)) {
+  background: var(--superficie-2);
+  border-color: var(--acento);
+}
+:where(button:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button.principal {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-acento);
+  font-weight: 600;
+  box-shadow: 0 6px 16px -8px var(--acento);
+}
+button.principal:hover:not(:disabled) {
+  background: var(--acento-hover);
+  border-color: var(--acento-hover);
+}
+button.fantasma {
+  border-color: transparent;
+  background: transparent;
+}
+button.fantasma:hover:not(:disabled) {
+  background: var(--acento-suave);
+  border-color: transparent;
+  color: var(--acento);
+}
+button.peligro:hover:not(:disabled) {
+  border-color: var(--error);
+  background: var(--error-suave);
+  color: var(--error);
+}
+button.icono {
+  padding: 0.4rem;
+}
+button.grande {
+  padding: 0.65rem 1.2rem;
+  font-size: 1.02rem;
+}
+
+/* ---- Campos ---- */
+:where(select, textarea, input:not([type='checkbox'], [type='radio'])) {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-sm);
+  background: var(--superficie);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+:where(select, textarea, input):focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px var(--acento-suave);
+}
+:where(textarea) {
+  resize: vertical;
+  line-height: 1.5;
+}
+:where(textarea[readonly]) {
+  background: var(--superficie-2);
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--acento);
+}
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+:where(select, textarea, input):focus-visible {
+  outline: none;
+}
+label:has(> input[type='checkbox']) {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
   cursor: pointer;
 }
 
-/* Aspecto base; los componentes pueden afinarlo */
-:where(button, select, textarea, input:not([type='checkbox'])) {
-  padding: 0.3rem 0.55rem;
+/* ---- Tarjetas: <fieldset> con su <legend> como cabecera interna ---- */
+fieldset,
+.tarjeta {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.15rem 1.1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  box-shadow: var(--sombra-1);
+}
+legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.8rem;
+  font-weight: 650;
+  font-size: 0.98rem;
+}
+legend + * {
+  clear: both;
+}
+.tarjeta-titulo {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 0.8rem;
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+.tarjeta-titulo .icono {
+  color: var(--acento);
+}
+
+/* ---- Varios ---- */
+code {
+  padding: 0.12rem 0.45rem;
   border: 1px solid var(--borde);
   border-radius: 6px;
+  background: var(--superficie-2);
+  font-family: var(--mono);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+progress {
+  appearance: none;
+  width: 14rem;
+  max-width: 100%;
+  height: 0.5rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--borde);
+  overflow: hidden;
+  vertical-align: middle;
+}
+progress::-webkit-progress-bar {
+  background: var(--borde);
+}
+progress::-webkit-progress-value {
+  background: var(--acento);
+  border-radius: 999px;
+  transition: width 0.2s;
+}
+progress::-moz-progress-bar {
+  background: var(--acento);
+  border-radius: 999px;
+}
+
+details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+.pila {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.suave {
+  color: var(--texto-suave);
+}
+.pequeno {
+  font-size: 0.88em;
+}
+.ok {
+  color: var(--ok);
+}
+.error {
+  color: var(--error);
+}
+
+/* Avisos en bloque */
+.alerta {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  background: var(--acento-suave);
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+.alerta > .icono {
+  margin-top: 0.1rem;
+  color: var(--acento);
+}
+.alerta.ok {
+  background: var(--ok-suave);
+}
+.alerta.ok > .icono {
+  color: var(--ok);
+}
+.alerta.error {
+  background: var(--error-suave);
+}
+.alerta.error > .icono {
+  color: var(--error);
+}
+.alerta.aviso {
+  background: var(--aviso-suave);
+}
+.alerta.aviso > .icono {
+  color: var(--aviso);
+}
+.alerta ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* Grupo de botones de una sola elección (días, idioma) */
+.segmentos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid var(--borde);
+  border-radius: calc(var(--radio-sm) + 2px);
+  background: var(--superficie-2);
+}
+.segmentos > button {
+  padding: 0.35rem 0.75rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--texto-suave);
+}
+.segmentos > button:hover:not(:disabled) {
+  border-color: transparent;
   background: var(--superficie);
   color: var(--texto);
 }
-
-:where(button:hover:not(:disabled)) {
-  border-color: var(--acento);
+.segmentos > button[aria-selected='true'],
+.segmentos > button[aria-pressed='true'] {
+  background: var(--superficie);
+  border-color: var(--borde);
+  color: var(--acento);
+  font-weight: 600;
+  box-shadow: var(--sombra-1);
 }
 
-:where(button:disabled) {
-  opacity: 0.5;
-  cursor: default;
+/* Barra de acción que se queda abajo mientras se edita */
+.barra-accion {
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--superficie) 88%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--sombra-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

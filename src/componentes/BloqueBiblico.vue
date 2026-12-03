@@ -3,6 +3,7 @@
 import { ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Leccion } from '../modelo/tipos.ts'
+import Icono from './Icono.vue'
 import SelectorBiblico from './SelectorBiblico.vue'
 
 const props = defineProps<{ leccion: Leccion; tag: string }>()
@@ -39,8 +40,8 @@ function vaciar() {
 </script>
 
 <template>
-  <fieldset>
-    <legend>&lt;{{ tag }}&gt;</legend>
+  <fieldset class="hueco">
+    <legend><code>&lt;{{ tag }}&gt;</code></legend>
     <SelectorBiblico
       :key="version"
       ref="selector"
@@ -49,23 +50,26 @@ function vaciar() {
       solo-lectura
       @recuperado="guardar"
     />
-    <div class="acciones">
-      <button type="button" :disabled="!texto" @click="copiar">⎘ {{ t('contenido.copiar') }}</button>
-      <button type="button" :disabled="!leccion.textos_biblicos[tag]" @click="vaciar">{{ t('contenido.vaciar') }}</button>
-      <span v-if="copiado" role="status">{{ t('contenido.copiado') }}</span>
+    <div class="fila acciones">
+      <button type="button" class="fantasma pequeno" :disabled="!texto" @click="copiar"><Icono nombre="copiar" />{{ t('contenido.copiar') }}</button>
+      <button type="button" class="fantasma pequeno peligro" :disabled="!leccion.textos_biblicos[tag]" @click="vaciar">
+        <Icono nombre="papelera" />{{ t('contenido.vaciar') }}
+      </button>
+      <span v-if="copiado" class="ok pequeno" role="status">{{ t('contenido.copiado') }}</span>
     </div>
   </fieldset>
 </template>
 
 <style scoped>
-fieldset {
-  border: 1px solid var(--borde);
-  border-radius: 6px;
+.hueco {
+  padding: 0.8rem 0.9rem;
+  box-shadow: none;
+}
+.hueco legend {
+  margin-bottom: 0.6rem;
 }
 .acciones {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
+  gap: 0.25rem;
 }
 </style>

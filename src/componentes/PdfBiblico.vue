@@ -3,11 +3,13 @@
 import { computed, reactive, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { vaciarCache } from '../biblia/cliente.ts'
-import { TIPO_PDF, abrirFichero, descargar } from '../io/archivos.ts'
+import { TIPO_PDF, descargar } from '../io/archivos.ts'
 import { sinExtension } from '../modelo/python.ts'
 import type { InformeAnexo } from '../pdf/anexo.ts'
 import { ErrorPdf, ejecutarPdf } from '../pdf/cliente.ts'
 import { resolver } from '../pdf/resolver.ts'
+import Icono from './Icono.vue'
+import ZonaFichero from './ZonaFichero.vue'
 
 const { t } = useI18n()
 
@@ -57,10 +59,8 @@ const porcentaje = computed(() => {
 
 const avanzar = (fase: string, hechas: number, total: number) => (progreso.value = { fase, hechas, total })
 
-async function seleccionar() {
-  const elegido = await abrirFichero(TIPO_PDF)
-  if (!elegido) return
-  entrada.value = elegido.fichero
+function seleccionar(f: File) {
+  entrada.value = f
   salida.value = null
   error.value = null
 }
@@ -88,6 +88,19 @@ async function generar() {
   }
 }
 
+const cifras = computed(() => {
+  const i = salida.value?.informe
+  if (!i) return []
+  return [
+    { titulo: 'pdf.paginas', valor: i.paginasTotales, detalle: t('pdf.deAnexo', { n: i.paginasAnexo }) },
+    { titulo: 'pdf.halladas', valor: i.apariciones, detalle: t('pdf.unicas', { n: i.unicas }) },
+    { titulo: 'pdf.entradas', valor: i.resueltas },
+    { titulo: 'pdf.enlaces', valor: i.enlaces },
+    { titulo: 'pdf.notas', valor: i.comentarios },
+    { titulo: 'pdf.omitidas', valor: i.fueraDeParrafo },
+  ]
+})
+
 const listas = computed(() => {
   const i = salida.value?.informe
   if (!i) return []
@@ -99,92 +112,107 @@ const listas = computed(() => {
 </script>
 
 <template>
-  <section class="pdf">
-    <p>{{ t('pdf.biblicoAyuda') }}</p>
-    <div class="fila">
-      <button type="button" @click="seleccionar">{{ t('pdf.seleccionar') }}</button>
-      <code v-if="entrada">{{ entrada.name }}</code>
-    </div>
-    <label><input v-model="opciones.subrayar" type="checkbox" /> {{ t('pdf.subrayar') }}</label>
-    <label><input v-model="opciones.comentarios" type="checkbox" /> {{ t('pdf.comentarios') }}</label>
-    <label><input v-model="opciones.soloParrafos" type="checkbox" /> {{ t('pdf.soloParrafos') }}</label>
+  <section class="pila">
+    <div class="alerta"><Icono nombre="info" />{{ t('pdf.biblicoAyuda') }}</div>
+    <ZonaFichero :tipo="TIPO_PDF" :nombre="entrada?.name" :etiqueta="t('pdf.seleccionar')" :deshabilitada="progreso !== null" @fichero="seleccionar" />
 
-    <div class="fila">
-      <button type="button" :disabled="!entrada || progreso !== null" @click="generar">{{ t('pdf.generar') }}</button>
-      <button v-if="salida" type="button" @click="descargar(salida.datos, salida.nombre, TIPO_PDF)">
-        {{ t('generar.descargar', { nombre: salida.nombre }) }}
+    <fieldset>
+      <legend>{{ t('pdf.opciones') }}</legend>
+      <div class="opciones">
+        <label><input v-model="opciones.subrayar" type="checkbox" /> {{ t('pdf.subrayar') }}</label>
+        <label><input v-model="opciones.comentarios" type="checkbox" /> {{ t('pdf.comentarios') }}</label>
+        <label><input v-model="opciones.soloParrafos" type="checkbox" /> {{ t('pdf.soloParrafos') }}</label>
+      </div>
+      <div class="fila cache">
+        <button type="button" class="fantasma" :disabled="progreso !== null" @click="vaciar">
+          <Icono nombre="papelera" />{{ t('pdf.vaciarCache') }}
+        </button>
+        <span v-if="cache" class="pequeno" :class="cache === 'vaciada' ? 'ok' : 'error'" role="status">
+          {{ t(cache === 'vaciada' ? 'pdf.cacheVaciada' : 'pdf.cacheError') }}
+        </span>
+      </div>
+    </fieldset>
+
+    <div class="barra-accion">
+      <button type="button" class="principal grande" :disabled="!entrada || progreso !== null" @click="generar">
+        <Icono nombre="biblia" />{{ t('pdf.generar') }}
       </button>
+      <button v-if="salida" type="button" @click="descargar(salida.datos, salida.nombre, TIPO_PDF)">
+        <Icono nombre="descargar" />{{ t('generar.descargar', { nombre: salida.nombre }) }}
+      </button>
+      <div v-if="progreso" class="progreso" role="status">
+        <progress :value="porcentaje" max="100"></progress>
+        <span class="suave pequeno">{{ t(`pdf.fase.${progreso.fase}`) }} · {{ progreso.hechas }} / {{ progreso.total }}</span>
+      </div>
     </div>
-    <div v-if="progreso" class="fila" role="status">
-      <progress :value="porcentaje" max="100"></progress>
-      <span>{{ t(`pdf.fase.${progreso.fase}`) }} {{ progreso.hechas }} / {{ progreso.total }}</span>
-    </div>
-    <p v-if="error" class="error" role="alert">
+    <div v-if="error" class="alerta error" role="alert">
+      <Icono nombre="alerta" />
       {{ error.codigo ? t(`pdf.errores.${error.codigo}`) : t('pdf.error', { error: error.mensaje }) }}
-    </p>
-
-    <div class="fila">
-      <button type="button" :disabled="progreso !== null" @click="vaciar">{{ t('pdf.vaciarCache') }}</button>
-      <span v-if="cache" role="status">{{ t(cache === 'vaciada' ? 'pdf.cacheVaciada' : 'pdf.cacheError') }}</span>
     </div>
 
-    <div v-if="salida" class="informe">
-      <dl>
-        <dt>{{ t('pdf.paginas') }}</dt>
-        <dd>{{ salida.informe.paginasTotales }} ({{ t('pdf.deAnexo', { n: salida.informe.paginasAnexo }) }})</dd>
-        <dt>{{ t('pdf.halladas') }}</dt>
-        <dd>{{ salida.informe.apariciones }} ({{ t('pdf.unicas', { n: salida.informe.unicas }) }})</dd>
-        <dt>{{ t('pdf.entradas') }}</dt>
-        <dd>{{ salida.informe.resueltas }}</dd>
-        <dt>{{ t('pdf.enlaces') }}</dt>
-        <dd>{{ salida.informe.enlaces }}</dd>
-        <dt>{{ t('pdf.notas') }}</dt>
-        <dd>{{ salida.informe.comentarios }}</dd>
-        <dt>{{ t('pdf.omitidas') }}</dt>
-        <dd>{{ salida.informe.fueraDeParrafo }}</dd>
-      </dl>
-      <template v-for="l in listas" :key="l.titulo">
-        <p>{{ t(l.titulo) }}</p>
-        <ul>
-          <li v-for="c in l.citas" :key="c">{{ c }}</li>
-        </ul>
-      </template>
-    </div>
+    <section v-if="salida" class="tarjeta">
+      <h3 class="tarjeta-titulo"><Icono nombre="check" />{{ t('pdf.resultado') }}</h3>
+      <div class="cifras">
+        <div v-for="c in cifras" :key="c.titulo" class="cifra">
+          <span class="valor">{{ c.valor }}</span>
+          <span class="nombre">{{ t(c.titulo) }}</span>
+          <span v-if="c.detalle" class="suave pequeno">{{ c.detalle }}</span>
+        </div>
+      </div>
+      <div v-for="l in listas" :key="l.titulo" class="alerta aviso lista">
+        <Icono nombre="alerta" />
+        <div>
+          <p>{{ t(l.titulo) }}</p>
+          <ul>
+            <li v-for="c in l.citas" :key="c">{{ c }}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </section>
 </template>
 
 <style scoped>
-.pdf {
-  max-width: 52rem;
+.opciones {
   display: flex;
   flex-direction: column;
+  gap: 0.55rem;
+}
+.cache {
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--borde);
+}
+.progreso {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
   gap: 0.6rem;
 }
-.fila {
+.cifra {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.9rem;
-  align-items: center;
-}
-p {
-  margin: 0;
-}
-.error {
-  color: var(--error);
-}
-.informe {
-  padding: 0.75rem;
+  flex-direction: column;
+  padding: 0.75rem 0.9rem;
   border: 1px solid var(--borde);
-  border-radius: 6px;
-  background: var(--superficie);
+  border-radius: var(--radio-sm);
+  background: var(--superficie-2);
 }
-dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.2rem 1rem;
-  margin: 0;
+.valor {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--acento);
+  line-height: 1.2;
 }
-dd {
-  margin: 0;
+.nombre {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.lista {
+  margin-top: 0.8rem;
 }
 </style>

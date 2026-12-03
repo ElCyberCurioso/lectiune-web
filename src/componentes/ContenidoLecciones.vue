@@ -4,12 +4,17 @@ import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ErrorDocx, type AvisoDocx } from '../docx/errores.ts'
 import { generarFinal } from '../docx/generarFinal.ts'
-import { TIPO_DOCX, abrirFichero, descargar } from '../io/archivos.ts'
+import { TIPO_DOCX, descargar } from '../io/archivos.ts'
 import { contenidoLeccion, rellenarPrueba } from '../modelo/contenido.ts'
 import { abrirProyecto } from '../modelo/proyecto.ts'
 import { FICHERO_PLANTILLA, useGeneracionStore } from '../stores/generacion.ts'
 import { useProyectoStore } from '../stores/proyecto.ts'
 import BloqueBiblico from './BloqueBiblico.vue'
+import Icono from './Icono.vue'
+import SelectorLeccion from './SelectorLeccion.vue'
+import ZonaFichero from './ZonaFichero.vue'
+import { rangoLeccion } from '../modelo/fechas.ts'
+import type { Leccion } from '../modelo/tipos.ts'
 
 const { t } = useI18n()
 const store = useProyectoStore()
@@ -52,11 +57,27 @@ function tabular(tag: string, e: KeyboardEvent) {
 const subido = shallowRef<{ nombre: string; datos: Uint8Array } | null>(null)
 const entrada = computed(() => subido.value ?? generacion.documento)
 
-async function subirEntrada() {
-  const elegido = await abrirFichero(TIPO_DOCX)
-  if (!elegido) return
-  subido.value = { nombre: elegido.fichero.name, datos: new Uint8Array(await elegido.fichero.arrayBuffer()) }
+async function subirEntrada(f: File) {
+  subido.value = { nombre: f.name, datos: new Uint8Array(await f.arrayBuffer()) }
 }
+
+/** Campos rellenados de una lección (los huecos bíblicos cuentan si tienen texto). */
+function rellenados(l: Leccion): { hechos: number; total: number } {
+  let hechos = 0
+  let total = 0
+  for (const { elementos } of contenidoLeccion(l)) {
+    for (const e of elementos) {
+      const tags = e.tipo === 'biblico' ? e.tags : [e.tag]
+      total += tags.length
+      hechos += tags.filter((tag) =>
+        e.tipo === 'biblico' ? l.textos_biblicos[tag]?.texto.trim() : (l.campos_plan[tag] ?? '').trim(),
+      ).length
+    }
+  }
+  return { hechos, total }
+}
+const avance = computed(() => store.proyecto.lecciones.map(rellenados))
+const progresoLecciones = computed(() => avance.value.map((a) => (a.total ? a.hechos / a.total : 0)))
 
 const progreso = ref<{ hecho: number; total: number } | null>(null)
 const avisos = shallowRef<AvisoDocx[]>([])
@@ -97,211 +118,217 @@ async function generar() {
 </script>
 
 <template>
-  <section class="contenido-pestana">
-    <div class="fila">
-      <span class="rotulo">{{ t('contenido.entrada') }}</span>
-      <code v-if="entrada">{{ entrada.nombre }}</code>
-      <span v-else class="suave">{{ t('contenido.sinEntrada') }}</span>
-      <button type="button" @click="subirEntrada">{{ t('contenido.seleccionar') }}</button>
-      <button v-if="subido && generacion.documento" type="button" @click="subido = null">
-        {{ t('contenido.usarGenerado') }}
-      </button>
-    </div>
-    <div class="fila">
-      <span class="rotulo">{{ t('contenido.estilos') }}</span>
-      <code v-if="generacion.propias.estilos">{{ generacion.propias.estilos.nombre }}</code>
-      <span v-else class="suave">{{ t('contenido.sinEstilos') }}</span>
-      <button type="button" @click="generacion.usarOtra('estilos')">{{ t('contenido.seleccionar') }}</button>
-      <button v-if="generacion.propias.estilos" type="button" @click="generacion.usarIncluida('estilos')">
-        {{ t('contenido.quitarEstilos') }}
-      </button>
-      <a :href="urlEstilos" :download="FICHERO_PLANTILLA.estilos">{{ t('contenido.descargarEstilos') }}</a>
-    </div>
+  <section class="pila">
+    <fieldset>
+      <legend>{{ t('contenido.documentos') }}</legend>
+      <div class="pila documentos">
+        <div>
+          <h3 class="subtitulo">{{ t('contenido.entrada') }}</h3>
+          <ZonaFichero :tipo="TIPO_DOCX" :nombre="entrada?.nombre" :etiqueta="t('contenido.seleccionar')" @fichero="subirEntrada" />
+          <p v-if="!entrada" class="suave pequeno nota">{{ t('contenido.sinEntrada') }}</p>
+          <button v-if="subido && generacion.documento" type="button" class="fantasma pequeno nota" @click="subido = null">
+            <Icono nombre="restablecer" />{{ t('contenido.usarGenerado') }}
+          </button>
+        </div>
+        <div>
+          <h3 class="subtitulo">{{ t('contenido.estilos') }}</h3>
+          <div class="fila">
+            <code v-if="generacion.propias.estilos">{{ generacion.propias.estilos.nombre }}</code>
+            <span v-else class="suave">{{ t('contenido.sinEstilos') }}</span>
+            <button type="button" class="fantasma pequeno" @click="generacion.usarOtra('estilos')">
+              <Icono nombre="abrir" />{{ t('contenido.seleccionar') }}
+            </button>
+            <button v-if="generacion.propias.estilos" type="button" class="fantasma pequeno" @click="generacion.usarIncluida('estilos')">
+              <Icono nombre="cerrar" />{{ t('contenido.quitarEstilos') }}
+            </button>
+            <a :href="urlEstilos" :download="FICHERO_PLANTILLA.estilos" class="pequeno enlace">
+              <Icono nombre="descargar" />{{ t('contenido.descargarEstilos') }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </fieldset>
 
-    <p v-if="!leccion">{{ t('estructura.sinLecciones') }}</p>
-    <div v-else class="columnas">
-      <nav class="lecciones">
-        <button
-          v-for="n in total"
-          :key="n"
-          type="button"
-          :class="{ activo: n - 1 === indice }"
-          :aria-current="n - 1 === indice"
-          @click="indice = n - 1"
-        >
-          {{ t('contenido.leccion', { n }) }}
-        </button>
-      </nav>
+    <div v-if="!leccion" class="alerta"><Icono nombre="info" />{{ t('estructura.sinLecciones') }}</div>
+    <template v-else>
+      <div class="tarjeta navegacion">
+        <div class="fila entre">
+          <h3 class="tarjeta-titulo">
+            {{ t('estructura.leccion', { n: indice + 1, total }) }}
+            <span class="suave pequeno normal">{{ rangoLeccion(store.proyecto.fecha_inicio, indice) }}</span>
+          </h3>
+          <span v-if="avance[indice]?.total" class="suave pequeno">
+            {{ t('contenido.rellenados', { n: avance[indice].hechos, total: avance[indice].total }) }}
+          </span>
+        </div>
+        <SelectorLeccion
+          v-model="indice"
+          :total="total"
+          :progreso="progresoLecciones"
+          :rango="(i) => rangoLeccion(store.proyecto.fecha_inicio, i)"
+        />
+      </div>
 
-      <div :key="indice" class="editor">
-        <p v-if="!dias.length" class="suave">{{ t('contenido.vacio') }}</p>
-        <p v-else class="suave">{{ t('contenido.ayudaTab') }}</p>
+      <div :key="indice" class="pila">
+        <div v-if="!dias.length" class="alerta"><Icono nombre="info" />{{ t('contenido.vacio') }}</div>
+        <p v-else class="suave pequeno">{{ t('contenido.ayudaTab') }}</p>
         <fieldset v-for="d in dias" :key="d.dia">
           <legend>{{ t(`dias.${d.dia}`) }}</legend>
-          <template v-for="(e, i) in d.elementos" :key="`${d.dia}-${i}`">
-            <div v-if="e.tipo === 'biblico'" class="grupo">
-              <button type="button" :aria-expanded="abiertos.has(`${d.dia}-${i}`)" @click="alternar(`${d.dia}-${i}`)">
-                {{ abiertos.has(`${d.dia}-${i}`) ? '▾' : '▸' }}
-                {{ t('contenido.biblicos', { n: e.tags.length }) }}
-                <template v-if="conTexto(e.tags)">{{ t('contenido.conTexto', { n: conTexto(e.tags) }) }}</template>
-              </button>
-              <template v-if="abiertos.has(`${d.dia}-${i}`)">
-                <BloqueBiblico v-for="tag in e.tags" :key="tag" :leccion="leccion" :tag="tag" />
-              </template>
-            </div>
-            <label v-else class="campo">
-              <span>
-                <template v-if="e.tipo === 'conclusion'">{{ t('estructura.tipo.conclusion') }}</template>
-                <template v-else-if="e.tipo === 'texto'">
-                  {{ t('contenido.texto', { n: e.tag.slice(`texto${d.dia}`.length) }) }}
-                </template>
-                <template v-else-if="e.tipo === 'pregunta' && e.numero === null">
-                  {{ t('contenido.diaria', { n: e.tag.slice('preguntaDiaria'.length) }) }}
-                </template>
-                <template v-else-if="e.tipo === 'pregunta'">{{ t('contenido.pregunta', { n: e.numero ?? 0 }) }}</template>
-              </span>
-              <input v-if="e.tipo === 'pregunta'" type="text" :value="leccion.campos_plan[e.tag] ?? ''" @input="ponerCampo(e.tag, $event)" />
-              <textarea
-                v-else
-                rows="3"
-                :value="leccion.campos_plan[e.tag] ?? ''"
-                @input="ponerCampo(e.tag, $event)"
-                @keydown.tab="tabular(e.tag, $event)"
-              ></textarea>
-            </label>
-          </template>
+          <div class="pila campos">
+            <template v-for="(e, i) in d.elementos" :key="`${d.dia}-${i}`">
+              <div v-if="e.tipo === 'biblico'" class="grupo">
+                <button
+                  type="button"
+                  class="desplegar"
+                  :aria-expanded="abiertos.has(`${d.dia}-${i}`)"
+                  @click="alternar(`${d.dia}-${i}`)"
+                >
+                  <Icono :nombre="abiertos.has(`${d.dia}-${i}`) ? 'abajo' : 'adelante'" />
+                  <Icono nombre="biblia" />
+                  {{ t('contenido.biblicos', { n: e.tags.length }) }}
+                  <span v-if="conTexto(e.tags)" class="insignia">{{ conTexto(e.tags) }} / {{ e.tags.length }}</span>
+                </button>
+                <div v-if="abiertos.has(`${d.dia}-${i}`)" class="pila">
+                  <BloqueBiblico v-for="tag in e.tags" :key="tag" :leccion="leccion" :tag="tag" />
+                </div>
+              </div>
+              <label v-else class="campo" :class="e.tipo">
+                <span class="rotulo">
+                  <template v-if="e.tipo === 'conclusion'">{{ t('estructura.tipo.conclusion') }}</template>
+                  <template v-else-if="e.tipo === 'texto'">
+                    {{ t('contenido.texto', { n: e.tag.slice(`texto${d.dia}`.length) }) }}
+                  </template>
+                  <template v-else-if="e.tipo === 'pregunta' && e.numero === null">
+                    {{ t('contenido.diaria', { n: e.tag.slice('preguntaDiaria'.length) }) }}
+                  </template>
+                  <template v-else-if="e.tipo === 'pregunta'">{{ t('contenido.pregunta', { n: e.numero ?? 0 }) }}</template>
+                  <Icono v-if="(leccion.campos_plan[e.tag] ?? '').trim()" nombre="check" class="hecho" />
+                </span>
+                <input v-if="e.tipo === 'pregunta'" type="text" :value="leccion.campos_plan[e.tag] ?? ''" @input="ponerCampo(e.tag, $event)" />
+                <textarea
+                  v-else
+                  rows="3"
+                  :value="leccion.campos_plan[e.tag] ?? ''"
+                  @input="ponerCampo(e.tag, $event)"
+                  @keydown.tab="tabular(e.tag, $event)"
+                ></textarea>
+              </label>
+            </template>
+          </div>
         </fieldset>
       </div>
-    </div>
+    </template>
 
-    <div class="fila">
-      <button v-if="modoDesarrollo" type="button" @click="rellenarPrueba(store.proyecto.lecciones)">
-        {{ t('contenido.datosPrueba') }}
-      </button>
-      <button type="button" class="principal" :disabled="!entrada || !leccion || progreso !== null" @click="generar">
-        {{ t('contenido.generar') }}
+    <div class="barra-accion">
+      <button type="button" class="principal grande" :disabled="!entrada || !leccion || progreso !== null" @click="generar">
+        <Icono nombre="word" />{{ t('contenido.generar') }}
       </button>
       <button v-if="final" type="button" @click="descargar(final.datos, final.nombre, TIPO_DOCX)">
-        {{ t('generar.descargar', { nombre: final.nombre }) }}
+        <Icono nombre="descargar" />{{ t('generar.descargar', { nombre: final.nombre }) }}
       </button>
-      <span v-if="progreso" role="status">
+      <button v-if="modoDesarrollo" type="button" class="fantasma" @click="rellenarPrueba(store.proyecto.lecciones)">
+        {{ t('contenido.datosPrueba') }}
+      </button>
+      <span v-if="progreso" class="fila" role="status">
         <progress :value="progreso.hecho" :max="progreso.total"></progress>
-        {{ progreso.hecho }} / {{ progreso.total }}
+        <span class="suave pequeno">{{ progreso.hecho }} / {{ progreso.total }}</span>
       </span>
+      <span v-else-if="!entrada" class="suave pequeno">{{ t('contenido.sinEntrada') }}</span>
     </div>
-    <p v-if="error" class="error" role="alert">{{ textoError }}</p>
-    <p v-if="final" class="ok" role="status">{{ t('contenido.hecho') }}</p>
-    <ul v-if="avisos.length" class="avisos">
-      <li v-for="(a, i) in avisos" :key="i">{{ t(`docx.avisos.${a.codigo}`, a.params) }}</li>
-    </ul>
+    <div v-if="error" class="alerta error" role="alert"><Icono nombre="alerta" />{{ textoError }}</div>
+    <div v-if="final" class="alerta ok" role="status"><Icono nombre="check" />{{ t('contenido.hecho') }}</div>
+    <div v-if="avisos.length" class="alerta aviso">
+      <Icono nombre="alerta" />
+      <ul>
+        <li v-for="(a, i) in avisos" :key="i">{{ t(`docx.avisos.${a.codigo}`, a.params) }}</li>
+      </ul>
+    </div>
   </section>
 </template>
 
 <style scoped>
-.contenido-pestana {
-  max-width: 70rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
+.subtitulo {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
 }
-.fila {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.9rem;
+.nota {
+  margin-top: 0.4rem;
+}
+.enlace {
+  display: inline-flex;
+  gap: 0.35rem;
   align-items: center;
 }
-.rotulo {
-  min-width: 11rem;
-}
-.columnas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: flex-start;
-}
-.lecciones {
+.navegacion {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  max-height: 32rem;
-  overflow-y: auto;
+  gap: 0.6rem;
 }
-.editor {
-  flex: 1;
-  min-width: min(24rem, 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+.navegacion .tarjeta-titulo {
+  margin: 0;
 }
-fieldset {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  border: 1px solid var(--borde);
-  border-radius: 6px;
-  background: var(--superficie);
+.normal {
+  font-weight: 400;
 }
-legend {
-  font-weight: 600;
+.entre {
+  justify-content: space-between;
+}
+.campos {
+  gap: 0.85rem;
 }
 .campo {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--borde);
 }
-.campo span {
-  min-width: 9rem;
+.campo.pregunta {
+  border-left-color: #3b6fd6;
 }
-.campo input,
-.campo textarea {
-  flex: 1;
-  min-width: 14rem;
+.campo.conclusion {
+  border-left-color: #3f8a3a;
+}
+.campo.texto {
+  border-left-color: #c46a1c;
+}
+.rotulo {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.hecho {
+  color: var(--ok);
 }
 textarea {
-  resize: vertical;
   tab-size: 4;
 }
 .grupo {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0.5rem;
-  padding-left: 1.25rem;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  background: var(--superficie-2);
 }
-.grupo > button {
+.desplegar {
   align-self: flex-start;
-}
-button.activo,
-.principal {
-  color: var(--acento);
+  border-color: transparent;
+  background: transparent;
   font-weight: 600;
 }
-button.activo {
-  border-color: var(--acento);
-}
-a {
-  color: var(--acento);
-}
-p {
-  margin: 0;
-}
-.suave {
-  color: var(--texto-suave);
-}
-.error {
-  color: var(--error);
-}
-.ok {
+.insignia {
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--ok-suave);
   color: var(--ok);
-}
-.avisos {
-  margin: 0;
-  padding: 0.5rem 0.75rem 0.5rem 1.75rem;
-  border: 1px solid var(--borde);
-  border-left: 4px solid var(--acento);
-  border-radius: 6px;
-  background: var(--superficie);
-  overflow-wrap: anywhere;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 </style>
