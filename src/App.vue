@@ -8,6 +8,8 @@ import BarraArchivo from './componentes/BarraArchivo.vue'
 import ContenidoLecciones from './componentes/ContenidoLecciones.vue'
 import DisenoEstructura from './componentes/DisenoEstructura.vue'
 import ResumenProyecto from './componentes/ResumenProyecto.vue'
+import FiltrarPdf from './componentes/FiltrarPdf.vue'
+import PdfBiblico from './componentes/PdfBiblico.vue'
 import Diagnostico from './diagnostico/Diagnostico.vue'
 
 const { t, locale } = useI18n()
@@ -72,7 +74,8 @@ function alCambiarIdioma(e: Event) {
     <ResumenProyecto v-else-if="activa === 'generador'" />
     <DisenoEstructura v-else-if="activa === 'estructura'" />
     <ContenidoLecciones v-else-if="activa === 'contenido'" />
-    <p v-else class="suave">{{ t('comun.enConstruccion') }}</p>
+    <FiltrarPdf v-else-if="activa === 'filtrar'" />
+    <PdfBiblico v-else-if="activa === 'biblico'" />
   </main>
 </template>
 
@@ -124,8 +127,5 @@ h1 {
 }
 .contenido {
   padding: 1.25rem;
-}
-.suave {
-  color: var(--texto-suave);
 }
 </style>

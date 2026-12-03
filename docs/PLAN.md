@@ -310,7 +310,7 @@ Tamaño: S (≤1 día) · M (2–4 días) · L (≥1 semana). Nada de lo siguien
 - [x] mupdf.js en Web Worker en el navegador: WASM cargado en ~0,4 s (10,4 MB; 4,8 MB gzip).
 - [x] JSZip + xmldom: `<preguntaDiaria1>`/`<preguntaDiaria2>` (partidos entre runs en la plantilla real) sustituidos;
       python-docx lo lee y **Word lo abre sin reparar** (exportado a PDF por COM, 7 páginas).
-- [ ] Descargar Liberation Sans (SIL OFL) a `public/fuentes/` (pendiente de autorización).
+- [x] Liberation Sans no hace falta (ver Fase 7).
 - **Salida**: librerías confirmadas; no hace falta la alternativa de §2.3.
 
 Convención adoptada: imports con extensión `.ts` y solo sintaxis TypeScript «borrable» (`erasableSyntaxOnly`), para
@@ -384,11 +384,16 @@ Para comprobar que la web produce lo mismo que Python sin tocar el proyecto orig
 - [x] Además: un texto suelto con cita guardada se edita como bíblico (el generador ya lo trataba así) y cada
       hueco bíblico se puede vaciar.
 
-### Fase 7 — Pestañas PDF (M–L)
-- [ ] 1 – Filtrar PDF (comparar la lista de páginas conservadas con Fase 1: la extracción de texto de mupdf puede
+### Fase 7 — Pestañas PDF (M–L) · hecha
+- [x] 1 – Filtrar PDF (comparar la lista de páginas conservadas con Fase 1: la extracción de texto de mupdf puede
       diferir de la de pypdf).
-- [ ] 6 – PDF bíblico: detección → descarga de capítulos con progreso → anexo, enlaces, resaltados, subrayado,
+- [x] 6 – PDF bíblico: detección → descarga de capítulos con progreso → anexo, enlaces, resaltados, subrayado,
       "solo citas en párrafos" → descarga + informe en pantalla. Comparar con el anexo de Fase 1.
+- [x] Paridad (local) con `2027T1_9_Final.pdf`: mismas citas detectadas, mismas páginas filtradas y, en el anexo,
+      mismos totales, mismas líneas resaltadas y mismas páginas de anexo (239 / 189 en "solo párrafos").
+      Diferencia: PyMuPDF partía una cita justificada en 2–3 trozos, cada uno con su marca; mupdf.js da uno por
+      línea, así que hay menos enlaces (893 frente a 937; 486 frente a 517).
+- [x] La fuente integrada en mupdf (Nimbus Sans) tiene las letras rumanas: no hace falta descargar Liberation Sans.
 
 ### Fase 8 — Pulido y entrega (M)
 - [ ] Todas las cadenas en es/ro (diseñador y diálogos incluidos), cambio de idioma sin recargar, recordado en
