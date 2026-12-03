@@ -7,6 +7,7 @@ import { contarVersiculos, obtenerCapitulo, rangoCompleto, textoVersiculos } fro
 import { nombreDeSlug, parsearReferenciaOCapitulo, slugDeNombre } from '../biblia/referencia.ts'
 import { CAPITULOS_POR_LIBRO, LIBROS_BIBLIA } from '../modelo/constantes.ts'
 import { stripPython } from '../modelo/python.ts'
+import { vAutoalto } from '../directivas/autoalto.ts'
 
 const referencia = defineModel<string>('referencia', { required: true })
 const texto = defineModel<string>('texto', { required: true })
@@ -160,7 +161,7 @@ function buscar() {
     <p v-if="mensaje" class="error" role="alert">{{ t(mensaje.clave, { error: mensaje.error ?? '' }) }}</p>
 
     <label :for="`${id}-texto`">{{ t('biblia.texto') }}</label>
-    <textarea :id="`${id}-texto`" ref="area" v-model="texto" rows="3" :readonly="soloLectura"></textarea>
+    <textarea :id="`${id}-texto`" ref="area" v-model="texto" v-autoalto rows="3" :readonly="soloLectura"></textarea>
   </div>
 </template>
 

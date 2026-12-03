@@ -20,6 +20,7 @@ import VistaPrevia from './VistaPrevia.vue'
 import RevisionPendientes from './RevisionPendientes.vue'
 import { useGuiaStore } from '../stores/guia.ts'
 import type { Elemento } from '../modelo/contenido.ts'
+import { vAutoalto } from '../directivas/autoalto.ts'
 import BloqueBiblico from './BloqueBiblico.vue'
 import EditorDia from './EditorDia.vue'
 import HerramientasEstructura from './HerramientasEstructura.vue'
@@ -172,6 +173,17 @@ async function precargar() {
 
 function ponerCampo(tag: string, e: Event) {
   leccion.value.campos_plan[tag] = (e.target as HTMLInputElement).value
+}
+
+/** Las preguntas no llevan saltos de línea (al pegar se cambian por espacios, como en un input). */
+function ponerPregunta(tag: string, e: Event) {
+  const area = e.target as HTMLTextAreaElement
+  if (/[\r\n]/.test(area.value)) {
+    const cursor = area.selectionStart
+    area.value = area.value.replace(/\r?\n|\r/g, ' ')
+    area.setSelectionRange(cursor, cursor)
+  }
+  leccion.value.campos_plan[tag] = area.value
 }
 
 /** Tab escribe un tabulador (en el documento: salto de línea con sangría), como en el escritorio. */
@@ -425,9 +437,21 @@ async function generar() {
                   <template v-else-if="e.tipo === 'pregunta'">{{ t('contenido.pregunta', { n: e.numero ?? 0 }) }}</template>
                   <Icono v-if="(leccion.campos_plan[e.tag] ?? '').trim()" nombre="check" class="hecho" />
                 </span>
-                <input v-if="e.tipo === 'pregunta'" type="text" lang="ro" spellcheck="true" :value="leccion.campos_plan[e.tag] ?? ''" @input="ponerCampo(e.tag, $event)" />
+                <!-- Pregunta: una sola línea lógica que se parte en varias si no cabe -->
+                <textarea
+                  v-if="e.tipo === 'pregunta'"
+                  v-autoalto
+                  rows="1"
+                  class="pregunta"
+                  lang="ro"
+                  spellcheck="true"
+                  :value="leccion.campos_plan[e.tag] ?? ''"
+                  @input="ponerPregunta(e.tag, $event)"
+                  @keydown.enter.prevent
+                ></textarea>
                 <textarea
                   v-else
+                  v-autoalto
                   rows="3"
                   lang="ro"
                   spellcheck="true"
