@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// Pestaña 4: contenido de cada día según los bloques y generación del documento final
+// Paso «Estructura y contenido»: bloques y contenido de cada día (la estructura se edita en el
+// propio día) y generación del documento final
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
@@ -8,7 +9,7 @@ import { TIPO_DOCX, TIPO_PDF, descargar } from '../io/archivos.ts'
 import { obtenerCapitulo, textoVersiculos } from '../biblia/cliente.ts'
 import { capitulosProyecto, citasDia, libroDeCita, repartirCitas } from '../modelo/citas.ts'
 import { contenidoLeccion, rellenarPrueba } from '../modelo/contenido.ts'
-import type { Dia } from '../modelo/estructura.ts'
+import { DIAS_ORDEN, type Dia } from '../modelo/estructura.ts'
 import { abrirProyecto } from '../modelo/proyecto.ts'
 import { FICHERO_PLANTILLA, useGeneracionStore } from '../stores/generacion.ts'
 import { useNavegacionStore } from '../stores/navegacion.ts'
@@ -20,6 +21,8 @@ import RevisionPendientes from './RevisionPendientes.vue'
 import { useGuiaStore } from '../stores/guia.ts'
 import type { Elemento } from '../modelo/contenido.ts'
 import BloqueBiblico from './BloqueBiblico.vue'
+import EditorDia from './EditorDia.vue'
+import HerramientasEstructura from './HerramientasEstructura.vue'
 import Icono from './Icono.vue'
 import SelectorLeccion from './SelectorLeccion.vue'
 import ZonaFichero from './ZonaFichero.vue'
@@ -39,16 +42,32 @@ const { leccion: indice } = storeToRefs(nav)
 const total = computed(() => store.proyecto.lecciones.length)
 const leccion = computed(() => store.proyecto.lecciones[indice.value])
 const dias = computed(() => (leccion.value ? contenidoLeccion(leccion.value) : []))
+/** Los siete días, también los que aún no tienen bloques (para poder añadirlos). */
+const diasVista = computed(() =>
+  DIAS_ORDEN.map((dia) => ({ dia, elementos: dias.value.find((d) => d.dia === dia)?.elementos ?? [] })),
+)
 
-// Grupos bíblicos desplegados (se montan al abrirlos)
+// Grupos bíblicos desplegados (se montan al abrirlos) y días con la estructura en edición
 const abiertos = ref(new Set<string>())
+const editando = ref(new Set<Dia>())
 watch([indice, () => store.proyecto], () => {
   abiertos.value.clear()
+  editando.value.clear()
   avisoCitas.value = null
 }, { flush: 'sync' })
 
 function alternar(clave: string) {
   if (!abiertos.value.delete(clave)) abiertos.value.add(clave)
+}
+
+function alternarEdicion(dia: Dia) {
+  if (!editando.value.delete(dia)) editando.value.add(dia)
+}
+
+/** Tras cambiar la estructura de un día, los grupos bíblicos se vuelven a montar. */
+function alCambiarEstructura(dia: Dia) {
+  for (const clave of [...abiertos.value]) if (clave.startsWith(`${dia}-`)) abiertos.value.delete(clave)
+  versionBiblica.value++
 }
 
 // Salto desde la revisión: abre el grupo bíblico si hace falta y lleva el foco al campo
@@ -57,6 +76,7 @@ async function enfocar(tag: string | null) {
   nav.foco = null
   for (const d of dias.value) {
     d.elementos.forEach((e, i) => {
+      if (e.tipo === 'biblico' ? e.tags.includes(tag) : e.tag === tag) editando.value.delete(d.dia)
       if (e.tipo === 'biblico' && e.tags.includes(tag)) abiertos.value.add(`${d.dia}-${i}`)
     })
   }
@@ -329,19 +349,37 @@ async function generar() {
       </div>
 
       <div :key="indice" class="pila">
-        <div v-if="!dias.length" class="alerta"><Icono nombre="info" />{{ t('contenido.vacio') }}</div>
-        <p v-else class="suave pequeno">{{ t('contenido.ayudaTab') }}</p>
-        <fieldset v-for="d in dias" :key="d.dia">
+        <p class="suave pequeno">{{ t('contenido.ayuda') }}</p>
+        <fieldset v-for="d in diasVista" :key="d.dia" :class="{ editando: editando.has(d.dia) }">
           <legend>{{ t(`dias.${d.dia}`) }}</legend>
           <div class="fila rellenar">
-            <button v-if="leccionGuia?.dias[d.dia]" type="button" class="pequeno" @click="abrirReparto(d.dia, d.elementos, true)">
-              <Icono nombre="rayo" />{{ t('guia.rellenarDia') }}
-            </button>
-            <button type="button" class="fantasma pequeno" @click="abrirReparto(d.dia, d.elementos, false)">
-              <Icono nombre="pegar" />{{ t('reparto.abrir') }}
+            <template v-if="d.elementos.length && !editando.has(d.dia)">
+              <button v-if="leccionGuia?.dias[d.dia]" type="button" class="pequeno" @click="abrirReparto(d.dia, d.elementos, true)">
+                <Icono nombre="rayo" />{{ t('guia.rellenarDia') }}
+              </button>
+              <button type="button" class="fantasma pequeno" @click="abrirReparto(d.dia, d.elementos, false)">
+                <Icono nombre="pegar" />{{ t('reparto.abrir') }}
+              </button>
+            </template>
+            <button
+              type="button"
+              class="pequeno"
+              :class="{ fantasma: !editando.has(d.dia) }"
+              :aria-pressed="editando.has(d.dia)"
+              @click="alternarEdicion(d.dia)"
+            >
+              <Icono :nombre="editando.has(d.dia) ? 'check' : 'estructura'" />
+              {{ editando.has(d.dia) ? t('estructura.terminar') : t('estructura.editar') }}
             </button>
           </div>
-          <div class="pila campos">
+          <EditorDia
+            v-if="editando.has(d.dia) || !d.elementos.length"
+            :leccion="leccion"
+            :dia="d.dia"
+            :compacto="!editando.has(d.dia)"
+            @cambiado="alCambiarEstructura(d.dia)"
+          />
+          <div v-else class="pila campos">
             <template v-for="(e, i) in d.elementos" :key="`${d.dia}-${i}`">
               <div v-if="e.tipo === 'biblico'" class="grupo">
                 <button
@@ -401,6 +439,7 @@ async function generar() {
             </template>
           </div>
         </fieldset>
+        <HerramientasEstructura :indice="indice" />
       </div>
     </template>
 
@@ -535,6 +574,9 @@ textarea {
   border: 1px solid var(--borde);
   border-radius: var(--radio-sm);
   background: var(--superficie-2);
+}
+fieldset.editando {
+  border-color: var(--acento);
 }
 .rellenar {
   justify-content: flex-end;

@@ -3,20 +3,26 @@ import { defineStore } from 'pinia'
 import { ref, watch } from 'vue'
 import { useProyectoStore } from './proyecto.ts'
 
-export const PASOS = ['filtrar', 'generador', 'estructura', 'contenido', 'biblico'] as const
+export const PASOS = ['filtrar', 'generador', 'contenido', 'biblico'] as const
 export type IdPaso = (typeof PASOS)[number] | 'diag'
 
 const CLAVE_PASO = 'lectiune.paso'
 
+/** Paso guardado en la sesión; el antiguo «estructura» ahora forma parte de «contenido». */
+function pasoGuardado(): IdPaso | null {
+  const guardado = sessionStorage.getItem(CLAVE_PASO)
+  if (guardado === 'estructura') return 'contenido'
+  return PASOS.includes(guardado as never) ? (guardado as IdPaso) : null
+}
+
 export const useNavegacionStore = defineStore('navegacion', () => {
   const diag = new URLSearchParams(location.search).has('diag')
-  const guardado = sessionStorage.getItem(CLAVE_PASO) as IdPaso | null
-  const paso = ref<IdPaso>(diag ? 'diag' : guardado && PASOS.includes(guardado as never) ? guardado : 'generador')
-  /** Lección elegida en los pasos 3 y 4 y en el editor. */
+  const paso = ref<IdPaso>(diag ? 'diag' : pasoGuardado() ?? 'generador')
+  /** Lección elegida en el paso de estructura y contenido y en el editor. */
   const leccion = ref(0)
   /** Editor de lección abierto en el paso 2 (null: lista). */
   const editando = ref<number | null>(null)
-  /** Campo del paso 4 al que llevar el foco cuando se muestre. */
+  /** Campo del paso de contenido al que llevar el foco cuando se muestre. */
   const foco = ref<string | null>(null)
   /** Pasos que ya han producido su fichero en esta sesión. */
   const hechos = ref(new Set<IdPaso>())
@@ -47,7 +53,7 @@ export const useNavegacionStore = defineStore('navegacion', () => {
     if (editando.value !== null) editando.value = leccion.value
   }
 
-  /** Abre el paso 4 en la lección `i` con el foco en `tag`. */
+  /** Abre el paso de contenido en la lección `i` con el foco en `tag`. */
   function irACampo(i: number, tag: string): void {
     leccion.value = i
     foco.value = tag

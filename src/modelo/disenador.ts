@@ -1,5 +1,7 @@
 // Edición de la estructura por día (port de ui/diseno_plantilla.py)
-import { DIAS_ORDEN, configsPorDefecto, copiarDiaConfig, type Bloque, type Dia, type DiaConfig, type TipoBloque } from './estructura.ts'
+import {
+  DIAS_ORDEN, configPorDefecto, configsPorDefecto, copiarDiaConfig, tagsDia, type Bloque, type Dia, type DiaConfig, type TipoBloque,
+} from './estructura.ts'
 import type { Leccion } from './tipos.ts'
 
 export const MAX_TEXTOS = 10
@@ -91,14 +93,133 @@ export function aplicarARango(lecciones: Leccion[], origen: number, desde: numbe
   return n
 }
 
-/** Datos fijos (título, versículo…) que conserva un día al recibir bloques de otro. */
-function fijasDe(cfg: DiaConfig): Fijas {
+/** Datos fijos (título, versículo…) de un día. */
+export function fijasDe(cfg: DiaConfig): Fijas {
   return {
     tiene_titulo: Boolean(cfg.tiene_titulo),
     tiene_versiculo: Boolean(cfg.tiene_versiculo),
     tiene_referencia: Boolean(cfg.tiene_referencia),
     num_preguntas: Number(cfg.num_preguntas) || 0,
   }
+}
+
+// ---- Editar la estructura de un día con contenido: el texto sigue a su bloque ----
+
+/** Tags de cada bloque: el suyo (párrafo, pregunta o conclusión) y los de sus textos bíblicos. */
+export interface TagsBloque {
+  propio: string
+  huecos: string[]
+}
+
+/** Mismo recorrido que `tagsPorDefecto` con bloques, separado por bloque. */
+export function tagsDeBloques(dia: Dia, bloques: Bloque[]): TagsBloque[] {
+  let pregunta = 1
+  let texto = 1
+  return bloques.map((b) => {
+    if (b.tipo === 'texto') return { propio: `texto${dia}${texto++}`, huecos: [] }
+    const propio = b.tipo === 'conclusion'
+      ? `conclusion${dia}`
+      : dia === 'Viernes' ? `preguntaDiaria${pregunta++}` : `pregunta${dia}${pregunta++}`
+    const huecos = Array.from({ length: Math.max(0, Math.trunc(Number(b.num_textos) || 0)) }, () => `texto${dia}${texto++}`)
+    return { propio, huecos }
+  })
+}
+
+/**
+ * El día se puede reorganizar moviendo su contenido: sin orden explícito de tags y con los
+ * mismos tags que daría el editor (las estructuras antiguas sin bloques pueden no cumplirlo).
+ */
+export function reubicable(cfg: DiaConfig, dia: Dia): boolean {
+  if (cfg.tag_order.length) return false
+  const editor = configDesdeEditor(dia, fijasDe(cfg), bloquesEditor(cfg, dia))
+  return JSON.stringify(tagsDia(cfg, dia)) === JSON.stringify(tagsDia(editor, dia))
+}
+
+/** Algo escrito en un tag: texto del campo o texto bíblico. */
+const conContenido = (l: Leccion, tag: string) =>
+  Boolean((l.campos_plan[tag] ?? '').trim() || (l.textos_biblicos[tag]?.texto ?? '').trim())
+
+/**
+ * Nueva lista de bloques del día. `origen[i]` es el índice en la lista actual del bloque que
+ * pasa a la posición `i` (null: bloque nuevo). El tipo de un bloque no cambia.
+ */
+export interface CambioDia {
+  bloques: Bloque[]
+  origen: (number | null)[]
+  fijas?: Partial<Fijas>
+}
+
+/** Correspondencia de tags actual → nuevo y los tags con contenido que se perderían. */
+function correspondencia(l: Leccion, dia: Dia, cambio: CambioDia): { mapa: Map<string, string>; perdidos: string[] } {
+  const cfg = l.dia_configs[dia] ?? configPorDefecto(dia)
+  const antes = tagsDeBloques(dia, bloquesEditor(cfg, dia))
+  const despues = tagsDeBloques(dia, cambio.bloques)
+  const mapa = new Map<string, string>()
+  cambio.origen.forEach((o, i) => {
+    if (o === null || !antes[o] || !despues[i]) return
+    mapa.set(antes[o].propio, despues[i].propio)
+    antes[o].huecos.forEach((h, k) => {
+      if (k < despues[i].huecos.length) mapa.set(h, despues[i].huecos[k])
+    })
+  })
+  const perdidos = antes.flatMap((b) => [b.propio, ...b.huecos]).filter((tag) => !mapa.has(tag) && conContenido(l, tag))
+  return { mapa, perdidos }
+}
+
+/** Tags con algo escrito que desaparecen con el cambio (bloques quitados o huecos de menos). */
+export function contenidoPerdido(l: Leccion, dia: Dia, cambio: CambioDia): string[] {
+  const cfg = l.dia_configs[dia] ?? configPorDefecto(dia)
+  if (!reubicable(cfg, dia)) return []
+  return correspondencia(l, dia, cambio).perdidos
+}
+
+/**
+ * Cambia la estructura del día y, si se puede, lleva el contenido de cada bloque (texto del
+ * campo y textos bíblicos) a sus tags nuevos. Lo de los bloques quitados se borra.
+ */
+export function editarDia(l: Leccion, dia: Dia, cambio: CambioDia): void {
+  const cfg = l.dia_configs[dia] ?? configPorDefecto(dia)
+  const nueva = configDesdeEditor(dia, { ...fijasDe(cfg), ...cambio.fijas }, cambio.bloques)
+  if (reubicable(cfg, dia)) {
+    const { mapa } = correspondencia(l, dia, cambio)
+    const antes = tagsDeBloques(dia, bloquesEditor(cfg, dia)).flatMap((b) => [b.propio, ...b.huecos])
+    const campos = new Map(antes.filter((t) => t in l.campos_plan).map((t) => [t, l.campos_plan[t]]))
+    const biblicos = new Map(antes.filter((t) => t in l.textos_biblicos).map((t) => [t, l.textos_biblicos[t]]))
+    for (const t of antes) {
+      delete l.campos_plan[t]
+      delete l.textos_biblicos[t]
+    }
+    for (const [viejo, nuevo] of mapa) {
+      if (campos.has(viejo)) l.campos_plan[nuevo] = campos.get(viejo)!
+      if (biblicos.has(viejo)) l.textos_biblicos[nuevo] = biblicos.get(viejo)!
+    }
+  }
+  l.dia_configs[dia] = nueva
+}
+
+/** Operaciones del editor como `CambioDia` (sobre los bloques actuales). */
+export const operaciones = {
+  anadir(bloques: Bloque[], posicion: number, tipo: TipoBloque): CambioDia {
+    const origen: (number | null)[] = bloques.map((_, i) => i)
+    origen.splice(posicion, 0, null)
+    const lista = [...bloques]
+    lista.splice(posicion, 0, { tipo, num_textos: minimoTextos(tipo) })
+    return { bloques: lista, origen }
+  },
+  quitar(bloques: Bloque[], i: number): CambioDia {
+    return { bloques: bloques.filter((_, j) => j !== i), origen: bloques.map((_, j) => j).filter((j) => j !== i) }
+  },
+  mover(bloques: Bloque[], i: number, paso: -1 | 1): CambioDia {
+    const origen = bloques.map((_, j) => j)
+    ;[origen[i], origen[i + paso]] = [origen[i + paso], origen[i]]
+    return { bloques: origen.map((j) => bloques[j]), origen }
+  },
+  textos(bloques: Bloque[], i: number, n: number): CambioDia {
+    return { bloques: bloques.map((b, j) => (j === i ? { ...b, num_textos: n } : b)), origen: bloques.map((_, j) => j) }
+  },
+  fijas(bloques: Bloque[], fijas: Partial<Fijas>): CambioDia {
+    return { bloques, origen: bloques.map((_, j) => j), fijas }
+  },
 }
 
 /**

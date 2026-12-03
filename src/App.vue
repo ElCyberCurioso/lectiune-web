@@ -10,7 +10,6 @@ import { useProyectoStore } from './stores/proyecto.ts'
 import { contenidoLeccion } from './modelo/contenido.ts'
 import BarraArchivo from './componentes/BarraArchivo.vue'
 import ContenidoLecciones from './componentes/ContenidoLecciones.vue'
-import DisenoEstructura from './componentes/DisenoEstructura.vue'
 import Icono, { type NombreIcono } from './componentes/Icono.vue'
 import ResumenProyecto from './componentes/ResumenProyecto.vue'
 import FiltrarPdf from './componentes/FiltrarPdf.vue'
@@ -29,7 +28,6 @@ type Paso = { id: IdPaso; icono: NombreIcono; numero?: number }
 const ICONOS: Record<(typeof PASOS)[number], NombreIcono> = {
   filtrar: 'filtrar',
   generador: 'word',
-  estructura: 'estructura',
   contenido: 'contenido',
   biblico: 'biblia',
 }
@@ -41,7 +39,7 @@ const pasos: Paso[] = [
 const paso = computed(() => pasos.find((p) => p.id === nav.paso) ?? pasos[1])
 const titulo = (id: IdPaso) => (id === 'diag' ? t('diag.titulo') : t(`pestanas.${id}`))
 
-// Avance del contenido de todo el trimestre (campos del paso 4)
+// Avance del contenido de todo el trimestre (campos del paso de contenido)
 const avanceContenido = computed(() => {
   let total = 0
   let pendientes = 0
@@ -77,7 +75,7 @@ const atajos = computed(() => [
   { teclas: 'Ctrl+Shift+S', accion: t('archivo.guardarComo') },
   { teclas: 'Ctrl+Z', accion: t('archivo.deshacer') },
   { teclas: 'Ctrl+Y · Ctrl+Shift+Z', accion: t('archivo.rehacer') },
-  { teclas: 'Alt+1 … Alt+5', accion: t('atajos.paso') },
+  { teclas: `Alt+1 … Alt+${PASOS.length}`, accion: t('atajos.paso') },
   { teclas: 'Alt+← / Alt+→', accion: t('atajos.leccion') },
   { teclas: '?', accion: t('atajos.titulo') },
 ])
@@ -200,7 +198,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
 
       <Diagnostico v-if="nav.paso === 'diag'" />
       <ResumenProyecto v-else-if="nav.paso === 'generador'" />
-      <DisenoEstructura v-else-if="nav.paso === 'estructura'" />
       <ContenidoLecciones v-else-if="nav.paso === 'contenido'" />
       <FiltrarPdf v-else-if="nav.paso === 'filtrar'" />
       <PdfBiblico v-else-if="nav.paso === 'biblico'" />

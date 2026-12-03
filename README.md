@@ -16,14 +16,18 @@ Web publicada: https://elcybercurioso.github.io/lectiune-web/
 
 1. **Paso 1 – Filtrar PDF:** sube la guía del instructor y descarga `*_Filtrado.pdf`.
 2. **Paso 2 – Generador Word:** rellena los datos generales y el número de lecciones.
-3. **Paso 3 – Diseño de estructura:** define los bloques de cada día («Aplicar a TODAS» y ajustes).
-4. **Paso 2 → Editar Lección:** título del estudio, títulos de cada día y versículo del sábado.
-5. **Paso 2 → Generar Documento:** descarga el `.docx` del trimestre.
-6. **Paso 4 – Rellenar contenido:** textos, preguntas, conclusiones y textos bíblicos; «Generar
-   Documento Final» descarga `*_Final.docx`. La plantilla de estilos es opcional. Los ficheros PDF y
-   Word también se pueden arrastrar sobre su recuadro.
+3. **Paso 2 → Editar Lección:** título del estudio, títulos de cada día y versículo del sábado.
+4. **Paso 3 – Estructura y contenido:** en cada día, «Editar estructura» añade, quita o mueve
+   párrafos, preguntas y conclusiones, cambia el número de textos bíblicos y las secciones fijas
+   (título, versículo, preguntas diarias del viernes); el texto ya escrito se mueve con su bloque.
+   Después se rellenan textos, preguntas, conclusiones y textos bíblicos.
+5. **Paso 2 → Generar Documento** (o directamente «Generar documento completo» en el paso 3):
+   descarga el `.docx` del trimestre. Si se cambian las secciones fijas después, conviene volver a
+   generarlo.
+6. **Paso 3 → Generar Documento Final:** descarga `*_Final.docx`. La plantilla de estilos es
+   opcional. Los ficheros PDF y Word también se pueden arrastrar sobre su recuadro.
 7. Revisa el documento en Word y expórtalo a PDF.
-8. **Paso 5 – PDF con textos bíblicos:** sube ese PDF y descarga `*_con_textos.pdf`, con el anexo
+8. **Paso 4 – PDF con textos bíblicos:** sube ese PDF y descarga `*_con_textos.pdf`, con el anexo
    «Texte biblice» enlazado.
 
 Guarda el proyecto (Ctrl+S) cuando quieras; los `.json` son los mismos que usa la versión de
@@ -32,13 +36,16 @@ página, pero no sustituye a guardar el fichero.
 
 ### Atajos y ayudas
 
-- **Teclado:** Alt+1…5 cambia de paso, Alt+←/→ de lección, Ctrl+Z / Ctrl+Y deshace y rehace
+- **Teclado:** Alt+1…4 cambia de paso, Alt+←/→ de lección, Ctrl+Z / Ctrl+Y deshace y rehace
   cambios del proyecto (fuera de los campos de texto) y `?` muestra la lista.
-- **Barra lateral:** estado de cada paso, porcentaje rellenado del paso 4, proyectos recientes y
+- **Barra lateral:** estado de cada paso, porcentaje rellenado del paso 3, proyectos recientes y
   «Siguiente paso» al pie.
-- **Paso 3:** aplicar la estructura a un rango de lecciones, copiar un día a otros días y guardar
-  modelos de estructura con nombre (se quedan en el navegador).
-- **Paso 4:**
+- **Paso 3:**
+  - «Editar estructura» en cada día: subir, bajar, quitar e insertar bloques entre los existentes;
+    si se va a borrar algo escrito pide confirmación (y Ctrl+Z lo deshace). En los días con
+    estructura antigua (orden de etiquetas explícito) el texto no se reubica y se avisa;
+  - «Herramientas de estructura»: aplicar la estructura a un rango de lecciones o a todas, copiar
+    un día a otros días, modelos de estructura con nombre (se quedan en el navegador) y restablecer;
   - revisión de pendientes con enlace a cada campo;
   - vista previa de la lección;
   - «Pegar texto…» reparte un bloque entre preguntas (párrafos numerados), textos y conclusión;
@@ -55,8 +62,8 @@ página, pero no sustituye a guardar el fichero.
 - Los documentos Word se generan en un *worker*, sin congelar la página.
 - La web publicada es instalable (PWA) y funciona sin conexión tras la primera visita.
 
-En el paso 5 hay un botón para vaciar la caché bíblica. Con `?dev` en la URL aparecen los botones
-«Cargar datos de prueba» (pasos 2 y 4).
+En el paso 4 hay un botón para vaciar la caché bíblica. Con `?dev` en la URL aparecen los botones
+«Cargar datos de prueba» (pasos 2 y 3).
 
 ## Desarrollo
 
