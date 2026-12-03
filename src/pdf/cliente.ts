@@ -1,19 +1,20 @@
 // Lanza cada tarea PDF en un worker propio y lo cierra al terminar (libera la memoria del WASM)
 import type { InformeAnexo, OpcionesAnexo } from './anexo.ts'
 import type { Filtrado } from './filtrar.ts'
+import type { BloquePdf } from './pagina.ts'
 import type { Aparicion } from './referencias.ts'
 
 export type Tarea =
   | { tipo: 'filtrar'; datos: Uint8Array }
   | { tipo: 'detectar'; datos: Uint8Array }
-  | { tipo: 'texto'; datos: Uint8Array }
+  | { tipo: 'guia'; datos: Uint8Array }
   | { tipo: 'anexo'; datos: Uint8Array; apariciones: Aparicion[]; textos: Record<string, string>; opciones: OpcionesAnexo }
 
 export interface Resultados {
   filtrar: Filtrado
   detectar: Aparicion[]
-  /** Texto de cada página */
-  texto: string[]
+  /** Texto y bloques con fuentes de cada página */
+  guia: { texto: string[]; bloques: BloquePdf[][] }
   anexo: { datos: Uint8Array; informe: InformeAnexo }
 }
 

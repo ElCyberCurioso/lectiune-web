@@ -44,6 +44,11 @@ página, pero no sustituye a guardar el fichero.
   - «Pegar texto…» reparte un bloque entre preguntas (párrafos numerados), textos y conclusión;
   - con la guía en PDF cargada, «Rellenar desde la guía» hace lo mismo con el texto de ese día (el
     PDF solo se lee en memoria);
+  - «Importar desde la guía…» lee la guía por tipos de letra y propone, para esta lección o todas,
+    la estructura de cada día, el título, párrafos, preguntas (con las filas de sus tablas),
+    conclusión, preguntas diarias del viernes, el versículo de «DE MEMORAT» y un texto bíblico por
+    cada cita de las preguntas. Se revisa antes de aplicar (por defecto solo lo vacío) y se aplica
+    en un solo paso de deshacer;
   - los huecos bíblicos se rellenan con las citas escritas en los textos del día;
   - «Descargar los versículos del trimestre» deja los capítulos listos para trabajar sin conexión;
   - sin documento de entrada, «Generar documento completo» hace el del paso 2 y el final seguidos.

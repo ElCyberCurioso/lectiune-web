@@ -50,7 +50,18 @@ const RE_GRUPO = new RegExp(`(${D}{1,3})${S}[:.]${S}(${RANGO})`, 'gu')
 const limpiarRango = (rango: string) => rango.replace(new RegExp(`${ESPACIO_PY}+`, 'gu'), '').replaceAll('–', '-')
 
 export function detectarEnTexto(texto: string, pagina = 0): Aparicion[] {
-  const encontradas: Aparicion[] = []
+  return detectarConPosicion(texto, pagina).map(({ posicion: _, ...a }) => a)
+}
+
+/** Referencias en el orden en que aparecen en el texto. */
+export function referenciasEnOrden(texto: string): Referencia[] {
+  return detectarConPosicion(texto, 0)
+    .sort((a, b) => a.posicion - b.posicion)
+    .map((a) => a.referencia)
+}
+
+function detectarConPosicion(texto: string, pagina: number): (Aparicion & { posicion: number })[] {
+  const encontradas: (Aparicion & { posicion: number })[] = []
   const tramos: [number, number][] = []
 
   for (const m of texto.matchAll(RE_REFERENCIA)) {
@@ -66,6 +77,7 @@ export function detectarEnTexto(texto: string, pagina = 0): Aparicion[] {
         textoOriginal: primero ? m[0].slice(0, inicioBloque + g.index + g[0].length) : g[0],
         contexto: primero ? '' : m[0],
         pagina,
+        posicion: m.index + inicioBloque + g.index,
       })
       primero = false
     }
@@ -77,7 +89,7 @@ export function detectarEnTexto(texto: string, pagina = 0): Aparicion[] {
     if (!slug) continue
     const capitulo = Number(m[2])
     if (capitulo < 1 || capitulo > (CAPITULOS_POR_LIBRO[slug] ?? 0)) continue
-    encontradas.push({ referencia: { slug, capitulo, rango: '' }, textoOriginal: m[0], contexto: '', pagina })
+    encontradas.push({ referencia: { slug, capitulo, rango: '' }, textoOriginal: m[0], contexto: '', pagina, posicion: m.index })
   }
   return encontradas
 }

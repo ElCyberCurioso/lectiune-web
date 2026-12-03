@@ -13,6 +13,7 @@ import { abrirProyecto } from '../modelo/proyecto.ts'
 import { FICHERO_PLANTILLA, useGeneracionStore } from '../stores/generacion.ts'
 import { useNavegacionStore } from '../stores/navegacion.ts'
 import { useProyectoStore } from '../stores/proyecto.ts'
+import ImportarGuia from './ImportarGuia.vue'
 import RepartoTexto from './RepartoTexto.vue'
 import VistaPrevia from './VistaPrevia.vue'
 import RevisionPendientes from './RevisionPendientes.vue'
@@ -115,6 +116,15 @@ const reparto = shallowRef<{ dia: Dia; elementos: Elemento[]; texto: string; ori
 function abrirReparto(dia: Dia, elementos: Elemento[], desdeGuia: boolean) {
   const g = desdeGuia ? leccionGuia.value?.dias[dia] : undefined
   reparto.value = { dia, elementos, texto: g?.texto ?? '', origen: g ? g.encabezado : null }
+}
+
+// ---- Importar desde la guía (estructura, campos y textos bíblicos) ----
+const importando = ref(false)
+const resultadoImportacion = ref<{ campos: number; textos: number; fallos: number } | null>(null)
+function alImportar(r: { campos: number; textos: number; fallos: number }) {
+  resultadoImportacion.value = r
+  // Los huecos bíblicos se vuelven a montar con los textos nuevos
+  versionBiblica.value++
 }
 
 // ---- Precarga de todos los capítulos del proyecto (para trabajar sin conexión) ----
@@ -261,7 +271,18 @@ async function generar() {
             <span class="suave pequeno">{{ guia.progreso.hecho }} / {{ guia.progreso.total }}</span>
           </div>
           <p v-else-if="guia.error" class="error pequeno nota">{{ t(guia.error) }}</p>
-          <p v-else-if="guia.lecciones.length" class="ok pequeno nota">{{ t('guia.leidas', { n: guia.lecciones.length }) }}</p>
+          <template v-else-if="guia.lecciones.length || guia.estructuradas.length">
+            <p class="ok pequeno nota">{{ t('guia.leidas', { n: Math.max(guia.lecciones.length, guia.estructuradas.length) }) }}</p>
+            <div class="fila nota">
+              <button type="button" class="pequeno" :disabled="!guia.estructuradas.length || !leccion" @click="importando = true">
+                <Icono nombre="rayo" />{{ t('importar.abrir') }}
+              </button>
+            </div>
+            <p v-if="resultadoImportacion" class="pequeno nota" :class="resultadoImportacion.fallos ? 'error' : 'ok'" role="status">
+              {{ t('importar.hecho', { n: resultadoImportacion.campos, b: resultadoImportacion.textos }) }}
+              <template v-if="resultadoImportacion.fallos">{{ t('contenido.citasFallos', { n: resultadoImportacion.fallos }) }}</template>
+            </p>
+          </template>
           <p v-else class="suave pequeno nota">{{ t('guia.nota') }}</p>
         </div>
         <div>
@@ -400,6 +421,7 @@ async function generar() {
       :origen="reparto.origen"
       @cerrar="reparto = null"
     />
+    <ImportarGuia v-if="importando && leccion" :indice="indice" @cerrar="importando = false" @aplicado="alImportar" />
 
     <div class="barra-accion">
       <button type="button" class="principal grande" :disabled="!leccion || progreso !== null" @click="generar">

@@ -10,18 +10,23 @@ self.onmessage = async (e: MessageEvent<Tarea>) => {
     // Importación diferida: si el WASM no carga, el error llega a la pantalla
     const { crearAnexo, detectarEnPdf } = await import('./anexo.ts')
     const { abrirPdf, filtrarPdf } = await import('./filtrar.ts')
-    const { leerPagina } = await import('./pagina.ts')
-    const textos = (datos: Uint8Array) => {
+    const { leerBloques, leerPagina } = await import('./pagina.ts')
+    const guia = (datos: Uint8Array) => {
       const doc = abrirPdf(datos)
       const n = doc.countPages()
-      return Array.from({ length: n }, (_, i) => {
+      const texto: string[] = []
+      const bloques: ReturnType<typeof leerBloques>[] = []
+      for (let i = 0; i < n; i++) {
         progreso('leyendo', i + 1, n)
-        return leerPagina(doc.loadPage(i)).texto
-      })
+        const pagina = doc.loadPage(i)
+        texto.push(leerPagina(pagina).texto)
+        bloques.push(leerBloques(pagina))
+      }
+      return { texto, bloques }
     }
     const resultado =
-      tarea.tipo === 'texto'
-        ? textos(tarea.datos)
+      tarea.tipo === 'guia'
+        ? guia(tarea.datos)
         : tarea.tipo === 'filtrar'
         ? filtrarPdf(tarea.datos, (h, t) => progreso('filtrando', h, t))
         : tarea.tipo === 'detectar'

@@ -62,3 +62,67 @@ export function leerPagina(page: mupdf.Page): TextoPagina {
   })
   return { texto, palabras, parrafos }
 }
+
+/** Línea de texto con el tipo de letra de su primer carácter visible. */
+export interface LineaPdf {
+  t: string
+  /** Sin el prefijo del subconjunto ("ABCDEF+") */
+  fuente: string
+  tam: number
+  negrita: boolean
+  cursiva: boolean
+  x: number
+  y: number
+}
+
+export type BloquePdf = LineaPdf[]
+
+/**
+ * Bloques de texto con fuentes. Los caracteres repetidos en la misma posición (texto
+ * sobreimpreso que algunos maquetadores dejan duplicado) solo cuentan una vez.
+ */
+export function leerBloques(page: mupdf.Page): BloquePdf[] {
+  const bloques: BloquePdf[] = []
+  const vistos = new Set<string>()
+  let linea: LineaPdf | null = null
+  let letras: { c: string; repetida: boolean }[] = []
+  page.toStructuredText('preserve-whitespace').walk({
+    beginTextBlock() {
+      bloques.push([])
+    },
+    beginLine(bbox) {
+      linea = { t: '', fuente: '', tam: 0, negrita: false, cursiva: false, x: bbox[0], y: bbox[1] }
+      letras = []
+    },
+    onChar(c, origen, fuente, tam) {
+      if (!linea) return
+      const clave = `${c}|${Math.round(origen[0] * 2)}|${Math.round(origen[1] * 2)}`
+      letras.push({ c, repetida: vistos.has(clave) })
+      vistos.add(clave)
+      if (!linea.fuente && !ESPACIO.test(c)) {
+        linea.fuente = fuente.getName().replace(/^[A-Z]{6}\+/, '')
+        linea.tam = Math.round(tam * 10) / 10
+        linea.negrita = fuente.isBold()
+        linea.cursiva = fuente.isItalic()
+      }
+    },
+    endLine() {
+      if (!linea) return
+      // Solo se quitan tramos repetidos (palabras sobreimpresas); una letra suelta en la misma
+      // posición puede ser legítima (la "i" de la ligadura "fi" seguida de otra "i")
+      let i = 0
+      while (i < letras.length) {
+        let j = i
+        while (j < letras.length && letras[j].repetida) j++
+        if (j - i >= 3) i = j
+        else {
+          linea.t += letras[i].c
+          i++
+        }
+      }
+      if (linea.fuente && linea.t.trim()) bloques.at(-1)?.push(linea)
+      linea = null
+    },
+  })
+  return bloques.filter((b) => b.length)
+}
