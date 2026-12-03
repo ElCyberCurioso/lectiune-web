@@ -1,5 +1,5 @@
 // Descarga el texto de cada cita única (en el hilo principal: el parser usa DOMParser)
-import { obtenerCapitulo, textoVersiculos, type Capitulo } from '../biblia/cliente.ts'
+import { obtenerCapitulo, rangoCompleto, textoVersiculos, type Capitulo } from '../biblia/cliente.ts'
 import { clave, etiqueta, type Referencia } from './referencias.ts'
 
 const SIMULTANEAS = 4
@@ -32,7 +32,7 @@ export async function resolver(
       const r = unicas[siguiente++]
       try {
         const datos = await capitulo(r)
-        const rango = r.rango || `1-${Math.max(0, ...Object.keys(datos).map(Number))}`
+        const rango = r.rango || rangoCompleto(datos)
         const texto = textoVersiculos(datos, rango)
         if (texto) res[clave(r)] = texto
       } catch {

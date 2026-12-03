@@ -59,6 +59,11 @@ export async function contarVersiculos(slug: string, capitulo: string | number):
   return Math.max(0, ...Object.keys(await obtenerCapitulo(slug, capitulo)).map(Number))
 }
 
+/** Rango de todo el capítulo ("1-25"). */
+export function rangoCompleto(capitulo: Capitulo): string {
+  return `1-${Math.max(0, ...Object.keys(capitulo).map(Number))}`
+}
+
 /** "n texto" por línea para los versículos del rango que existan. */
 export function textoVersiculos(capitulo: Capitulo, rango: string): string {
   return parsearRango(rango)

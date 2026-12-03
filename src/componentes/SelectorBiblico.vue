@@ -3,8 +3,8 @@
 // (puerto de _crear_selector_versiculo). Reutilizable en la pestaña 4.
 import { computed, ref, useId, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { contarVersiculos, obtenerCapitulo, textoVersiculos } from '../biblia/cliente.ts'
-import { nombreDeSlug, parsearReferenciaBiblica, slugDeNombre } from '../biblia/referencia.ts'
+import { contarVersiculos, obtenerCapitulo, rangoCompleto, textoVersiculos } from '../biblia/cliente.ts'
+import { nombreDeSlug, parsearReferenciaOCapitulo, slugDeNombre } from '../biblia/referencia.ts'
 import { CAPITULOS_POR_LIBRO, LIBROS_BIBLIA } from '../modelo/constantes.ts'
 import { stripPython } from '../modelo/python.ts'
 
@@ -69,7 +69,7 @@ watch(libro, () => {
 
 /** Vuelca el campo Referencia sobre los desplegables. */
 function aplicarReferencia(): boolean {
-  const r = parsearReferenciaBiblica(referencia.value)
+  const r = parsearReferenciaOCapitulo(referencia.value)
   if (!r) return false
   libro.value = nombreDeSlug(r.slug)
   capitulo.value = r.capitulo
@@ -82,7 +82,8 @@ async function recuperar() {
   // Sin libro elegido: intentar con la referencia escrita a mano
   if (!libro.value) aplicarReferencia()
   const slug = slugDeNombre(libro.value)
-  const falta = !slug ? 'faltaLibro' : !capitulo.value ? 'faltaCapitulo' : !stripPython(rango.value) ? 'faltaRango' : ''
+  // Sin versículos: el capítulo entero
+  const falta = !slug ? 'faltaLibro' : !capitulo.value ? 'faltaCapitulo' : ''
   if (falta) {
     mensaje.value = { clave: `biblia.${falta}` }
     return
@@ -90,7 +91,9 @@ async function recuperar() {
   const pedido = { libro: libro.value, capitulo: capitulo.value, rango: stripPython(rango.value) }
   estado.value = 'recuperando'
   try {
-    const versiculos = textoVersiculos(await obtenerCapitulo(slug, pedido.capitulo), pedido.rango)
+    const datos = await obtenerCapitulo(slug, pedido.capitulo)
+    if (!pedido.rango) rango.value = pedido.rango = rangoCompleto(datos)
+    const versiculos = textoVersiculos(datos, pedido.rango)
     texto.value = versiculos
     referencia.value = `${pedido.libro} ${pedido.capitulo}:${pedido.rango}`
     estado.value = versiculos ? 'recuperado' : 'sinResultados'
@@ -131,7 +134,7 @@ function buscar() {
       </label>
       <label>
         {{ t('biblia.versiculos') }}
-        <input v-model="rango" type="text" class="corto" placeholder="1-5,8,10" @keydown.enter="recuperar" />
+        <input v-model="rango" type="text" class="corto" placeholder="1-5,8,10" :title="t('biblia.rangoVacio')" @keydown.enter="recuperar" />
       </label>
       <span class="suave">
         <template v-if="maximo === 'cargando'">{{ t('biblia.cargando') }}</template>
@@ -148,7 +151,7 @@ function buscar() {
         v-model="referencia"
         type="text"
         class="ancho"
-        placeholder="Geneza 1:1, 1 Corinteni 13:4-7"
+        placeholder="Geneza 1:1, 1 Corinteni 13:4-7, Ioan 2"
         @keydown.enter="buscar"
       />
       <button type="button" :disabled="estado === 'recuperando'" @click="buscar">{{ t('biblia.buscar') }}</button>

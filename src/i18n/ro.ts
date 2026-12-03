@@ -100,8 +100,8 @@ export default {
     texto: 'Verset',
     faltaLibro: 'Alegeți o carte sau scrieți referința (ex: Ioan 3:16).',
     faltaCapitulo: 'Alegeți un capitol.',
-    faltaRango: 'Indicați versetele (ex: 1-5,8).',
-    referenciaNoValida: 'Referință nevalidă. Ex: Geneza 1:1, Exodul 3:1,3,5, 1 Corinteni 13:4-7',
+    rangoVacio: 'Lăsați gol pentru a prelua tot capitolul.',
+    referenciaNoValida: 'Referință nevalidă. Ex: Geneza 1:1, Exodul 3:1,3,5, 1 Corinteni 13:4-7 sau, pentru tot capitolul, Ioan 2',
     errorRed: 'Nu s-a putut consulta Biblia: {error}',
     estado: {
       guardado: '✓ Salvat',

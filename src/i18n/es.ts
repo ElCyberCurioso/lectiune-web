@@ -100,8 +100,8 @@ export default {
     texto: 'Versículo',
     faltaLibro: 'Seleccione un libro o escriba la referencia (ej: Ioan 3:16).',
     faltaCapitulo: 'Seleccione un capítulo.',
-    faltaRango: 'Indique los versículos (ej: 1-5,8).',
-    referenciaNoValida: 'Referencia no válida. Ej: Geneza 1:1, Exodul 3:1,3,5, 1 Corinteni 13:4-7',
+    rangoVacio: 'Déjelo vacío para volcar el capítulo entero.',
+    referenciaNoValida: 'Referencia no válida. Ej: Geneza 1:1, Exodul 3:1,3,5, 1 Corinteni 13:4-7 o, para el capítulo entero, Ioan 2',
     errorRed: 'No se pudo consultar la Biblia: {error}',
     estado: {
       guardado: '✓ Guardado',

@@ -1,8 +1,8 @@
 import { DOMParser } from '@xmldom/xmldom'
 import { describe, expect, it } from 'vitest'
-import { textoVersiculos } from '../../src/biblia/cliente.ts'
+import { rangoCompleto, textoVersiculos } from '../../src/biblia/cliente.ts'
 import { extraerVersiculos, limpiarVersiculo, type DocumentoHtml } from '../../src/biblia/parser.ts'
-import { normalizar, parsearRango, parsearReferenciaBiblica } from '../../src/biblia/referencia.ts'
+import { normalizar, parsearRango, parsearReferenciaBiblica, parsearReferenciaOCapitulo } from '../../src/biblia/referencia.ts'
 
 describe('referencias', () => {
   it.each([
@@ -25,6 +25,27 @@ describe('referencias', () => {
     expect(normalizar('  Judecătorii  ')).toBe('judecatorii')
     expect(parsearRango('5-7, 1,6,x,3-y,')).toEqual([1, 5, 6, 7])
     expect(parsearRango('7-5')).toEqual([])
+  })
+})
+
+describe('capítulo entero', () => {
+  it.each([
+    ['Ioan 2', { slug: 'ioan', capitulo: '2', rango: '' }],
+    ['Ioan 2:', { slug: 'ioan', capitulo: '2', rango: '' }],
+    [' 1 Corinteni 13 ', { slug: '1-corinteni', capitulo: '13', rango: '' }],
+    ['Ioan 3:16', { slug: 'ioan', capitulo: '3', rango: '16' }],
+  ])('%j', (texto, esperado) => {
+    expect(parsearReferenciaOCapitulo(texto)).toEqual(esperado)
+  })
+
+  it.each(['', 'Ioan', 'Ioan 22', 'Inventado 1', 'Ioan 0'])('no reconoce %j', (texto) => {
+    expect(parsearReferenciaOCapitulo(texto)).toBeNull()
+  })
+
+  it('el rango completo vuelca todos los versículos', () => {
+    const cap = { 1: 'a', 2: 'b', 3: 'c' }
+    expect(rangoCompleto(cap)).toBe('1-3')
+    expect(textoVersiculos(cap, rangoCompleto(cap))).toBe(['1 a', '2 b', '3 c'].join('\n'))
   })
 })
 

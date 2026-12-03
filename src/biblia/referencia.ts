@@ -1,5 +1,5 @@
 // Referencias y rangos de versículos (port de lectiune/biblia.py)
-import { ALIAS_LIBROS, LIBROS_BIBLIA } from '../modelo/constantes.ts'
+import { ALIAS_LIBROS, CAPITULOS_POR_LIBRO, LIBROS_BIBLIA } from '../modelo/constantes.ts'
 import { ESPACIO_PY, stripPython } from '../modelo/python.ts'
 
 const RE_ESPACIOS = new RegExp(`${ESPACIO_PY}+`, 'gu')
@@ -40,6 +40,21 @@ export function parsearReferenciaBiblica(texto: string): Referencia | null {
   if (!m) return null
   const slug = NORM_A_SLUG.get(normalizar(stripPython(m[1])))
   return slug ? { slug, capitulo: m[2], rango } : null
+}
+
+/**
+ * Como `parsearReferenciaBiblica`, pero también admite el capítulo entero ("Ioan 2" o "Ioan 2:"):
+ * entonces `rango` queda vacío.
+ */
+export function parsearReferenciaOCapitulo(texto: string): Referencia | null {
+  const r = parsearReferenciaBiblica(texto)
+  if (r) return r
+  const m = RE_LIBRO_CAPITULO.exec(stripPython(stripPython(texto ?? '').replace(/:$/, '')))
+  if (!m) return null
+  const slug = NORM_A_SLUG.get(normalizar(stripPython(m[1])))
+  const capitulo = Number(m[2])
+  if (!slug || capitulo < 1 || capitulo > (CAPITULOS_POR_LIBRO[slug] ?? 0)) return null
+  return { slug, capitulo: String(capitulo), rango: '' }
 }
 
 /** "1-10,14,17" → [1, …, 10, 14, 17] (sin repetidos y ordenados; lo ilegible se ignora). */
