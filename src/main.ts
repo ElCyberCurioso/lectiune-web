@@ -7,3 +7,8 @@ import './estilos.css'
 
 createApp(App).use(createPinia()).use(i18n).mount('#app')
 protegerRueda()
+
+// Sin conexión: solo en la versión publicada (en desarrollo estorbaría a la recarga en caliente)
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {}))
+}

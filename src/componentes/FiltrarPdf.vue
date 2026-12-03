@@ -5,10 +5,12 @@ import { useI18n } from 'vue-i18n'
 import { TIPO_PDF, descargar } from '../io/archivos.ts'
 import { sinExtension } from '../modelo/python.ts'
 import { ErrorPdf, ejecutarPdf } from '../pdf/cliente.ts'
+import { useNavegacionStore } from '../stores/navegacion.ts'
 import Icono from './Icono.vue'
 import ZonaFichero from './ZonaFichero.vue'
 
 const { t } = useI18n()
+const nav = useNavegacionStore()
 
 const entrada = shallowRef<File | null>(null)
 const progreso = ref<{ hechas: number; total: number } | null>(null)
@@ -37,6 +39,7 @@ async function filtrar() {
     const nombre = `${sinExtension(fichero.name)}_Filtrado.pdf`
     salida.value = { nombre, datos: r.datos, paginas: r.conservadas.length, total: r.total }
     descargar(r.datos, nombre, TIPO_PDF)
+    nav.marcarHecho('filtrar')
   } catch (e) {
     const codigo = e instanceof ErrorPdf ? e.codigo : null
     mensaje.value = codigo ? { clave: `pdf.errores.${codigo}` } : { clave: 'pdf.error', error: (e as Error).message }

@@ -1,0 +1,14 @@
+{
+  "name": "Lectiune Audio Ghid",
+  "short_name": "Lectiune",
+  "description": "Preparación de la guía de estudio: documentos Word y PDF en el navegador.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#3550d4",
+  "lang": "es",
+  "icons": [
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

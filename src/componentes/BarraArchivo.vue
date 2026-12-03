@@ -1,9 +1,10 @@
 <script setup lang="ts">
 // Barra de proyecto: Nuevo / Abrir / Guardar / Guardar como / Guardar versión, estado del
 // fichero y avisos. En el escritorio eran los botones de la pestaña 2.
-import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { siguienteVersion } from '../io/archivos.ts'
+import type { Reciente } from '../io/recientes.ts'
 import { useProyectoStore } from '../stores/proyecto.ts'
 import Icono from './Icono.vue'
 
@@ -35,6 +36,12 @@ watch(
     if (aviso?.tipo === 'ok') temporizador = setTimeout(() => (store.aviso = null), 6000)
   },
 )
+
+const menuRecientes = useTemplateRef<HTMLDetailsElement>('menuRecientes')
+function abrirReciente(r: Reciente) {
+  if (menuRecientes.value) menuRecientes.value.open = false
+  void store.abrirReciente(r)
+}
 
 // Ctrl+S guarda el proyecto en lugar de la página web
 function alPulsarTecla(e: KeyboardEvent) {
@@ -83,6 +90,25 @@ onBeforeUnmount(() => {
         <Icono nombre="version" />{{ t('archivo.guardarVersion') }}
       </button>
     </div>
+    <div class="historial">
+      <button type="button" class="fantasma icono" :disabled="!store.pasado.length" :title="`${t('archivo.deshacer')} (Ctrl+Z)`" :aria-label="t('archivo.deshacer')" @click="store.deshacer()">
+        <Icono nombre="deshacer" />
+      </button>
+      <button type="button" class="fantasma icono" :disabled="!store.futuro.length" :title="`${t('archivo.rehacer')} (Ctrl+Y)`" :aria-label="t('archivo.rehacer')" @click="store.rehacer()">
+        <Icono nombre="rehacer" />
+      </button>
+      <details v-if="store.recientes.length" ref="menuRecientes" class="recientes">
+        <summary class="fantasma"><Icono nombre="reloj" />{{ t('archivo.recientes') }}</summary>
+        <ul>
+          <li v-for="r in store.recientes" :key="r.nombre">
+            <button type="button" class="fantasma" @click="abrirReciente(r)">
+              <span class="nombre-reciente">{{ r.nombre }}</span>
+              <span class="suave pequeno">{{ new Date(r.fecha).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' }) }}</span>
+            </button>
+          </li>
+        </ul>
+      </details>
+    </div>
 
     <Transition name="aviso">
       <div v-if="store.aviso" class="aviso alerta" :class="store.aviso.tipo" role="status">
@@ -97,6 +123,59 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.historial {
+  position: relative;
+  display: flex;
+  gap: 0.15rem;
+  align-items: center;
+}
+.recientes {
+  margin-left: auto;
+}
+.recientes summary {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radio-sm);
+  font-size: 0.83rem;
+  font-weight: 500;
+  list-style: none;
+}
+.recientes summary::-webkit-details-marker {
+  display: none;
+}
+.recientes summary:hover {
+  background: var(--acento-suave);
+  color: var(--acento);
+}
+.recientes ul {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 20;
+  margin: 0.25rem 0 0;
+  padding: 0.3rem;
+  list-style: none;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  background: var(--superficie);
+  box-shadow: var(--sombra-2);
+}
+.recientes li button {
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  text-align: left;
+}
+.nombre-reciente {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .proyecto {
   display: flex;
   flex-direction: column;

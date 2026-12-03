@@ -6,11 +6,14 @@ import type { Aparicion } from './referencias.ts'
 export type Tarea =
   | { tipo: 'filtrar'; datos: Uint8Array }
   | { tipo: 'detectar'; datos: Uint8Array }
+  | { tipo: 'texto'; datos: Uint8Array }
   | { tipo: 'anexo'; datos: Uint8Array; apariciones: Aparicion[]; textos: Record<string, string>; opciones: OpcionesAnexo }
 
 export interface Resultados {
   filtrar: Filtrado
   detectar: Aparicion[]
+  /** Texto de cada página */
+  texto: string[]
   anexo: { datos: Uint8Array; informe: InformeAnexo }
 }
 

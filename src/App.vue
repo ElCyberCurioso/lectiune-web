@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { cambiarIdioma, type Idioma } from './i18n'
 import { tema } from './tema'
+import { pendientesLeccion } from './modelo/revision.ts'
+import { useGeneracionStore } from './stores/generacion.ts'
+import { PASOS, useNavegacionStore, type IdPaso } from './stores/navegacion.ts'
 import { useProyectoStore } from './stores/proyecto.ts'
+import { contenidoLeccion } from './modelo/contenido.ts'
 import BarraArchivo from './componentes/BarraArchivo.vue'
 import ContenidoLecciones from './componentes/ContenidoLecciones.vue'
 import DisenoEstructura from './componentes/DisenoEstructura.vue'
@@ -15,35 +19,104 @@ import Diagnostico from './diagnostico/Diagnostico.vue'
 
 const { t, locale } = useI18n()
 const store = useProyectoStore()
+const nav = useNavegacionStore()
+const generacion = useGeneracionStore()
 onMounted(() => void store.iniciar())
 
 const mostrarDiagnostico = new URLSearchParams(location.search).has('diag')
 
-type Paso = { id: string; icono: NombreIcono; numero?: number }
+type Paso = { id: IdPaso; icono: NombreIcono; numero?: number }
+const ICONOS: Record<(typeof PASOS)[number], NombreIcono> = {
+  filtrar: 'filtrar',
+  generador: 'word',
+  estructura: 'estructura',
+  contenido: 'contenido',
+  biblico: 'biblia',
+}
 const pasos: Paso[] = [
-  { id: 'filtrar', icono: 'filtrar', numero: 1 },
-  { id: 'generador', icono: 'word', numero: 2 },
-  { id: 'estructura', icono: 'estructura', numero: 3 },
-  { id: 'contenido', icono: 'contenido', numero: 4 },
-  { id: 'biblico', icono: 'biblia', numero: 5 },
-  ...(mostrarDiagnostico ? [{ id: 'diag', icono: 'diag' as const }] : []),
+  ...PASOS.map((id, i) => ({ id, icono: ICONOS[id], numero: i + 1 })),
+  ...(mostrarDiagnostico ? [{ id: 'diag' as const, icono: 'diag' as const }] : []),
 ]
 
-const CLAVE_PASO = 'lectiune.paso'
-const guardado = sessionStorage.getItem(CLAVE_PASO)
-const activa = ref(mostrarDiagnostico ? 'diag' : pasos.some((p) => p.id === guardado) ? guardado! : 'generador')
-watch(activa, (id) => {
-  sessionStorage.setItem(CLAVE_PASO, id)
-  window.scrollTo({ top: 0 })
+const paso = computed(() => pasos.find((p) => p.id === nav.paso) ?? pasos[1])
+const titulo = (id: IdPaso) => (id === 'diag' ? t('diag.titulo') : t(`pestanas.${id}`))
+
+// Avance del contenido de todo el trimestre (campos del paso 4)
+const avanceContenido = computed(() => {
+  let total = 0
+  let pendientes = 0
+  for (const l of store.proyecto.lecciones) {
+    for (const { elementos } of contenidoLeccion(l)) {
+      for (const e of elementos) total += e.tipo === 'biblico' ? e.tags.length : 1
+    }
+    pendientes += pendientesLeccion(l).filter((p) => p.donde === 'contenido').length
+  }
+  return total ? Math.round(((total - pendientes) / total) * 100) : 0
 })
 
-const paso = computed(() => pasos.find((p) => p.id === activa.value)!)
-const titulo = (id: string) => (id === 'diag' ? t('diag.titulo') : t(`pestanas.${id}`))
+/** Marca de cada paso en la barra lateral: hecho o porcentaje. */
+function estado(id: IdPaso): 'hecho' | number | null {
+  if (id === 'generador') return generacion.documento ? 'hecho' : null
+  if (id === 'contenido') return nav.hechos.has('contenido') ? 'hecho' : avanceContenido.value
+  return nav.hechos.has(id) ? 'hecho' : null
+}
+
+const indicePaso = computed(() => PASOS.indexOf(nav.paso as never))
+const anterior = computed(() => (indicePaso.value > 0 ? PASOS[indicePaso.value - 1] : null))
+const siguiente = computed(() => (indicePaso.value >= 0 && indicePaso.value < PASOS.length - 1 ? PASOS[indicePaso.value + 1] : null))
 
 const idiomas: { id: Idioma; nombre: string }[] = [
   { id: 'es', nombre: 'ES' },
   { id: 'ro', nombre: 'RO' },
 ]
+
+// ---- Atajos de teclado ----
+const dialogoAtajos = useTemplateRef<HTMLDialogElement>('dialogoAtajos')
+const atajos = computed(() => [
+  { teclas: 'Ctrl+S', accion: t('archivo.guardar') },
+  { teclas: 'Ctrl+Shift+S', accion: t('archivo.guardarComo') },
+  { teclas: 'Ctrl+Z', accion: t('archivo.deshacer') },
+  { teclas: 'Ctrl+Y · Ctrl+Shift+Z', accion: t('archivo.rehacer') },
+  { teclas: 'Alt+1 … Alt+5', accion: t('atajos.paso') },
+  { teclas: 'Alt+← / Alt+→', accion: t('atajos.leccion') },
+  { teclas: '?', accion: t('atajos.titulo') },
+])
+
+const esEditable = (el: EventTarget | null) =>
+  el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))
+
+function teclas(e: KeyboardEvent) {
+  const editable = esEditable(e.target)
+  if (e.altKey && !e.ctrlKey && !e.metaKey) {
+    const n = Number(e.key)
+    if (n >= 1 && n <= PASOS.length) {
+      e.preventDefault()
+      nav.paso = PASOS[n - 1]
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault()
+      nav.moverLeccion(e.key === 'ArrowLeft' ? -1 : 1)
+    }
+    return
+  }
+  // En un campo de texto, Ctrl+Z deshace lo escrito en ese campo (lo normal del navegador)
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && !editable) {
+    const k = e.key.toLowerCase()
+    if (k === 'z' && !e.shiftKey) {
+      e.preventDefault()
+      store.deshacer()
+    } else if (k === 'y' || (k === 'z' && e.shiftKey)) {
+      e.preventDefault()
+      store.rehacer()
+    }
+    return
+  }
+  if (e.key === '?' && !editable && !e.ctrlKey && !e.metaKey) {
+    e.preventDefault()
+    dialogoAtajos.value?.showModal()
+  }
+}
+onMounted(() => window.addEventListener('keydown', teclas))
+onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
 </script>
 
 <template>
@@ -65,16 +138,21 @@ const idiomas: { id: Idioma; nombre: string }[] = [
           v-for="p in pasos"
           :key="p.id"
           type="button"
-          :aria-current="activa === p.id ? 'page' : undefined"
-          :class="{ activa: activa === p.id }"
-          @click="activa = p.id"
+          :aria-current="nav.paso === p.id ? 'page' : undefined"
+          :class="{ activa: nav.paso === p.id, hecho: estado(p.id) === 'hecho' }"
+          :title="p.numero ? `Alt+${p.numero}` : undefined"
+          @click="nav.paso = p.id"
         >
           <span class="num">
-            <template v-if="p.numero">{{ p.numero }}</template>
+            <Icono v-if="estado(p.id) === 'hecho'" nombre="check" />
+            <template v-else-if="p.numero">{{ p.numero }}</template>
             <Icono v-else :nombre="p.icono" />
           </span>
           <span class="texto">
-            <span class="nombre">{{ titulo(p.id) }}</span>
+            <span class="nombre">
+              {{ titulo(p.id) }}
+              <span v-if="typeof estado(p.id) === 'number'" class="porcentaje">{{ estado(p.id) }} %</span>
+            </span>
             <span v-if="p.id !== 'diag'" class="desc">{{ t(`pasos.${p.id}`) }}</span>
           </span>
         </button>
@@ -93,15 +171,20 @@ const idiomas: { id: Idioma; nombre: string }[] = [
             {{ i.nombre }}
           </button>
         </div>
-        <button
-          type="button"
-          class="icono"
-          :title="t('app.tema')"
-          :aria-label="tema === 'oscuro' ? t('app.claro') : t('app.oscuro')"
-          @click="tema = tema === 'oscuro' ? 'claro' : 'oscuro'"
-        >
-          <Icono :nombre="tema === 'oscuro' ? 'sol' : 'luna'" />
-        </button>
+        <div class="fila">
+          <button type="button" class="icono" :title="`${t('atajos.titulo')} (?)`" :aria-label="t('atajos.titulo')" @click="dialogoAtajos?.showModal()">
+            <Icono nombre="teclado" />
+          </button>
+          <button
+            type="button"
+            class="icono"
+            :title="t('app.tema')"
+            :aria-label="tema === 'oscuro' ? t('app.claro') : t('app.oscuro')"
+            @click="tema = tema === 'oscuro' ? 'claro' : 'oscuro'"
+          >
+            <Icono :nombre="tema === 'oscuro' ? 'sol' : 'luna'" />
+          </button>
+        </div>
       </div>
     </aside>
 
@@ -115,13 +198,38 @@ const idiomas: { id: Idioma; nombre: string }[] = [
         </div>
       </header>
 
-      <Diagnostico v-if="activa === 'diag'" />
-      <ResumenProyecto v-else-if="activa === 'generador'" />
-      <DisenoEstructura v-else-if="activa === 'estructura'" />
-      <ContenidoLecciones v-else-if="activa === 'contenido'" />
-      <FiltrarPdf v-else-if="activa === 'filtrar'" />
-      <PdfBiblico v-else-if="activa === 'biblico'" />
+      <Diagnostico v-if="nav.paso === 'diag'" />
+      <ResumenProyecto v-else-if="nav.paso === 'generador'" />
+      <DisenoEstructura v-else-if="nav.paso === 'estructura'" />
+      <ContenidoLecciones v-else-if="nav.paso === 'contenido'" />
+      <FiltrarPdf v-else-if="nav.paso === 'filtrar'" />
+      <PdfBiblico v-else-if="nav.paso === 'biblico'" />
+
+      <nav v-if="nav.paso !== 'diag' && nav.editando === null" class="pie-pasos">
+        <button v-if="anterior" type="button" class="fantasma" @click="nav.paso = anterior">
+          <Icono nombre="atras" />{{ t('app.paso', { n: indicePaso }) }} · {{ titulo(anterior) }}
+        </button>
+        <span></span>
+        <button v-if="siguiente" type="button" class="siguiente" @click="nav.paso = siguiente">
+          <span>
+            <span class="suave pequeno">{{ t('app.siguiente') }}</span>
+            {{ titulo(siguiente) }}
+          </span>
+          <Icono nombre="adelante" />
+        </button>
+      </nav>
     </main>
+
+    <dialog ref="dialogoAtajos" class="dialogo" @click.self="dialogoAtajos?.close()">
+      <h2><Icono nombre="teclado" />{{ t('atajos.titulo') }}</h2>
+      <dl>
+        <template v-for="a in atajos" :key="a.teclas">
+          <dt><kbd>{{ a.teclas }}</kbd></dt>
+          <dd>{{ a.accion }}</dd>
+        </template>
+      </dl>
+      <form method="dialog"><button class="principal">{{ t('comun.cerrar') }}</button></form>
+    </dialog>
   </div>
 </template>
 
@@ -221,6 +329,79 @@ const idiomas: { id: Idioma; nombre: string }[] = [
 }
 .activa .nombre {
   color: var(--acento);
+}
+.hecho:not(.activa) .num {
+  border-color: var(--ok);
+  background: var(--ok-suave);
+  color: var(--ok);
+}
+.porcentaje {
+  margin-left: 0.3rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.pie-pasos {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borde);
+}
+.siguiente {
+  gap: 0.8rem;
+  padding: 0.6rem 0.9rem;
+  text-align: right;
+}
+.siguiente > span {
+  display: flex;
+  flex-direction: column;
+}
+.dialogo {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra-2);
+}
+.dialogo::backdrop {
+  background: rgb(10 14 22 / 0.45);
+}
+.dialogo h2 {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+.dialogo dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.25rem;
+}
+.dialogo dd {
+  margin: 0;
+}
+.dialogo form {
+  display: flex;
+  justify-content: flex-end;
+}
+kbd {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--borde-fuerte);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--superficie-2);
+  font-family: var(--mono);
+  font-size: 0.8rem;
 }
 .desc {
   color: var(--texto-suave);

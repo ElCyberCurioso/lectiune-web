@@ -3,7 +3,6 @@
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ErrorDocx, type AvisoDocx } from '../docx/errores.ts'
-import { generarDocumento } from '../docx/generarWord.ts'
 import { TIPO_DOCX, descargar } from '../io/archivos.ts'
 import { abrirProyecto } from '../modelo/proyecto.ts'
 import { FICHERO_PLANTILLA, useGeneracionStore, type ClasePlantilla } from '../stores/generacion.ts'
@@ -31,9 +30,6 @@ const textoError = computed(() => {
   return e.codigo ? t(`docx.errores.${e.codigo}`, e.params) : t('generar.error', { error: e.mensaje })
 })
 
-/** Deja que el navegador pinte la barra antes de seguir. */
-const ceder = () => new Promise<void>((resolver) => setTimeout(resolver, 0))
-
 async function generar() {
   if (progreso.value) return
   error.value = null
@@ -43,16 +39,11 @@ async function generar() {
   try {
     // Copia: lo que se edite durante la generación no entra a medias
     const proyecto = abrirProyecto(store.texto)
-    const inicial = proyecto.usar_plantilla_inicial ? await generacion.datos('inicial') : null
-    const repetida = proyecto.usar_plantilla_repetida ? await generacion.datos('repetida') : null
-    await ceder()
     const inicio = performance.now()
-    const r = await generarDocumento(proyecto,{ inicial, repetida }, async (hecho, total) => {
+    const r = await generacion.generarBase(proyecto, (hecho, total) => {
       const porPaso = (performance.now() - inicio) / hecho
       progreso.value = { hecho, total, restante: Math.ceil((porPaso * (total - hecho)) / 1000) }
-      await ceder()
     })
-    generacion.documento = { nombre: r.nombre, datos: r.datos }
     avisos.value = r.avisos
     generado.value = true
     descargar(r.datos, r.nombre, TIPO_DOCX)

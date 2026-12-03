@@ -1,14 +1,23 @@
 <script setup lang="ts">
 // Pestaña 4: contenido de cada día según los bloques y generación del documento final
-import { computed, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
+import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { ErrorDocx, type AvisoDocx } from '../docx/errores.ts'
-import { generarFinal } from '../docx/generarFinal.ts'
-import { TIPO_DOCX, descargar } from '../io/archivos.ts'
+import { TIPO_DOCX, TIPO_PDF, descargar } from '../io/archivos.ts'
+import { obtenerCapitulo, textoVersiculos } from '../biblia/cliente.ts'
+import { capitulosProyecto, citasDia, libroDeCita, repartirCitas } from '../modelo/citas.ts'
 import { contenidoLeccion, rellenarPrueba } from '../modelo/contenido.ts'
+import type { Dia } from '../modelo/estructura.ts'
 import { abrirProyecto } from '../modelo/proyecto.ts'
 import { FICHERO_PLANTILLA, useGeneracionStore } from '../stores/generacion.ts'
+import { useNavegacionStore } from '../stores/navegacion.ts'
 import { useProyectoStore } from '../stores/proyecto.ts'
+import RepartoTexto from './RepartoTexto.vue'
+import VistaPrevia from './VistaPrevia.vue'
+import RevisionPendientes from './RevisionPendientes.vue'
+import { useGuiaStore } from '../stores/guia.ts'
+import type { Elemento } from '../modelo/contenido.ts'
 import BloqueBiblico from './BloqueBiblico.vue'
 import Icono from './Icono.vue'
 import SelectorLeccion from './SelectorLeccion.vue'
@@ -24,21 +33,112 @@ onMounted(() => void generacion.cargar())
 const modoDesarrollo = new URLSearchParams(location.search).has('dev')
 const urlEstilos = `${import.meta.env.BASE_URL}plantillas/${FICHERO_PLANTILLA.estilos}`
 
-const indice = ref(0)
+const nav = useNavegacionStore()
+const { leccion: indice } = storeToRefs(nav)
 const total = computed(() => store.proyecto.lecciones.length)
 const leccion = computed(() => store.proyecto.lecciones[indice.value])
 const dias = computed(() => (leccion.value ? contenidoLeccion(leccion.value) : []))
-watch(total, (n) => (indice.value = Math.max(0, Math.min(indice.value, n - 1))))
 
 // Grupos bíblicos desplegados (se montan al abrirlos)
 const abiertos = ref(new Set<string>())
-watch([indice, () => store.proyecto], () => abiertos.value.clear())
+watch([indice, () => store.proyecto], () => {
+  abiertos.value.clear()
+  avisoCitas.value = null
+}, { flush: 'sync' })
 
 function alternar(clave: string) {
   if (!abiertos.value.delete(clave)) abiertos.value.add(clave)
 }
 
+// Salto desde la revisión: abre el grupo bíblico si hace falta y lleva el foco al campo
+async function enfocar(tag: string | null) {
+  if (!tag) return
+  nav.foco = null
+  for (const d of dias.value) {
+    d.elementos.forEach((e, i) => {
+      if (e.tipo === 'biblico' && e.tags.includes(tag)) abiertos.value.add(`${d.dia}-${i}`)
+    })
+  }
+  await nextTick()
+  await nextTick()
+  const el = document.querySelector<HTMLElement>(`[data-tag="${CSS.escape(tag)}"]`)
+  if (!el) return
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  el.querySelector<HTMLElement>('textarea, input:not([type=checkbox])')?.focus({ preventScroll: true })
+  el.classList.add('resaltado')
+  setTimeout(() => el.classList.remove('resaltado'), 1600)
+}
+watch(() => nav.foco, enfocar)
+onMounted(() => void enfocar(nav.foco))
+
 const conTexto = (tags: string[]) => tags.filter((tag) => leccion.value.textos_biblicos[tag]?.texto.trim()).length
+
+// ---- Citas escritas en los textos del día → huecos bíblicos ----
+const citas = computed(() => Object.fromEntries(dias.value.map((d) => [d.dia, leccion.value ? citasDia(leccion.value, d.dia) : []])))
+/** Al cambiar, los huecos se vuelven a montar con lo que se ha rellenado. */
+const versionBiblica = ref(0)
+const rellenando = ref<string | null>(null)
+const avisoCitas = ref<{ grupo: string; clave: string; n: number; fallos: number } | null>(null)
+
+async function rellenarCitas(dia: Dia, tags: string[], grupo: string) {
+  const l = leccion.value
+  if (!l || rellenando.value) return
+  const reparto = repartirCitas(l, tags, citas.value[dia] ?? [])
+  if (!reparto.length) {
+    avisoCitas.value = { grupo, clave: 'contenido.sinCitasLibres', n: 0, fallos: 0 }
+    return
+  }
+  rellenando.value = grupo
+  let n = 0
+  let fallos = 0
+  for (const { tag, cita } of reparto) {
+    try {
+      const texto = textoVersiculos(await obtenerCapitulo(cita.slug, cita.capitulo), cita.rango)
+      if (!texto) throw new Error('vacío')
+      l.textos_biblicos[tag] = { libro: libroDeCita(cita), capitulo: String(cita.capitulo), rango: cita.rango, texto }
+      n++
+    } catch {
+      fallos++
+    }
+  }
+  rellenando.value = null
+  abiertos.value.add(grupo)
+  versionBiblica.value++
+  avisoCitas.value = { grupo, clave: 'contenido.citasRellenadas', n, fallos }
+}
+
+// ---- Pegado inteligente y texto de la guía ----
+const guia = useGuiaStore()
+const leccionGuia = computed(() => guia.deLeccion(indice.value))
+const vistaPrevia = ref(false)
+const reparto = shallowRef<{ dia: Dia; elementos: Elemento[]; texto: string; origen: string | null } | null>(null)
+function abrirReparto(dia: Dia, elementos: Elemento[], desdeGuia: boolean) {
+  const g = desdeGuia ? leccionGuia.value?.dias[dia] : undefined
+  reparto.value = { dia, elementos, texto: g?.texto ?? '', origen: g ? g.encabezado : null }
+}
+
+// ---- Precarga de todos los capítulos del proyecto (para trabajar sin conexión) ----
+const precarga = ref<{ hecho: number; total: number; fallos: number; activa: boolean } | null>(null)
+async function precargar() {
+  if (precarga.value?.activa) return
+  const caps = capitulosProyecto(store.proyecto.lecciones)
+  const estado = { hecho: 0, total: caps.length, fallos: 0, activa: true }
+  precarga.value = estado
+  let siguiente = 0
+  const trabajar = async () => {
+    while (siguiente < caps.length) {
+      const c = caps[siguiente++]
+      try {
+        await obtenerCapitulo(c.slug, c.capitulo)
+      } catch {
+        precarga.value!.fallos++
+      }
+      precarga.value!.hecho++
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, trabajar))
+  precarga.value!.activa = false
+}
 
 function ponerCampo(tag: string, e: Event) {
   leccion.value.campos_plan[tag] = (e.target as HTMLInputElement).value
@@ -89,23 +189,30 @@ const textoError = computed(() => {
   return e.codigo ? t(`docx.errores.${e.codigo}`, e.params) : t('generar.error', { error: e.mensaje })
 })
 
+/** Fase en curso: sin documento de entrada se genera antes el del paso 2. */
+const fase = ref<'base' | 'final'>('final')
+
 async function generar() {
-  const origen = entrada.value
-  if (!origen || progreso.value) return
+  if (!leccion.value || progreso.value) return
   error.value = null
   avisos.value = []
   final.value = null
   progreso.value = { hecho: 0, total: 1 }
   try {
     const proyecto = abrirProyecto(store.texto)
-    const estilos = generacion.propias.estilos?.datos ?? null
-    const r = await generarFinal(origen.datos, origen.nombre, proyecto, estilos, async (hecho, n) => {
-      progreso.value = { hecho, total: n }
-      await new Promise((resolver) => setTimeout(resolver, 0))
-    })
+    let origen = entrada.value
+    if (!origen) {
+      fase.value = 'base'
+      const base = await generacion.generarBase(proyecto, (hecho, n) => (progreso.value = { hecho, total: n }))
+      origen = { nombre: base.nombre, datos: base.datos }
+      progreso.value = { hecho: 0, total: 1 }
+    }
+    fase.value = 'final'
+    const r = await generacion.generarFinal(proyecto, origen, (hecho, n) => (progreso.value = { hecho, total: n }))
     final.value = { nombre: r.nombre, datos: r.datos }
     avisos.value = r.avisos
     descargar(r.datos, r.nombre, TIPO_DOCX)
+    nav.marcarHecho('contenido')
   } catch (e) {
     error.value =
       e instanceof ErrorDocx
@@ -146,6 +253,34 @@ async function generar() {
             </a>
           </div>
         </div>
+        <div>
+          <h3 class="subtitulo">{{ t('guia.titulo') }}</h3>
+          <ZonaFichero :tipo="TIPO_PDF" :nombre="guia.nombre ?? undefined" :etiqueta="t('guia.seleccionar')" :deshabilitada="guia.progreso !== null" @fichero="guia.cargar" />
+          <div v-if="guia.progreso" class="fila nota" role="status">
+            <progress :value="guia.progreso.hecho" :max="guia.progreso.total"></progress>
+            <span class="suave pequeno">{{ guia.progreso.hecho }} / {{ guia.progreso.total }}</span>
+          </div>
+          <p v-else-if="guia.error" class="error pequeno nota">{{ t(guia.error) }}</p>
+          <p v-else-if="guia.lecciones.length" class="ok pequeno nota">{{ t('guia.leidas', { n: guia.lecciones.length }) }}</p>
+          <p v-else class="suave pequeno nota">{{ t('guia.nota') }}</p>
+        </div>
+        <div>
+          <h3 class="subtitulo">{{ t('contenido.offline') }}</h3>
+          <div class="fila">
+            <button type="button" class="fantasma pequeno" :disabled="precarga?.activa || !store.proyecto.lecciones.length" @click="precargar">
+              <Icono nombre="nube" />{{ t('contenido.precargar') }}
+            </button>
+            <template v-if="precarga">
+              <progress v-if="precarga.activa" :value="precarga.hecho" :max="precarga.total || 1"></progress>
+              <span class="pequeno" :class="precarga.activa ? 'suave' : 'ok'" role="status">
+                <template v-if="precarga.activa">{{ precarga.hecho }} / {{ precarga.total }}</template>
+                <template v-else>{{ t('contenido.precargado', { n: precarga.hecho - precarga.fallos }) }}</template>
+              </span>
+              <span v-if="!precarga.activa && precarga.fallos" class="error pequeno">{{ t('contenido.precargaFallos', { n: precarga.fallos }) }}</span>
+            </template>
+          </div>
+          <p class="suave pequeno nota">{{ t('contenido.precargaNota') }}</p>
+        </div>
       </div>
     </fieldset>
 
@@ -157,8 +292,11 @@ async function generar() {
             {{ t('estructura.leccion', { n: indice + 1, total }) }}
             <span class="suave pequeno normal">{{ rangoLeccion(store.proyecto.fecha_inicio, indice) }}</span>
           </h3>
-          <span v-if="avance[indice]?.total" class="suave pequeno">
-            {{ t('contenido.rellenados', { n: avance[indice].hechos, total: avance[indice].total }) }}
+          <span class="fila">
+            <span v-if="avance[indice]?.total" class="suave pequeno">
+              {{ t('contenido.rellenados', { n: avance[indice].hechos, total: avance[indice].total }) }}
+            </span>
+            <button type="button" class="fantasma pequeno" @click="vistaPrevia = true"><Icono nombre="ojo" />{{ t('vista.abrir') }}</button>
           </span>
         </div>
         <SelectorLeccion
@@ -174,6 +312,14 @@ async function generar() {
         <p v-else class="suave pequeno">{{ t('contenido.ayudaTab') }}</p>
         <fieldset v-for="d in dias" :key="d.dia">
           <legend>{{ t(`dias.${d.dia}`) }}</legend>
+          <div class="fila rellenar">
+            <button v-if="leccionGuia?.dias[d.dia]" type="button" class="pequeno" @click="abrirReparto(d.dia, d.elementos, true)">
+              <Icono nombre="rayo" />{{ t('guia.rellenarDia') }}
+            </button>
+            <button type="button" class="fantasma pequeno" @click="abrirReparto(d.dia, d.elementos, false)">
+              <Icono nombre="pegar" />{{ t('reparto.abrir') }}
+            </button>
+          </div>
           <div class="pila campos">
             <template v-for="(e, i) in d.elementos" :key="`${d.dia}-${i}`">
               <div v-if="e.tipo === 'biblico'" class="grupo">
@@ -188,11 +334,27 @@ async function generar() {
                   {{ t('contenido.biblicos', { n: e.tags.length }) }}
                   <span v-if="conTexto(e.tags)" class="insignia">{{ conTexto(e.tags) }} / {{ e.tags.length }}</span>
                 </button>
+                <div class="fila citas">
+                  <button
+                    type="button"
+                    class="fantasma pequeno"
+                    :disabled="!citas[d.dia]?.length || conTexto(e.tags) === e.tags.length || rellenando !== null"
+                    :title="citas[d.dia]?.map((c) => c.texto).join(' · ')"
+                    @click="rellenarCitas(d.dia, e.tags, `${d.dia}-${i}`)"
+                  >
+                    <Icono nombre="varita" />{{ t('contenido.desdeCitas', { n: citas[d.dia]?.length ?? 0 }) }}
+                  </button>
+                  <span v-if="rellenando === `${d.dia}-${i}`" class="suave pequeno" role="status">{{ t('contenido.rellenando') }}</span>
+                  <template v-else-if="avisoCitas?.grupo === `${d.dia}-${i}`">
+                    <span class="pequeno" :class="avisoCitas.n ? 'ok' : 'suave'" role="status">{{ t(avisoCitas.clave, { n: avisoCitas.n }) }}</span>
+                    <span v-if="avisoCitas.fallos" class="error pequeno">{{ t('contenido.citasFallos', { n: avisoCitas.fallos }) }}</span>
+                  </template>
+                </div>
                 <div v-if="abiertos.has(`${d.dia}-${i}`)" class="pila">
-                  <BloqueBiblico v-for="tag in e.tags" :key="tag" :leccion="leccion" :tag="tag" />
+                  <BloqueBiblico v-for="tag in e.tags" :key="`${tag}-${versionBiblica}`" :leccion="leccion" :tag="tag" :data-tag="tag" />
                 </div>
               </div>
-              <label v-else class="campo" :class="e.tipo">
+              <label v-else class="campo" :class="e.tipo" :data-tag="e.tag">
                 <span class="rotulo">
                   <template v-if="e.tipo === 'conclusion'">{{ t('estructura.tipo.conclusion') }}</template>
                   <template v-else-if="e.tipo === 'texto'">
@@ -204,10 +366,12 @@ async function generar() {
                   <template v-else-if="e.tipo === 'pregunta'">{{ t('contenido.pregunta', { n: e.numero ?? 0 }) }}</template>
                   <Icono v-if="(leccion.campos_plan[e.tag] ?? '').trim()" nombre="check" class="hecho" />
                 </span>
-                <input v-if="e.tipo === 'pregunta'" type="text" :value="leccion.campos_plan[e.tag] ?? ''" @input="ponerCampo(e.tag, $event)" />
+                <input v-if="e.tipo === 'pregunta'" type="text" lang="ro" spellcheck="true" :value="leccion.campos_plan[e.tag] ?? ''" @input="ponerCampo(e.tag, $event)" />
                 <textarea
                   v-else
                   rows="3"
+                  lang="ro"
+                  spellcheck="true"
                   :value="leccion.campos_plan[e.tag] ?? ''"
                   @input="ponerCampo(e.tag, $event)"
                   @keydown.tab="tabular(e.tag, $event)"
@@ -219,9 +383,27 @@ async function generar() {
       </div>
     </template>
 
+    <RevisionPendientes />
+    <VistaPrevia
+      v-if="vistaPrevia && leccion"
+      :leccion="leccion"
+      :numero="indice + 1"
+      :rango="rangoLeccion(store.proyecto.fecha_inicio, indice)"
+      @cerrar="vistaPrevia = false"
+    />
+    <RepartoTexto
+      v-if="reparto && leccion"
+      :leccion="leccion"
+      :dia="reparto.dia"
+      :elementos="reparto.elementos"
+      :texto="reparto.texto"
+      :origen="reparto.origen"
+      @cerrar="reparto = null"
+    />
+
     <div class="barra-accion">
-      <button type="button" class="principal grande" :disabled="!entrada || !leccion || progreso !== null" @click="generar">
-        <Icono nombre="word" />{{ t('contenido.generar') }}
+      <button type="button" class="principal grande" :disabled="!leccion || progreso !== null" @click="generar">
+        <Icono :nombre="entrada ? 'word' : 'rayo'" />{{ entrada ? t('contenido.generar') : t('contenido.generarTodo') }}
       </button>
       <button v-if="final" type="button" @click="descargar(final.datos, final.nombre, TIPO_DOCX)">
         <Icono nombre="descargar" />{{ t('generar.descargar', { nombre: final.nombre }) }}
@@ -230,10 +412,11 @@ async function generar() {
         {{ t('contenido.datosPrueba') }}
       </button>
       <span v-if="progreso" class="fila" role="status">
+        <span class="suave pequeno">{{ t(fase === 'base' ? 'contenido.faseBase' : 'contenido.faseFinal') }}</span>
         <progress :value="progreso.hecho" :max="progreso.total"></progress>
         <span class="suave pequeno">{{ progreso.hecho }} / {{ progreso.total }}</span>
       </span>
-      <span v-else-if="!entrada" class="suave pequeno">{{ t('contenido.sinEntrada') }}</span>
+      <span v-else-if="!entrada" class="suave pequeno">{{ t('contenido.generarTodoNota') }}</span>
     </div>
     <div v-if="error" class="alerta error" role="alert"><Icono nombre="alerta" />{{ textoError }}</div>
     <div v-if="final" class="alerta ok" role="status"><Icono nombre="check" />{{ t('contenido.hecho') }}</div>
@@ -308,6 +491,20 @@ async function generar() {
 textarea {
   tab-size: 4;
 }
+.resaltado {
+  animation: resaltar 1.6s ease-out;
+}
+@keyframes resaltar {
+  0%,
+  40% {
+    background: var(--acento-suave);
+    box-shadow: 0 0 0 6px var(--acento-suave);
+  }
+  100% {
+    background: transparent;
+    box-shadow: none;
+  }
+}
 .grupo {
   display: flex;
   flex-direction: column;
@@ -316,6 +513,14 @@ textarea {
   border: 1px solid var(--borde);
   border-radius: var(--radio-sm);
   background: var(--superficie-2);
+}
+.rellenar {
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin: -0.25rem 0 0.6rem;
+}
+.citas {
+  gap: 0.5rem;
 }
 .desplegar {
   align-self: flex-start;

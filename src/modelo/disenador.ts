@@ -79,3 +79,41 @@ export function aplicarATodas(lecciones: Leccion[], origen: number): void {
 export function restablecerEstructura(lecciones: Leccion[]): void {
   for (const l of lecciones) l.dia_configs = configsPorDefecto()
 }
+
+/** Copia la estructura de la lección `origen` a las lecciones `desde`…`hasta` (índices, incluidos). */
+export function aplicarARango(lecciones: Leccion[], origen: number, desde: number, hasta: number): number {
+  let n = 0
+  for (let i = Math.max(0, desde); i <= Math.min(hasta, lecciones.length - 1); i++) {
+    if (i === origen) continue
+    lecciones[i].dia_configs = copiarEstructura(lecciones[origen].dia_configs)
+    n++
+  }
+  return n
+}
+
+/** Datos fijos (título, versículo…) que conserva un día al recibir bloques de otro. */
+function fijasDe(cfg: DiaConfig): Fijas {
+  return {
+    tiene_titulo: Boolean(cfg.tiene_titulo),
+    tiene_versiculo: Boolean(cfg.tiene_versiculo),
+    tiene_referencia: Boolean(cfg.tiene_referencia),
+    num_preguntas: Number(cfg.num_preguntas) || 0,
+  }
+}
+
+/**
+ * Copia los bloques de un día a otros días de la misma lección. Cada destino conserva sus
+ * secciones fijas y solo recibe los tipos de bloque que admite (el viernes, solo párrafos).
+ */
+export function copiarDia(l: Leccion, origen: Dia, destinos: Dia[]): void {
+  const defecto = configsPorDefecto()
+  const bloques = bloquesEditor(l.dia_configs[origen] ?? defecto[origen], origen)
+  for (const destino of destinos) {
+    if (destino === origen) continue
+    const permitidos = tiposPermitidos(destino)
+    const lista = bloques
+      .filter((b) => permitidos.includes(b.tipo))
+      .map((b) => ({ tipo: b.tipo, num_textos: b.num_textos }))
+    l.dia_configs[destino] = configDesdeEditor(destino, fijasDe(l.dia_configs[destino] ?? defecto[destino]), lista)
+  }
+}

@@ -35,6 +35,14 @@ const TRAZOS = {
   varita: ['M5 19L17 7', 'M15 5l4 4', 'M19 3v2', 'M21 5h-2', 'M8 3v2', 'M9 4H7'],
   restablecer: ['M4 12a8 8 0 1 0 2.3-5.7', 'M4 4v4h4'],
   capas: ['M12 3l9 5-9 5-9-5z', 'M3 13l9 5 9-5'],
+  deshacer: ['M9 14L4 9l5-5', 'M4 9h10a6 6 0 0 1 0 12h-3'],
+  rehacer: ['M15 14l5-5-5-5', 'M20 9H10a6 6 0 0 0 0 12h3'],
+  reloj: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M12 7v5l3 2'],
+  teclado: ['M3 6h18v12H3z', 'M7 10h.01', 'M11 10h.01', 'M15 10h.01', 'M7 14h10'],
+  ojo: ['M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],
+  pegar: ['M9 4h6v3H9z', 'M15 5h3v16H6V5h3', 'M9 12h6', 'M9 16h4'],
+  nube: ['M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z', 'M12 11v6', 'M9.5 14.5L12 17l2.5-2.5'],
+  rayo: ['M13 2L4 14h7l-1 8 9-12h-7z'],
 } as const
 
 export type NombreIcono = keyof typeof TRAZOS

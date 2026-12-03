@@ -8,6 +8,7 @@ import {
   type ManejadorFichero,
 } from '../io/archivos.ts'
 import { guardarSesion, leerSesion } from '../io/persistencia.ts'
+import { anotarReciente, leerReciente, leerRecientes, type Reciente } from '../io/recientes.ts'
 import { abrirProyecto, ajustarLecciones, proyectoNuevo, serializarProyecto } from '../modelo/proyecto.ts'
 import type { Proyecto } from '../modelo/tipos.ts'
 
@@ -19,6 +20,9 @@ export interface Aviso {
 }
 
 const ESPERA_AUTOGUARDADO_MS = 800
+/** Los cambios seguidos (p. ej. al escribir) cuentan como un solo paso de deshacer. */
+const ESPERA_HISTORIAL_MS = 600
+const MAX_HISTORIAL = 100
 
 export const useProyectoStore = defineStore('proyecto', () => {
   const proyecto = ref<Proyecto>(proyectoNuevo())
@@ -61,6 +65,77 @@ export const useProyectoStore = defineStore('proyecto', () => {
     temporizador = setTimeout(autoguardar, ESPERA_AUTOGUARDADO_MS)
   })
 
+  // ---- Deshacer / rehacer: instantáneas del .json ----
+  const pasado = ref<string[]>([])
+  const futuro = ref<string[]>([])
+  /** Estado ya anotado (el último de `pasado` es el anterior a este) */
+  let anotado = texto.value
+  let temporizadorHistorial: ReturnType<typeof setTimeout> | undefined
+
+  function anotar(): void {
+    clearTimeout(temporizadorHistorial)
+    const actual = texto.value
+    if (actual === anotado) return
+    pasado.value = [...pasado.value, anotado].slice(-MAX_HISTORIAL)
+    futuro.value = []
+    anotado = actual
+  }
+  watch(texto, () => {
+    clearTimeout(temporizadorHistorial)
+    temporizadorHistorial = setTimeout(anotar, ESPERA_HISTORIAL_MS)
+  })
+
+  /** Cambia el contenido sin cambiar el objeto, para que la pantalla no vuelva al principio. */
+  function restaurar(s: string): void {
+    Object.assign(proyecto.value, abrirProyecto(s))
+    anotado = texto.value
+  }
+
+  function deshacer(): void {
+    anotar()
+    const anterior = pasado.value.at(-1)
+    if (anterior === undefined) return
+    pasado.value = pasado.value.slice(0, -1)
+    futuro.value = [...futuro.value, anotado]
+    restaurar(anterior)
+  }
+
+  function rehacer(): void {
+    anotar()
+    const siguiente = futuro.value.at(-1)
+    if (siguiente === undefined) return
+    futuro.value = futuro.value.slice(0, -1)
+    pasado.value = [...pasado.value, anotado]
+    restaurar(siguiente)
+  }
+
+  function olvidarHistorial(): void {
+    clearTimeout(temporizadorHistorial)
+    pasado.value = []
+    futuro.value = []
+    anotado = texto.value
+  }
+
+  // ---- Recientes ----
+  const recientes = ref<Reciente[]>([])
+  void leerRecientes().then((l) => (recientes.value = l))
+
+  async function anotarEnRecientes(nombreFichero: string, contenido: string, m: ManejadorFichero | null) {
+    recientes.value = await anotarReciente({ nombre: nombreFichero, texto: contenido, fecha: Date.now(), manejador: m })
+  }
+
+  async function abrirReciente(r: Reciente): Promise<void> {
+    if (sucio.value && !confirm(i18n.global.t('archivo.confirmarAbrir'))) return
+    try {
+      const leido = await leerReciente(r)
+      cargar(abrirProyecto(leido.texto, proyecto.value.fecha_inicio), r.nombre, leido.manejador)
+      aviso.value = { tipo: 'ok', clave: 'archivo.abierto', params: { nombre: r.nombre } }
+      void anotarEnRecientes(r.nombre, leido.texto, leido.manejador)
+    } catch (e) {
+      aviso.value = { tipo: 'error', clave: 'archivo.errorAbrir', params: { error: (e as Error).message } }
+    }
+  }
+
   async function autoguardar(): Promise<void> {
     const fecha = Date.now()
     textoSesion = texto.value
@@ -83,6 +158,7 @@ export const useProyectoStore = defineStore('proyecto', () => {
         textoGuardado.value = sesion.guardado ?? ''
         nombre.value = sesion.nombre
         ultimoAutoguardado.value = sesion.fecha
+        olvidarHistorial()
         if (sucio.value) {
           aviso.value = { tipo: 'info', clave: 'archivo.recuperado', params: { fecha: String(sesion.fecha) } }
         }
@@ -98,6 +174,7 @@ export const useProyectoStore = defineStore('proyecto', () => {
     nombre.value = nombreFichero
     manejador.value = m
     textoGuardado.value = serializarProyecto(p)
+    olvidarHistorial()
   }
 
   function nuevo(): void {
@@ -111,8 +188,10 @@ export const useProyectoStore = defineStore('proyecto', () => {
     const elegido = await abrirFichero(TIPO_JSON)
     if (!elegido) return
     try {
-      const p = abrirProyecto(await elegido.fichero.text(), proyecto.value.fecha_inicio)
+      const contenido = await elegido.fichero.text()
+      const p = abrirProyecto(contenido, proyecto.value.fecha_inicio)
       cargar(p, elegido.fichero.name, elegido.manejador)
+      void anotarEnRecientes(elegido.fichero.name, contenido, elegido.manejador)
       aviso.value = { tipo: 'ok', clave: 'archivo.abierto', params: { nombre: elegido.fichero.name } }
     } catch (e) {
       aviso.value = { tipo: 'error', clave: 'archivo.errorAbrir', params: { error: (e as Error).message } }
@@ -127,6 +206,7 @@ export const useProyectoStore = defineStore('proyecto', () => {
       nombre.value = resultado.nombre
       manejador.value = resultado.manejador
       textoGuardado.value = contenido
+      void anotarEnRecientes(resultado.nombre, contenido, resultado.manejador)
       aviso.value = {
         tipo: 'ok',
         clave: resultado.manejador ? 'archivo.guardado' : 'archivo.descargado',
@@ -162,5 +242,6 @@ export const useProyectoStore = defineStore('proyecto', () => {
   return {
     proyecto, nombre, manejador, ultimoAutoguardado, aviso, sucio, texto, nombrePorDefecto,
     iniciar, nuevo, abrir, guardar, guardarComo, guardarVersion,
+    pasado, futuro, deshacer, rehacer, recientes, abrirReciente,
   }
 })

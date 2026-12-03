@@ -1,8 +1,9 @@
 <script setup lang="ts">
 // Pestaña 2: datos generales, lista de lecciones (abre el editor), plantillas y generación del Word.
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { esFechaValida, rangoLeccion } from '../modelo/fechas.ts'
+import { useNavegacionStore } from '../stores/navegacion.ts'
 import { useProyectoStore } from '../stores/proyecto.ts'
 import { rellenarPruebaLegado } from '../modelo/contenido.ts'
 import EditorLeccion from './EditorLeccion.vue'
@@ -28,13 +29,8 @@ function alCambiarFecha(e: Event) {
   else (e.target as HTMLInputElement).value = store.proyecto.fecha_inicio
 }
 
-// Lección abierta en el editor (null: lista)
-const editando = ref<number | null>(null)
-// Al cambiar de proyecto o quitar lecciones se vuelve a la lista
-watch(() => store.proyecto, () => (editando.value = null))
-watch(() => store.proyecto.lecciones.length, (n) => {
-  if (editando.value !== null && editando.value >= n) editando.value = null
-})
+// Lección abierta en el editor (null: lista); el store la cierra al cambiar de proyecto
+const nav = useNavegacionStore()
 
 const lecciones = computed(() =>
   store.proyecto.lecciones.map((l, i) => ({
@@ -47,11 +43,11 @@ const lecciones = computed(() =>
 
 <template>
   <EditorLeccion
-    v-if="editando !== null && store.proyecto.lecciones[editando]"
-    :key="editando"
-    :indice="editando"
-    @ir="editando = $event"
-    @cerrar="editando = null"
+    v-if="nav.editando !== null && store.proyecto.lecciones[nav.editando]"
+    :key="nav.editando"
+    :indice="nav.editando"
+    @ir="nav.irAEditor($event)"
+    @cerrar="nav.editando = null"
   />
   <section v-else class="pila">
     <fieldset>
@@ -59,7 +55,7 @@ const lecciones = computed(() =>
       <div class="campos">
         <label class="campo ancho">
           <span>{{ t('proyecto.tituloLeccion') }}</span>
-          <input v-model="store.proyecto.titulo_leccion" type="text" />
+          <input v-model="store.proyecto.titulo_leccion" type="text" lang="ro" spellcheck="true" />
         </label>
         <label class="campo">
           <span>{{ t('proyecto.trimestre') }}</span>
@@ -95,7 +91,7 @@ const lecciones = computed(() =>
       </legend>
       <ol class="lecciones">
         <li v-for="(l, i) in lecciones" :key="i">
-          <button type="button" :title="l.editar" :aria-label="l.editar" @click="editando = i">
+          <button type="button" :title="l.editar" :aria-label="l.editar" @click="nav.irAEditor(i)">
             <span class="numero">{{ i + 1 }}</span>
             <span class="datos">
               <span class="titulo" :class="{ suave: !l.titulo }">{{ l.titulo || t('leccion.sinTitulo') }}</span>

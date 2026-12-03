@@ -30,6 +30,26 @@ Guarda el proyecto (Ctrl+S) cuando quieras; los `.json` son los mismos que usa l
 escritorio. Además hay una copia automática en el navegador, que se recupera al volver a abrir la
 página, pero no sustituye a guardar el fichero.
 
+### Atajos y ayudas
+
+- **Teclado:** Alt+1…5 cambia de paso, Alt+←/→ de lección, Ctrl+Z / Ctrl+Y deshace y rehace
+  cambios del proyecto (fuera de los campos de texto) y `?` muestra la lista.
+- **Barra lateral:** estado de cada paso, porcentaje rellenado del paso 4, proyectos recientes y
+  «Siguiente paso» al pie.
+- **Paso 3:** aplicar la estructura a un rango de lecciones, copiar un día a otros días y guardar
+  modelos de estructura con nombre (se quedan en el navegador).
+- **Paso 4:**
+  - revisión de pendientes con enlace a cada campo;
+  - vista previa de la lección;
+  - «Pegar texto…» reparte un bloque entre preguntas (párrafos numerados), textos y conclusión;
+  - con la guía en PDF cargada, «Rellenar desde la guía» hace lo mismo con el texto de ese día (el
+    PDF solo se lee en memoria);
+  - los huecos bíblicos se rellenan con las citas escritas en los textos del día;
+  - «Descargar los versículos del trimestre» deja los capítulos listos para trabajar sin conexión;
+  - sin documento de entrada, «Generar documento completo» hace el del paso 2 y el final seguidos.
+- Los documentos Word se generan en un *worker*, sin congelar la página.
+- La web publicada es instalable (PWA) y funciona sin conexión tras la primera visita.
+
 En el paso 5 hay un botón para vaciar la caché bíblica. Con `?dev` en la URL aparecen los botones
 «Cargar datos de prueba» (pasos 2 y 4).
 

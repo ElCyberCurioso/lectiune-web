@@ -91,7 +91,7 @@ function formatoOracion() {
       <legend>{{ t('proyecto.leccion', { n: indice + 1, rango: rangoLeccion(store.proyecto.fecha_inicio, indice) }) }}</legend>
       <label class="campo">
         <span>{{ t('editor.tituloEstudio') }}</span>
-        <input v-model="leccion.titulo_estudio" type="text" class="destacado" />
+        <input v-model="leccion.titulo_estudio" type="text" class="destacado" lang="ro" spellcheck="true" />
       </label>
     </fieldset>
 
@@ -109,7 +109,7 @@ function formatoOracion() {
         />
         <label v-for="tag in d.titulos" :key="tag" class="campo">
           <span>{{ etiqueta(tag, d.dia) }}</span>
-          <input
+          <input lang="ro" spellcheck="true"
             type="text"
             :value="leccion.campos_plan[tag] ?? ''"
             @input="ponerCampo(tag, ($event.target as HTMLInputElement).value)"

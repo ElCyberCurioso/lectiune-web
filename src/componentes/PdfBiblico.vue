@@ -8,10 +8,12 @@ import { sinExtension } from '../modelo/python.ts'
 import type { InformeAnexo } from '../pdf/anexo.ts'
 import { ErrorPdf, ejecutarPdf } from '../pdf/cliente.ts'
 import { resolver } from '../pdf/resolver.ts'
+import { useNavegacionStore } from '../stores/navegacion.ts'
 import Icono from './Icono.vue'
 import ZonaFichero from './ZonaFichero.vue'
 
 const { t } = useI18n()
+const nav = useNavegacionStore()
 
 const CLAVE_OPCIONES = 'lectiune.pdf'
 
@@ -81,6 +83,7 @@ async function generar() {
     const nombre = `${sinExtension(fichero.name)}_con_textos.pdf`
     salida.value = { nombre, datos: r.datos, informe: r.informe }
     descargar(r.datos, nombre, TIPO_PDF)
+    nav.marcarHecho('biblico')
   } catch (e) {
     error.value = { codigo: e instanceof ErrorPdf ? e.codigo : null, mensaje: (e as Error).message }
   } finally {

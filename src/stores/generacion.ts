@@ -2,7 +2,10 @@
 import { createStore, del, get, set } from 'idb-keyval'
 import { defineStore } from 'pinia'
 import { reactive, shallowRef } from 'vue'
+import { ejecutarDocx } from '../docx/cliente.ts'
+import type { ResultadoDocx } from '../docx/generarWord.ts'
 import { TIPO_DOCX, abrirFichero } from '../io/archivos.ts'
+import type { Proyecto } from '../modelo/tipos.ts'
 
 /** 'estilos' no se usa si el usuario no elige una. */
 export type ClasePlantilla = 'inicial' | 'repetida' | 'estilos'
@@ -72,5 +75,26 @@ export const useGeneracionStore = defineStore('generacion', () => {
     return r.arrayBuffer()
   }
 
-  return { propias, documento, cargar, usarOtra, usarIncluida, datos }
+  /** Documento del paso 2 (en un worker); queda guardado para el paso 4. */
+  async function generarBase(p: Proyecto, progreso: (hecho: number, total: number) => void): Promise<ResultadoDocx> {
+    const inicial = p.usar_plantilla_inicial ? await datos('inicial') : null
+    const repetida = p.usar_plantilla_repetida ? await datos('repetida') : null
+    const r = await ejecutarDocx({ tipo: 'base', proyecto: p, inicial, repetida }, progreso)
+    documento.value = { nombre: r.nombre, datos: r.datos }
+    return r
+  }
+
+  /** Documento final del paso 4 a partir de `entrada` (en un worker). */
+  async function generarFinal(
+    p: Proyecto,
+    entrada: { nombre: string; datos: Uint8Array },
+    progreso: (hecho: number, total: number) => void,
+  ): Promise<ResultadoDocx> {
+    await cargar()
+    const estilos = propias.estilos?.datos ?? null
+    // Copia: el worker se queda con los bytes que recibe
+    return ejecutarDocx({ tipo: 'final', proyecto: p, entrada: entrada.datos.slice(), nombre: entrada.nombre, estilos }, progreso)
+  }
+
+  return { propias, documento, cargar, usarOtra, usarIncluida, datos, generarBase, generarFinal }
 })

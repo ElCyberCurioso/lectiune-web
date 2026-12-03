@@ -2,13 +2,16 @@
 // Pestaña 3: estructura de cada día de cada lección. Los cambios se aplican al momento y solo
 // se reescribe el día que se toca.
 import { computed, ref, watch } from 'vue'
+import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import {
-  MAX_PREGUNTAS_DIARIAS, MAX_TEXTOS, acotar, aplicarATodas, bloquesEditor, configDesdeEditor,
+  MAX_PREGUNTAS_DIARIAS, MAX_TEXTOS, acotar, aplicarARango, aplicarATodas, bloquesEditor, configDesdeEditor, copiarDia,
   minimoTextos, restablecerEstructura, tiposPermitidos, type Fijas,
 } from '../modelo/disenador.ts'
 import { DIAS_ORDEN, configPorDefecto, tagsDia, type Bloque, type Dia, type TipoBloque } from '../modelo/estructura.ts'
 import { rangoLeccion } from '../modelo/fechas.ts'
+import { aplicarModelo, borrarModelo, guardarModelo, leerModelos, type ModeloEstructura } from '../modelo/modelos.ts'
+import { useNavegacionStore } from '../stores/navegacion.ts'
 import { useProyectoStore } from '../stores/proyecto.ts'
 import Icono from './Icono.vue'
 import SelectorLeccion from './SelectorLeccion.vue'
@@ -16,13 +19,12 @@ import SelectorLeccion from './SelectorLeccion.vue'
 const { t } = useI18n()
 const store = useProyectoStore()
 
-const indice = ref(0)
+const { leccion: indice } = storeToRefs(useNavegacionStore())
 const dia = ref<Dia>('Sabado')
 const aviso = ref<{ clave: string; n?: number } | null>(null)
 
 const total = computed(() => store.proyecto.lecciones.length)
 const leccion = computed(() => store.proyecto.lecciones[indice.value])
-watch(total, (n) => (indice.value = Math.max(0, Math.min(indice.value, n - 1))))
 watch([indice, dia, () => store.proyecto], () => (aviso.value = null))
 
 const cfg = computed(() => leccion.value?.dia_configs[dia.value] ?? configPorDefecto(dia.value))
@@ -77,6 +79,51 @@ function aTodas() {
   if (!confirm(t('estructura.confirmarTodas', { n: indice.value + 1 }))) return
   aplicarATodas(store.proyecto.lecciones, indice.value)
   aviso.value = { clave: 'estructura.aplicado', n: indice.value + 1 }
+}
+
+// ---- Copiar a un rango, copiar el día, modelos ----
+const desde = ref(1)
+const hasta = ref(1)
+watch(total, (n) => {
+  hasta.value = n
+  desde.value = Math.min(desde.value, n)
+}, { immediate: true })
+const rangoValido = computed(() => desde.value >= 1 && hasta.value <= total.value && desde.value <= hasta.value)
+
+function aRango() {
+  if (!rangoValido.value) return
+  if (!confirm(t('estructura.confirmarRango', { n: indice.value + 1, desde: desde.value, hasta: hasta.value }))) return
+  const n = aplicarARango(store.proyecto.lecciones, indice.value, desde.value - 1, hasta.value - 1)
+  aviso.value = { clave: 'estructura.aplicadoRango', n }
+}
+
+const diasDestino = ref<Dia[]>([])
+watch(dia, () => (diasDestino.value = []))
+function copiarAlDia() {
+  if (!diasDestino.value.length) return
+  copiarDia(leccion.value, dia.value, diasDestino.value)
+  aviso.value = { clave: 'estructura.diaCopiado', n: diasDestino.value.length }
+  diasDestino.value = []
+}
+
+const modelos = ref<ModeloEstructura[]>(leerModelos())
+const nombreModelo = ref('')
+function guardarComoModelo() {
+  const nombre = nombreModelo.value.trim()
+  if (!nombre) return
+  if (modelos.value.some((m) => m.nombre === nombre) && !confirm(t('estructura.confirmarReemplazo', { nombre }))) return
+  modelos.value = guardarModelo(nombre, leccion.value)
+  nombreModelo.value = ''
+  aviso.value = { clave: 'estructura.modeloGuardado', n: 0 }
+}
+function usarModelo(m: ModeloEstructura) {
+  if (!rangoValido.value) return
+  if (!confirm(t('estructura.confirmarModelo', { nombre: m.nombre, desde: desde.value, hasta: hasta.value }))) return
+  const n = aplicarModelo(m, store.proyecto.lecciones, desde.value - 1, hasta.value - 1)
+  aviso.value = { clave: 'estructura.aplicadoRango', n }
+}
+function quitarModelo(m: ModeloEstructura) {
+  if (confirm(t('estructura.confirmarBorrarModelo', { nombre: m.nombre }))) modelos.value = borrarModelo(m.nombre)
 }
 
 function restablecer() {
@@ -186,8 +233,53 @@ function restablecer() {
       </aside>
     </div>
 
+    <fieldset class="reutilizar">
+      <legend>{{ t('estructura.reutilizar') }}</legend>
+      <div class="secciones">
+        <section>
+          <h4><Icono nombre="capas" />{{ t('estructura.copiarLeccion', { n: indice + 1 }) }}</h4>
+          <div class="fila">
+            <label class="numero">{{ t('estructura.desde') }} <input v-model.number="desde" type="number" min="1" :max="total" /></label>
+            <label class="numero">{{ t('estructura.hasta') }} <input v-model.number="hasta" type="number" min="1" :max="total" /></label>
+            <button type="button" :disabled="!rangoValido || total < 2" @click="aRango">{{ t('estructura.aplicarRango') }}</button>
+          </div>
+          <button type="button" class="fantasma pequeno" :disabled="total < 2" @click="aTodas">{{ t('estructura.aplicarTodas') }}</button>
+        </section>
+
+        <section>
+          <h4><Icono nombre="copiar" />{{ t('estructura.copiarDia', { dia: t(`dias.${dia}`) }) }}</h4>
+          <div class="fila dias-destino">
+            <label v-for="d in DIAS_ORDEN.filter((x) => x !== dia)" :key="d" class="casilla">
+              <input v-model="diasDestino" type="checkbox" :value="d" /> {{ t(`dias.${d}`) }}
+            </label>
+          </div>
+          <button type="button" :disabled="!diasDestino.length" @click="copiarAlDia">{{ t('estructura.copiar') }}</button>
+          <p class="suave pequeno">{{ t('estructura.copiarDiaNota') }}</p>
+        </section>
+
+        <section>
+          <h4><Icono nombre="guardar" />{{ t('estructura.modelos') }}</h4>
+          <form class="fila" @submit.prevent="guardarComoModelo">
+            <input v-model="nombreModelo" type="text" :placeholder="t('estructura.nombreModelo')" class="nombre-modelo" />
+            <button type="submit" :disabled="!nombreModelo.trim()">{{ t('estructura.guardarModelo') }}</button>
+          </form>
+          <ul v-if="modelos.length" class="modelos">
+            <li v-for="m in modelos" :key="m.nombre">
+              <span>{{ m.nombre }}</span>
+              <button type="button" class="fantasma pequeno" :disabled="!rangoValido" :title="t('estructura.aplicarModelo', { desde, hasta })" @click="usarModelo(m)">
+                {{ t('estructura.aplicarModelo', { desde, hasta }) }}
+              </button>
+              <button type="button" class="fantasma icono peligro" :aria-label="t('estructura.quitar')" :title="t('estructura.quitar')" @click="quitarModelo(m)">
+                <Icono nombre="papelera" />
+              </button>
+            </li>
+          </ul>
+          <p v-else class="suave pequeno">{{ t('estructura.sinModelos') }}</p>
+        </section>
+      </div>
+    </fieldset>
+
     <div class="fila">
-      <button type="button" :disabled="total < 2" @click="aTodas"><Icono nombre="capas" />{{ t('estructura.aplicarTodas') }}</button>
       <button type="button" class="peligro" @click="restablecer"><Icono nombre="restablecer" />{{ t('estructura.restablecer') }}</button>
       <span v-if="aviso" class="ok" role="status"><Icono nombre="check" /> {{ t(aviso.clave, { n: aviso.n ?? 0 }) }}</span>
     </div>
@@ -326,6 +418,55 @@ input[type='number'] {
   color: var(--acento);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.secciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem 1.5rem;
+}
+.secciones section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+h4 {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+  font-size: 0.9rem;
+}
+h4 .icono {
+  color: var(--acento);
+}
+.dias-destino {
+  gap: 0.3rem;
+}
+.dias-destino .casilla {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.85rem;
+}
+.nombre-modelo {
+  flex: 1;
+  min-width: 8rem;
+}
+.modelos {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.modelos li {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+.modelos li > span {
+  flex: 1;
+  font-weight: 600;
 }
 .ok {
   display: inline-flex;
