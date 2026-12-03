@@ -4,11 +4,14 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { esFechaValida, rangoLeccion } from '../modelo/fechas.ts'
 import { useProyectoStore } from '../stores/proyecto.ts'
+import { rellenarPruebaLegado } from '../modelo/contenido.ts'
 import EditorLeccion from './EditorLeccion.vue'
 import GenerarDocumento from './GenerarDocumento.vue'
 
 const { t } = useI18n()
 const store = useProyectoStore()
+
+const modoDesarrollo = new URLSearchParams(location.search).has('dev')
 
 const valor = (e: Event) => (e.target as HTMLInputElement).value
 
@@ -81,6 +84,9 @@ const lecciones = computed(() =>
         <button type="button" @click="editando = i">{{ texto }}</button>
       </li>
     </ol>
+    <p v-if="modoDesarrollo">
+      <button type="button" @click="rellenarPruebaLegado(store.proyecto.lecciones)">{{ t('contenido.datosPrueba') }}</button>
+    </p>
     <GenerarDocumento />
   </section>
 </template>

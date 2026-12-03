@@ -365,7 +365,7 @@ Para comprobar que la web produce lo mismo que Python sin tocar el proyecto orig
       "Títulos a formato oración").
 - [x] Plantillas: por defecto las de `public/plantillas/`, casillas "usar", "Usar otra" (recordada en IndexedDB).
 - [x] Generar → progreso con tiempo restante → descarga + queda en memoria para la pestaña 4, con avisos y errores.
-- [ ] Pendiente para la Fase 8: "Cargar datos de prueba" (`?dev`) y "Vaciar caché bíblica".
+- [x] "Cargar datos de prueba" (`?dev`) y "Vaciar caché bíblica": hechos en la Fase 8.
 
 ### Fase 5 — Pestaña 3: diseñador de estructura (M) · hecha
 - [x] Navegación por lección, pestañas por día, secciones fijas (viernes: nº preguntas diarias 0–20, por defecto 5),
@@ -396,12 +396,15 @@ Para comprobar que la web produce lo mismo que Python sin tocar el proyecto orig
 - [x] La fuente integrada en mupdf (Nimbus Sans) tiene las letras rumanas: no hace falta descargar Liberation Sans.
 
 ### Fase 8 — Pulido y entrega (M)
-- [ ] Todas las cadenas en es/ro (diseñador y diálogos incluidos), cambio de idioma sin recargar, recordado en
-      `localStorage`; tema claro/oscuro (respetando `prefers-color-scheme` la primera vez).
-- [ ] Rueda del ratón que no cambia `<select>` ni campos numéricos enfocados.
+- [x] Cadenas de la interfaz en es/ro, cambio de idioma sin recargar, recordado en `localStorage`; tema
+      claro/oscuro (respetando `prefers-color-scheme` la primera vez). Quedan en español algunos detalles técnicos
+      de error (p. ej. el motivo por el que un `.json` no se puede abrir).
+- [x] Rueda del ratón que no cambia `<select>` ni campos numéricos enfocados.
 - [ ] Prueba completa: trimestre 2027T1 de principio a fin en Brave y comparación con la versión de escritorio.
-- [ ] README: uso, cómo actualizar plantillas (sustituir el fichero en `public/plantillas/` y hacer push),
+- [x] README: uso, cómo actualizar plantillas (sustituir el fichero en `public/plantillas/` y hacer push),
       despliegue, y la opción de `brave://flags` para "Guardar" sobre el mismo fichero.
+- [x] "Cargar datos de prueba" de la pestaña 2 (`?dev`) y "Vaciar caché bíblica" (pestaña 6); las opciones del
+      PDF se recuerdan.
 - [ ] (Opcional) PWA para uso sin conexión, salvo las búsquedas bíblicas nuevas.
 
 ---

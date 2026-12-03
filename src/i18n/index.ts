@@ -18,9 +18,15 @@ export const i18n = createI18n({
   messages: { es, ro },
 })
 
+function aplicarIdioma(idioma: Idioma): void {
+  document.documentElement.lang = idioma
+  document.title = i18n.global.t('app.titulo')
+}
+aplicarIdioma(idiomaGuardado())
+
 /** Cambia el idioma en caliente y lo recuerda para la próxima visita. */
 export function cambiarIdioma(idioma: Idioma): void {
   i18n.global.locale.value = idioma
   localStorage.setItem(CLAVE, idioma)
-  document.documentElement.lang = idioma
+  aplicarIdioma(idioma)
 }

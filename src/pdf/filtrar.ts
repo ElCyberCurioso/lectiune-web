@@ -3,10 +3,18 @@ import * as mupdf from 'mupdf'
 import { CADENAS_PDF_NORM, normalizarDiacriticos } from '../modelo/constantes.ts'
 import { leerPagina } from './pagina.ts'
 
+export class ErrorPdfNoValido extends Error {
+  codigo = 'pdfNoValido'
+}
+
 export function abrirPdf(datos: Uint8Array): mupdf.PDFDocument {
-  const doc = mupdf.Document.openDocument(datos, 'application/pdf')
-  const pdf = doc.asPDF()
-  if (!pdf || pdf.needsPassword()) throw new Error('PDF no válido o protegido con contraseña')
+  let pdf: mupdf.PDFDocument | null = null
+  try {
+    pdf = mupdf.Document.openDocument(datos, 'application/pdf').asPDF()
+  } catch {
+    // el mensaje de mupdf no dice nada al usuario
+  }
+  if (!pdf || pdf.needsPassword()) throw new ErrorPdfNoValido('pdfNoValido')
   return pdf
 }
 

@@ -159,6 +159,9 @@ export default {
     hecho: 'Document final generat și descărcat.',
   },
   pdf: {
+    vaciarCache: 'Golește memoria cache biblică',
+    cacheVaciada: 'Memoria cache a fost golită.',
+    cacheError: 'Memoria cache nu a putut fi golită.',
     filtrarAyuda: 'Păstrează doar paginile cu antetul fiecărei zile (Sabat după-amiază … Vineri).',
     seleccionar: 'Alege PDF…',
     filtrar: 'Filtrează PDF',
@@ -190,6 +193,7 @@ export default {
       guardando: 'Se salvează',
     },
     errores: {
+      pdfNoValido: 'Fișierul nu este un PDF valid sau este protejat cu parolă.',
       sinReferencias: 'Nu s-a găsit nicio referință biblică.',
       sinLocalizar: 'Nicio referință nu a putut fi localizată pe pagini.',
     },

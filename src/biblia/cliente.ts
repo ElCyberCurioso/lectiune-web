@@ -1,5 +1,5 @@
 // Descarga de capítulos: memoria → IndexedDB → red. Solo se guarda lo que se consulta.
-import { createStore, get, set } from 'idb-keyval'
+import { clear, createStore, get, set } from 'idb-keyval'
 import { extraerVersiculos, type DocumentoHtml } from './parser.ts'
 import { parsearRango } from './referencia.ts'
 
@@ -35,6 +35,12 @@ async function descargarCapitulo(slug: string, cap: number): Promise<Capitulo> {
     // la caché es un extra
   }
   return versiculos
+}
+
+/** Olvida los capítulos descargados (memoria e IndexedDB). */
+export async function vaciarCache(): Promise<void> {
+  memoria.clear()
+  await clear(base())
 }
 
 export function obtenerCapitulo(slug: string, capitulo: string | number): Promise<Capitulo> {

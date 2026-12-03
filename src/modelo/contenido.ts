@@ -1,5 +1,5 @@
 // Qué se edita en la pestaña 4 (port de _render_dia y rellenar_datos_prueba_contenido)
-import { DIAS_ORDEN, tagsDia, type Dia } from './estructura.ts'
+import { DIAS_ORDEN, DIAS_SEMANA_LEGADO, tagsDia, type Dia } from './estructura.ts'
 import { entero } from './python.ts'
 import type { Leccion } from './tipos.ts'
 
@@ -71,6 +71,25 @@ export function rellenarPrueba(lecciones: Leccion[]): void {
         const valor = `${e.tag} — ${dia} (prueba). `
         l.campos_plan[e.tag] = e.tipo === 'texto' ? valor.repeat(4) : valor.trim()
       }
+    }
+  }
+}
+
+/** "Cargar datos de prueba" de la pestaña 2 (solo con ?dev): campos antiguos vacíos. */
+export function rellenarPruebaLegado(lecciones: Leccion[]): void {
+  for (const l of lecciones) {
+    l.titulo_estudio ||= 'Título Estudio Prueba'
+    l.versiculo ||= 'Versículo Prueba'
+    l.referencia ||= 'Ref 1:1'
+    l.texto_sabado ||= 'Texto Sábado Prueba '.repeat(5)
+    l.texto_viernes ||= 'Texto Viernes Prueba '.repeat(5)
+    for (let i = 0; i < 5; i++) l.preguntas[i] ||= `Pregunta viernes ${i + 1}`
+    for (const dia of DIAS_SEMANA_LEGADO) {
+      const d = l.dias_semana[dia]
+      d.titulo ||= `Título ${dia}`
+      d.texto1 ||= `Texto 1 ${dia} `.repeat(3)
+      d.texto2 ||= `Texto 2 ${dia} `.repeat(2)
+      d.conclusion ||= `Conclusión ${dia}`
     }
   }
 }

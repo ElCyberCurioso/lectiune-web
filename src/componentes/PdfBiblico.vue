@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Pestaña 6: PDF final → anexo de textos bíblicos enlazado, con informe
-import { computed, reactive, ref, shallowRef } from 'vue'
+import { computed, reactive, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { vaciarCache } from '../biblia/cliente.ts'
 import { TIPO_PDF, abrirFichero, descargar } from '../io/archivos.ts'
 import { sinExtension } from '../modelo/python.ts'
 import type { InformeAnexo } from '../pdf/anexo.ts'
@@ -10,7 +11,29 @@ import { resolver } from '../pdf/resolver.ts'
 
 const { t } = useI18n()
 
-const opciones = reactive({ subrayar: true, comentarios: true, soloParrafos: false })
+const CLAVE_OPCIONES = 'lectiune.pdf'
+
+function opcionesGuardadas() {
+  const defecto = { subrayar: true, comentarios: true, soloParrafos: false }
+  try {
+    return { ...defecto, ...JSON.parse(localStorage.getItem(CLAVE_OPCIONES) ?? '{}') }
+  } catch {
+    return defecto
+  }
+}
+
+const opciones = reactive(opcionesGuardadas())
+watch(opciones, (o) => localStorage.setItem(CLAVE_OPCIONES, JSON.stringify(o)))
+
+const cache = ref<'vaciada' | 'error' | null>(null)
+async function vaciar() {
+  try {
+    await vaciarCache()
+    cache.value = 'vaciada'
+  } catch {
+    cache.value = 'error'
+  }
+}
 const entrada = shallowRef<File | null>(null)
 const progreso = ref<{ fase: string; hechas: number; total: number } | null>(null)
 const salida = shallowRef<{ nombre: string; datos: Uint8Array; informe: InformeAnexo } | null>(null)
@@ -99,6 +122,11 @@ const listas = computed(() => {
     <p v-if="error" class="error" role="alert">
       {{ error.codigo ? t(`pdf.errores.${error.codigo}`) : t('pdf.error', { error: error.mensaje }) }}
     </p>
+
+    <div class="fila">
+      <button type="button" :disabled="progreso !== null" @click="vaciar">{{ t('pdf.vaciarCache') }}</button>
+      <span v-if="cache" role="status">{{ t(cache === 'vaciada' ? 'pdf.cacheVaciada' : 'pdf.cacheError') }}</span>
+    </div>
 
     <div v-if="salida" class="informe">
       <dl>

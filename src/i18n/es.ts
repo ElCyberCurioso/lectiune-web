@@ -159,6 +159,9 @@ export default {
     hecho: 'Documento final generado y descargado.',
   },
   pdf: {
+    vaciarCache: 'Vaciar caché bíblica',
+    cacheVaciada: 'Caché vaciada.',
+    cacheError: 'No se pudo vaciar la caché.',
     filtrarAyuda: 'Conserva solo las páginas con el encabezado de cada día (Sabat după-amiază … Vineri).',
     seleccionar: 'Seleccionar PDF…',
     filtrar: 'Filtrar PDF',
@@ -190,6 +193,7 @@ export default {
       guardando: 'Guardando',
     },
     errores: {
+      pdfNoValido: 'El archivo no es un PDF válido o está protegido con contraseña.',
       sinReferencias: 'No se encontró ninguna referencia bíblica.',
       sinLocalizar: 'No se pudo situar ninguna referencia sobre las páginas.',
     },

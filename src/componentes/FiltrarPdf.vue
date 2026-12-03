@@ -4,7 +4,7 @@ import { ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { TIPO_PDF, abrirFichero, descargar } from '../io/archivos.ts'
 import { sinExtension } from '../modelo/python.ts'
-import { ejecutarPdf } from '../pdf/cliente.ts'
+import { ErrorPdf, ejecutarPdf } from '../pdf/cliente.ts'
 
 const { t } = useI18n()
 
@@ -38,7 +38,8 @@ async function filtrar() {
     salida.value = { nombre, datos: r.datos, paginas: r.conservadas.length, total: r.total }
     descargar(r.datos, nombre, TIPO_PDF)
   } catch (e) {
-    mensaje.value = { clave: 'pdf.error', error: (e as Error).message }
+    const codigo = e instanceof ErrorPdf ? e.codigo : null
+    mensaje.value = codigo ? { clave: `pdf.errores.${codigo}` } : { clave: 'pdf.error', error: (e as Error).message }
   } finally {
     progreso.value = null
   }
