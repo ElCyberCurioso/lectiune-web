@@ -6,6 +6,7 @@ import { etiqueta, referenciasEnOrden, type Referencia } from '../pdf/referencia
 import { configDesdeEditor, bloquesEditor } from './disenador.ts'
 import { DIAS_ORDEN, OPCIONES_VIERNES, configPorDefecto, opcionViernes, tagsDia, type Bloque, type Dia, type DiaConfig } from './estructura.ts'
 import { aFormatoOracion } from './texto.ts'
+import { sinFormato } from './formato.ts'
 import type { Leccion } from './tipos.ts'
 import { ETIQUETA_ZILNIC } from './viernes.ts'
 
@@ -102,7 +103,7 @@ function agrupar(segmentos: Segmento[]): Segmento[] {
 
 /** Citas para los huecos: en las preguntas, también capítulos enteros; en la conclusión, solo versículos. */
 function citasDe(s: Segmento): Referencia[] {
-  const refs = referenciasEnOrden(s.texto)
+  const refs = referenciasEnOrden(sinFormato(s.texto))
   return s.tipo === 'pregunta' ? refs : s.tipo === 'conclusion' ? refs.filter((r) => r.rango) : []
 }
 

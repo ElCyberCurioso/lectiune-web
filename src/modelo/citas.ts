@@ -2,6 +2,7 @@
 import { nombreDeSlug, parsearReferenciaBiblica, slugDeNombre } from '../biblia/referencia.ts'
 import { clave, detectarEnTexto, etiqueta, type Referencia } from '../pdf/referencias.ts'
 import { contenidoLeccion } from './contenido.ts'
+import { sinFormato } from './formato.ts'
 import type { Dia } from './estructura.ts'
 import type { Leccion } from './tipos.ts'
 
@@ -17,7 +18,7 @@ export function citasDia(l: Leccion, dia: Dia): Cita[] {
   const bloque = contenidoLeccion(l).find((d) => d.dia === dia)
   for (const e of bloque?.elementos ?? []) {
     if (e.tipo === 'biblico') continue
-    for (const a of detectarEnTexto(l.campos_plan[e.tag] ?? '')) {
+    for (const a of detectarEnTexto(sinFormato(l.campos_plan[e.tag] ?? ''))) {
       const r = a.referencia
       if (!r.rango || vistos.has(clave(r))) continue
       vistos.add(clave(r))
@@ -58,7 +59,7 @@ export function capitulosProyecto(lecciones: Leccion[]): { slug: string; capitul
     const ref = parsearReferenciaBiblica(l.campos_plan.referencia ?? '')
     if (ref) anadir(ref.slug, Number(ref.capitulo))
     for (const valor of Object.values(l.campos_plan)) {
-      for (const a of detectarEnTexto(valor ?? '')) if (a.referencia.rango) anadir(a.referencia.slug, a.referencia.capitulo)
+      for (const a of detectarEnTexto(sinFormato(valor ?? ''))) if (a.referencia.rango) anadir(a.referencia.slug, a.referencia.capitulo)
     }
   }
   return [...mapa.values()]

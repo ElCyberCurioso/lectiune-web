@@ -12,6 +12,7 @@ import type { Dia } from '../modelo/estructura.ts'
 import type { LeccionGuia } from './guia.ts'
 import { limpiar, unirLineas, vocabulario, type Vocabulario } from '../modelo/guiones.ts'
 import type { BloquePdf, LineaPdf } from './pagina.ts'
+import { marcarFormato } from './formatoGuia.ts'
 
 export { limpiar, unirLineas } from '../modelo/guiones.ts'
 
@@ -151,9 +152,16 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
   const voc: Vocabulario = vocabulario(paginas.flatMap((pg) => pg.flatMap((b) => b.map((l) => l.t))))
   const unir = (lineas: string[]) => unirLineas(lineas, voc)
 
+  // Líneas del PDF de cada segmento y de cada pregunta diaria: al final dan su negrita y cursiva
+  const origen = new Map<Segmento, LineaPdf[]>()
+  const origenDiarias = new Map<LeccionPdf, LineaPdf[][]>()
+  let actuales: LineaPdf[] = []
+
   const anadir = (tipo: TipoSegmento, texto: string) => {
     if (!dia || !texto) return
-    dia.segmentos.push({ tipo, texto })
+    const s = { tipo, texto }
+    dia.segmentos.push(s)
+    origen.set(s, [...actuales])
     ultimoTabla = false
   }
 
@@ -166,6 +174,7 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
     for (const lineas of pagina.flatMap((b) => partir(b.filter((l) => l.tam >= 7 && limpiar(l.t)), margen))) {
       if (!lineas.length) continue
       const primera = lineas[0]
+      actuales = lineas
       const texto1 = limpiar(primera.t)
       const p = plano(texto1)
       // Número de página
@@ -224,12 +233,16 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
         // de la última (la letra cambia a mitad de palabra)
         if (diaId === 'Viernes' && leccion.zilnic) {
           const n = leccion.diarias.length
-          if (n) leccion.diarias[n - 1] = unir([leccion.diarias[n - 1], ...lineas.map((l) => l.t)])
+          if (n) {
+            leccion.diarias[n - 1] = unir([leccion.diarias[n - 1], ...lineas.map((l) => l.t)])
+            origenDiarias.get(leccion)?.[n - 1]?.push(...lineas)
+          }
         } else {
           // Sin sangría y tras un párrafo sin terminar: es su continuación (bloque partido)
           const previo = dia.segmentos.at(-1)
           if (previo?.tipo === 'texto' && !sangrada(primera, margen) && !RE_FIN_PARRAFO.test(previo.texto)) {
             previo.texto = unir([previo.texto, ...lineas.map((l) => l.t)])
+            origen.get(previo)?.push(...lineas)
           } else anadir('texto', unido)
         }
         continue
@@ -255,7 +268,10 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
       const sinNumero = numero ? unido.slice(numero[0].length).trim() : unido
       if (diaId === 'Viernes') {
         // Viernes: tras "ZILNIC" vienen las preguntas diarias; antes, texto
-        if (leccion.zilnic) leccion.diarias.push(sinNumero)
+        if (leccion.zilnic) {
+          leccion.diarias.push(sinNumero)
+          origenDiarias.set(leccion, [...(origenDiarias.get(leccion) ?? []), [...lineas]])
+        }
         else anadir('texto', unido)
         continue
       }
@@ -277,6 +293,15 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
       anadir(primera.negrita ? 'pregunta' : 'texto', unido)
     }
   }
+  // Negrita y cursiva de la guía, con las marcas de los campos
+  for (const l of lecciones) {
+    for (const d of Object.values(l.dias)) {
+      for (const s of d.segmentos) s.texto = marcarFormato(s.texto, origen.get(s) ?? [])
+    }
+    const lineasDiarias = origenDiarias.get(l) ?? []
+    l.diarias = l.diarias.map((p, i) => marcarFormato(p, lineasDiarias[i] ?? []))
+  }
+
   // La misma lección repetida: se queda la que tiene más días
   const porNumero = new Map<number, LeccionPdf>()
   for (const l of lecciones) {

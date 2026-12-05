@@ -73,6 +73,19 @@ export interface LineaPdf {
   cursiva: boolean
   x: number
   y: number
+  /**
+   * Formato de cada carácter de `t` (misma longitud): "0" normal, "1" negrita, "2" cursiva,
+   * "3" las dos. Seminegrita no cuenta como negrita (es la letra base de las preguntas).
+   */
+  estilos?: string
+}
+
+/** Negrita (sin contar seminegrita) y cursiva de una fuente, como dígito de `LineaPdf.estilos`. */
+export function estiloFuente(f: mupdf.Font): string {
+  const nombre = f.getName().replace(/^[A-Z]{6}\+/, '')
+  const negrita = (f.isBold() || /bold|black|heavy/i.test(nombre)) && !/semi|demi/i.test(nombre)
+  const cursiva = f.isItalic() || /ital|oblique|It$/i.test(nombre)
+  return String((negrita ? 1 : 0) + (cursiva ? 2 : 0))
 }
 
 export type BloquePdf = LineaPdf[]
@@ -85,19 +98,19 @@ export function leerBloques(page: mupdf.Page): BloquePdf[] {
   const bloques: BloquePdf[] = []
   const vistos = new Set<string>()
   let linea: LineaPdf | null = null
-  let letras: { c: string; repetida: boolean }[] = []
+  let letras: { c: string; repetida: boolean; e: string }[] = []
   page.toStructuredText('preserve-whitespace').walk({
     beginTextBlock() {
       bloques.push([])
     },
     beginLine(bbox) {
-      linea = { t: '', fuente: '', tam: 0, negrita: false, cursiva: false, x: bbox[0], y: bbox[1] }
+      linea = { t: '', fuente: '', tam: 0, negrita: false, cursiva: false, x: bbox[0], y: bbox[1], estilos: '' }
       letras = []
     },
     onChar(c, origen, fuente, tam) {
       if (!linea) return
       const clave = `${c}|${Math.round(origen[0] * 2)}|${Math.round(origen[1] * 2)}`
-      letras.push({ c, repetida: vistos.has(clave) })
+      letras.push({ c, repetida: vistos.has(clave), e: estiloFuente(fuente) })
       vistos.add(clave)
       if (!linea.fuente && !ESPACIO.test(c)) {
         linea.fuente = fuente.getName().replace(/^[A-Z]{6}\+/, '')
@@ -117,6 +130,7 @@ export function leerBloques(page: mupdf.Page): BloquePdf[] {
         if (j - i >= 3) i = j
         else {
           linea.t += letras[i].c
+          linea.estilos += letras[i].e.repeat(letras[i].c.length)
           i++
         }
       }
