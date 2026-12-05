@@ -661,7 +661,7 @@ async function generar() {
 }
 .rejilla {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 13rem;
+  grid-template-columns: minmax(0, 1fr) clamp(13rem, 18cqi, 17rem);
   gap: 1.25rem;
   align-items: start;
 }

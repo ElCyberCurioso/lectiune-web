@@ -476,9 +476,6 @@ kbd {
 .plegada .ajustes .fila {
   flex-direction: column;
 }
-.plegada .principal-app {
-  max-width: none;
-}
 .archivo-mini {
   display: flex;
   flex-direction: column;
@@ -516,10 +513,11 @@ kbd {
   padding: 0.75rem 0.3rem 0;
   border-top: 1px solid var(--borde);
 }
+/* Todo el ancho de la ventana; el margen crece con la pantalla */
 .principal-app {
   width: 100%;
-  max-width: 76rem;
-  padding: 1.75rem 2rem 3rem;
+  min-width: 0;
+  padding: 1.75rem clamp(1rem, 2.5vw, 3rem) 3rem;
 }
 .cabecera-paso {
   display: flex;
@@ -551,6 +549,13 @@ h1 {
 }
 .cabecera-paso p {
   margin-top: 0.2rem;
+}
+
+/* Pantallas medianas: barra lateral más estrecha */
+@media (max-width: 1200px) {
+  .app {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 900px) {
