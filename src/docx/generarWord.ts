@@ -24,8 +24,8 @@ export interface PlantillasPaso2 {
   repetida: DatosDocx | null
 }
 
-/** Tags que el paso 4 rellena (no son olvidos aunque sigan en el documento del paso 2). */
-export const RE_TAG_PENDIENTE_PASO4 = /^<(contenido(Sabado|Domingo|Lunes|Martes|Miercoles|Jueves|Viernes)Leccion\d+|preguntaDiaria\d+Leccion\d+|_?ref_[A-Za-z][A-Za-z0-9_]*)>$/
+/** Tags que el paso 4 rellena o quita (no son olvidos aunque sigan en el documento del paso 2). */
+export const RE_TAG_PENDIENTE_PASO4 = /^<(suplimentar|contenido(Sabado|Domingo|Lunes|Martes|Miercoles|Jueves|Viernes)Leccion\d+|preguntaDiaria\d+Leccion\d+|_?ref_[A-Za-z][A-Za-z0-9_]*)>$/
 
 /** `_legacy_val`: valor de un tag nuevo a partir de los campos fijos antiguos. */
 function valorLegado(tag: string, l: Leccion): string {

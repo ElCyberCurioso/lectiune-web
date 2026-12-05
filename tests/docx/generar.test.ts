@@ -3,7 +3,8 @@
 // - real (solo en local, carpeta referencia/ ignorada por git): referencia/word/2027T1_9_paso2*.docx
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { generarFinal } from '../../src/docx/generarFinal.ts'
+import { abrirDocumento } from '../../src/docx/documento.ts'
+import { generarFinal, rellenarCamposViernes } from '../../src/docx/generarFinal.ts'
 import { generarDocumento } from '../../src/docx/generarWord.ts'
 import { abrirProyecto } from '../../src/modelo/proyecto.ts'
 import type { Proyecto } from '../../src/modelo/tipos.ts'
@@ -15,6 +16,17 @@ const plantillas = () => ({
   inicial: leer(`${PLANTILLAS}/plantillaLectiune.docx`),
   repetida: leer(`${PLANTILLAS}/plantillaStudiu.docx`),
 })
+
+/**
+ * Documento final de Python como lo deja la web: el escritorio no conoce los campos opcionales del
+ * viernes ("Suplimentar: <suplimentar>", "<studiul zilnic>") y deja sus marcadores; la web quita
+ * esos párrafos cuando no están activados (en estos proyectos, nunca).
+ */
+async function finalPython(datos: Uint8Array): Promise<Uint8Array> {
+  const doc = await abrirDocumento(datos)
+  rellenarCamposViernes(doc, [])
+  return doc.paquete.generar()
+}
 
 async function comparar(web: Uint8Array, python: Uint8Array) {
   const a = (await docxCanonico(web)).partes
@@ -58,18 +70,18 @@ for (const caso of casos) {
     it('paso 4 (sin plantilla de estilos) sobre el paso 2 de Python', async () => {
       const r = await generarFinal(python(''), `${caso.prefijo}_paso2.docx`, proyecto(), null)
       expect(r.nombre).toBe(`${caso.prefijo}_paso2_Final.docx`)
-      await comparar(r.datos, python('_Final'))
+      await comparar(r.datos, await finalPython(python('_Final')))
     })
 
     it('paso 4 (con plantilla de estilos) sobre el paso 2 de Python', async () => {
       const r = await generarFinal(python(''), `${caso.prefijo}_paso2.docx`, proyecto(), estilos)
-      await comparar(r.datos, python('_Final_estilos'))
+      await comparar(r.datos, await finalPython(python('_Final_estilos')))
     })
 
     it('pasos 2 + 4 completos en la web', async () => {
       const paso2 = await generarDocumento(proyecto(), plantillas())
       const r = await generarFinal(paso2.datos, paso2.nombre, proyecto(), estilos)
-      await comparar(r.datos, python('_Final_estilos'))
+      await comparar(r.datos, await finalPython(python('_Final_estilos')))
     })
   })
 }

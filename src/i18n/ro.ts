@@ -137,6 +137,8 @@ export default {
     tiene_titulo: 'Titlu',
     tiene_versiculo: 'Verset de memorat',
     tiene_referencia: 'Referință biblică',
+    tiene_suplimentar: 'Suplimentar',
+    tiene_studiul_zilnic: 'Studiul zilnic',
     preguntasDiarias: 'Întrebări zilnice la final',
     sinBloques: 'Fără blocuri: adăugați conținut cu aceste butoane.',
     textosTras: 'Texte biblice după el',
@@ -225,12 +227,8 @@ export default {
     generar: 'Generare Document Final',
     hecho: 'Document final generat și descărcat.',
     viernes: {
-      suplimentarAutor: 'Suplimentar (autor, carte și capitol)',
-      textoSuplimentar: 'Text suplimentar',
-      suplimentar: 'Suplimentar adițional',
+      suplimentar: 'Suplimentar (autor, carte și capitol)',
       studiulZilnic: 'Studiul zilnic',
-      anadir: 'Adaugă {campo}',
-      quitar: 'Elimină',
     },
   },
   pdf: {

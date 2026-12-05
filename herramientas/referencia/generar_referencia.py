@@ -37,6 +37,8 @@ REPO = Path(__file__).resolve().parents[2]
 ORIGINAL = Path(os.environ.get("LECTIUNE_ORIGINAL", REPO.parent / "lectiuneAudioGhid")).resolve()
 SALIDA = REPO / "referencia"
 FIXTURES = REPO / "tests" / "fixtures" / "referencia"
+# Plantillas de la web: las salidas de Python se comparan con las de la web generadas con ellas
+PLANTILLAS = REPO / "public" / "plantillas"
 
 EDICION = ORIGINAL / "ediciones" / "2027" / "trim01"
 PROYECTO_BASE = EDICION / "2027T1_9.json"
@@ -551,9 +553,9 @@ def paso_sinteticos() -> None:
     escribir_json(sint, proyecto_sintetico())
     a = abrir(sint)
     guardar(a, FIXTURES / "proyecto_sintetico.resave.json")
-    a.plantilla_inicial_path.set(str(ORIGINAL / "plantillaLectiune.docx"))
-    a.plantilla_repetida_path.set(str(ORIGINAL / "plantillaStudiu.docx"))
-    salidas = generar_word(a, "sintetico", FIXTURES, ORIGINAL / "plantillaEstilos.docx")
+    a.plantilla_inicial_path.set(str(PLANTILLAS / "plantillaLectiune.docx"))
+    a.plantilla_repetida_path.set(str(PLANTILLAS / "plantillaStudiu.docx"))
+    salidas = generar_word(a, "sintetico", FIXTURES, PLANTILLAS / "plantillaEstilos.docx")
     print(f"    Word: {salidas}")
 
 
@@ -733,7 +735,8 @@ def parrafos_en_word(valor: str) -> str:
 
 
 def proyecto_con_parrafos(ruta: Path, carpeta: Path) -> Path:
-    """Copia del proyecto con los párrafos de los campos como los escribe la web."""
+    """Copia del proyecto con los párrafos de los campos como los escribe la web y con las
+    plantillas de la web."""
     with open(ruta, encoding="utf-8") as f:
         datos = json.load(f)
     for leccion in datos.get("lecciones", []):
@@ -741,6 +744,8 @@ def proyecto_con_parrafos(ruta: Path, carpeta: Path) -> Path:
         for tag, valor in campos.items():
             if isinstance(valor, str) and not tag.startswith(_CAMPOS_SIN_PARRAFOS):
                 campos[tag] = parrafos_en_word(valor)
+    datos["plantilla_inicial"] = str(PLANTILLAS / "plantillaLectiune.docx")
+    datos["plantilla_repetida"] = str(PLANTILLAS / "plantillaStudiu.docx")
     copia = carpeta / ruta.name
     with open(copia, "w", encoding="utf-8") as f:
         json.dump(datos, f, ensure_ascii=False, indent=2)
@@ -752,7 +757,7 @@ def paso_word() -> None:
     temporal = Path(tempfile.mkdtemp(prefix="lectiune_ref_"))
     try:
         a = abrir(proyecto_con_parrafos(PROYECTO_BASE, temporal))
-        salidas = generar_word(a, "2027T1_9", SALIDA / "word", ORIGINAL / "plantillaEstilos.docx")
+        salidas = generar_word(a, "2027T1_9", SALIDA / "word", PLANTILLAS / "plantillaEstilos.docx")
     finally:
         shutil.rmtree(temporal, ignore_errors=True)
     print(f"    {salidas}")

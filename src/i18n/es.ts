@@ -137,6 +137,8 @@ export default {
     tiene_titulo: 'Título',
     tiene_versiculo: 'Versículo de memoria',
     tiene_referencia: 'Referencia bíblica',
+    tiene_suplimentar: 'Suplimentar',
+    tiene_studiul_zilnic: 'Studiul zilnic',
     preguntasDiarias: 'Preguntas diarias al final',
     sinBloques: 'Sin bloques: añada contenido con estos botones.',
     textosTras: 'Textos bíblicos tras él',
@@ -225,12 +227,8 @@ export default {
     generar: 'Generar Documento Final',
     hecho: 'Documento final generado y descargado.',
     viernes: {
-      suplimentarAutor: 'Suplimentar (autor, libro y capítulo)',
-      textoSuplimentar: 'Texto suplementario',
-      suplimentar: 'Suplimentar adicional',
+      suplimentar: 'Suplimentar (autor, libro y capítulo)',
       studiulZilnic: 'Estudio diario',
-      anadir: 'Añadir {campo}',
-      quitar: 'Quitar',
     },
   },
   pdf: {

@@ -43,7 +43,18 @@ export interface DiaConfig {
   /** Orden explícito; si no está vacío, manda sobre todo lo demás. */
   tag_order: string[]
   bloques: Bloque[]
+  /**
+   * Solo web (el escritorio no las conoce y las ignora): campos opcionales del viernes que
+   * rellenan los marcadores sueltos "<suplimentar>" y "<studiul zilnic>" de la plantilla.
+   * Solo se guardan si están activadas.
+   */
+  tiene_suplimentar?: boolean
+  tiene_studiul_zilnic?: boolean
 }
+
+/** Opciones del viernes que solo existen en la web. */
+export const OPCIONES_VIERNES = ['tiene_suplimentar', 'tiene_studiul_zilnic'] as const
+export type OpcionViernes = (typeof OPCIONES_VIERNES)[number]
 
 const VALORES_DATACLASS: DiaConfig = {
   tiene_titulo: true,
@@ -60,7 +71,7 @@ const CLAVES_DIA_CONFIG = Object.keys(VALORES_DATACLASS) as (keyof DiaConfig)[]
 
 /** Copia con las claves en el orden de `to_dict` (listas y bloques copiados). */
 export function copiarDiaConfig(cfg: DiaConfig): DiaConfig {
-  return {
+  const copia: DiaConfig = {
     tiene_titulo: cfg.tiene_titulo,
     tiene_versiculo: cfg.tiene_versiculo,
     tiene_referencia: cfg.tiene_referencia,
@@ -70,6 +81,8 @@ export function copiarDiaConfig(cfg: DiaConfig): DiaConfig {
     tag_order: [...cfg.tag_order],
     bloques: cfg.bloques.map((b) => ({ ...b })),
   }
+  for (const o of OPCIONES_VIERNES) if (cfg[o] === true) copia[o] = true
+  return copia
 }
 
 /** `DiaConfig.from_dict`: solo las claves conocidas; `tag_order` que no sea lista → []. */
@@ -81,6 +94,7 @@ export function diaConfigDesdeDict(d: unknown): DiaConfig {
   }
   if (!Array.isArray(cfg.tag_order)) cfg.tag_order = []
   if (!Array.isArray(cfg.bloques)) cfg.bloques = []
+  for (const o of OPCIONES_VIERNES) if (origen[o] === true) cfg[o] = true
   return copiarDiaConfig(cfg as unknown as DiaConfig)
 }
 

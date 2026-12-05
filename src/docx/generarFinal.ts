@@ -4,7 +4,7 @@
 import { DIAS_ORDEN, tagsDia } from '../modelo/estructura.ts'
 import { sinExtension, stripPython } from '../modelo/python.ts'
 import type { Leccion, Proyecto } from '../modelo/tipos.ts'
-import { CAMPOS_VIERNES } from '../modelo/viernes.ts'
+import { CAMPOS_VIERNES, camposViernesActivos } from '../modelo/viernes.ts'
 import type { Element } from '@xmldom/xmldom'
 import { abrirDocumento, type DocumentoWord } from './documento.ts'
 import type { AvisoDocx } from './errores.ts'
@@ -67,36 +67,30 @@ export function paresDia(l: Leccion, campos: Record<string, string>, dia: (typeo
 }
 
 /**
- * Campos sueltos del viernes ("<studiul zilnic>"…): la plantilla de estudio se repite una vez por
- * lección, así que la aparición k-ésima de cada marcador es la de la lección k. Sin texto, el
- * marcador se queda (como en el escritorio).
+ * Campos opcionales del viernes ("Suplimentar: <suplimentar>", "<studiul zilnic>"): la plantilla
+ * de estudio se repite una vez por lección, así que la aparición k-ésima de cada marcador es la de
+ * la lección k. Activado en la estructura y con texto, se rellena; si no, su párrafo entero
+ * (etiqueta incluida) se quita.
  */
 export function rellenarCamposViernes(doc: DocumentoWord, lecciones: Leccion[]): AvisoDocx[] {
   const avisos: AvisoDocx[] = []
   const parrafos = parrafosParaSustituir(doc.body)
-  for (const { campo, marcador, opcional } of CAMPOS_VIERNES) {
-    const conMarcador = parrafos.filter((par) => textoParrafo(par).includes(marcador))
+  for (const c of CAMPOS_VIERNES) {
+    const conMarcador = parrafos.filter((par) => textoParrafo(par).includes(c.marcador))
+    const usados = new Set<Element>()
     lecciones.forEach((l, i) => {
-      const valor = (l.campos_plan[campo] ?? '').replace(/\r\n?/g, '\n').replace(/\s*\n\s*/g, '\n').trim()
+      if (!camposViernesActivos(l.dia_configs.Viernes).includes(c)) return
+      const valor = (l.campos_plan[c.campo] ?? '').replace(/\r\n?/g, '\n').replace(/\s*\n\s*/g, '\n').trim()
+      if (!valor) return
       const par = conMarcador[i]
-      if (!valor) {
-        // Opcional sin texto: fuera el marcador y, si no queda nada más, el párrafo
-        if (par && opcional) {
-          sustituirTagsParrafo(par, { [marcador]: '' })
-          if (!textoParrafo(par).trim()) quitar(par)
-        }
+      if (!par) {
+        avisos.push({ codigo: 'campoViernesSinMarcador', params: { tag: c.marcador, leccion: String(i + 1) } })
         return
       }
-      if (par) sustituirTagsParrafo(par, { [marcador]: valor })
-      else avisos.push({ codigo: 'campoViernesSinMarcador', params: { tag: marcador, leccion: String(i + 1) } })
+      sustituirTagsParrafo(par, { [c.marcador]: valor })
+      usados.add(par)
     })
-    // Lecciones de más en el documento (o la plantilla sin proyecto): el opcional no se queda
-    if (opcional) {
-      for (const par of conMarcador.slice(lecciones.length)) {
-        sustituirTagsParrafo(par, { [marcador]: '' })
-        if (!textoParrafo(par).trim()) quitar(par)
-      }
-    }
+    for (const par of conMarcador) if (!usados.has(par)) quitar(par)
   }
   return avisos
 }

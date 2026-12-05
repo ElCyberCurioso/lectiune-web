@@ -4,7 +4,7 @@ import { nombreDeSlug } from '../biblia/referencia.ts'
 import type { LeccionPdf, Segmento } from '../pdf/importar.ts'
 import { etiqueta, referenciasEnOrden, type Referencia } from '../pdf/referencias.ts'
 import { configDesdeEditor, bloquesEditor } from './disenador.ts'
-import { DIAS_ORDEN, configPorDefecto, tagsDia, type Bloque, type Dia, type DiaConfig } from './estructura.ts'
+import { DIAS_ORDEN, OPCIONES_VIERNES, configPorDefecto, tagsDia, type Bloque, type Dia, type DiaConfig } from './estructura.ts'
 import { aFormatoOracion } from './texto.ts'
 import type { Leccion } from './tipos.ts'
 import { ETIQUETA_ZILNIC } from './viernes.ts'
@@ -108,6 +108,7 @@ function citasDe(s: Segmento): Referencia[] {
 
 const mismaEstructura = (a: DiaConfig, b: DiaConfig, dia: Dia) =>
   JSON.stringify(tagsDia(a, dia)) === JSON.stringify(tagsDia(b, dia)) &&
+  OPCIONES_VIERNES.every((o) => (a[o] === true) === (b[o] === true)) &&
   JSON.stringify(bloquesEditor(a, dia).map((x) => [x.tipo, x.num_textos])) ===
     JSON.stringify(bloquesEditor(b, dia).map((x) => [x.tipo, x.num_textos]))
 
@@ -144,14 +145,19 @@ function planDia(l: Leccion, guia: LeccionPdf, dia: Dia): PlanDia | null {
     const parrafos = d.segmentos.map((s) => s.texto).join('\n')
     config = configDesdeEditor(
       'Viernes',
-      { tiene_titulo: true, tiene_versiculo: false, tiene_referencia: false, num_preguntas: diarias.length || Number(actual.num_preguntas) || 0 },
+      {
+        tiene_titulo: true, tiene_versiculo: false, tiene_referencia: false,
+        num_preguntas: diarias.length || Number(actual.num_preguntas) || 0,
+        // "SUPLIMENTAR: …" y "ZILNIC: …" de la guía activan sus campos opcionales
+        tiene_suplimentar: Boolean(guia.suplimentar) || actual.tiene_suplimentar === true,
+        tiene_studiul_zilnic: Boolean(guia.zilnic) || actual.tiene_studiul_zilnic === true,
+      },
       parrafos ? [{ tipo: 'texto', num_textos: 0 }] : [],
     )
     campos.push(campo('tituloViernes', 'titulo', TITULO_VIERNES))
     if (parrafos) campos.push(campo('textoViernes1', 'texto', parrafos))
     diarias.forEach((p, i) => campos.push(campo(`preguntaDiaria${i + 1}`, 'pregunta', p)))
-    // "SUPLIMENTAR: …" y "ZILNIC: …" de la guía, para los marcadores sueltos de la plantilla
-    if (guia.suplimentar) campos.push(campo('suplimentarAutor', 'texto', guia.suplimentar))
+    if (guia.suplimentar) campos.push(campo('suplimentar', 'texto', guia.suplimentar))
     if (guia.zilnic) campos.push(campo('studiulZilnic', 'texto', ETIQUETA_ZILNIC + guia.zilnic))
   } else {
     const grupos = agrupar(d.segmentos)

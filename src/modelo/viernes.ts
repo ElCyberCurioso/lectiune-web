@@ -1,28 +1,26 @@
-// Campos fijos del viernes que la plantilla de estudio lleva sueltos, sin el formato de los tags
-// del proyecto: "Suplimentar: <autor, carte și capitol>", "<text suplimentar>", "<studiul zilnic>"
-// y, opcional, "<suplimentar>". Se guardan en `campos_plan` con un nombre propio y los rellena el
-// paso 4, uno por lección.
+// Campos opcionales del viernes: rellenan los marcadores sueltos de la plantilla de estudio
+// ("Suplimentar: <suplimentar>" y "<studiul zilnic>"). Se activan en la estructura del día
+// (como el título o las preguntas diarias); el texto va en `campos_plan` con un nombre propio y
+// lo coloca el paso 4, uno por lección. Si no se activan (o quedan vacíos), su párrafo se quita.
+import type { DiaConfig, OpcionViernes } from './estructura.ts'
 
 export interface CampoViernes {
   /** Clave en `campos_plan` */
-  campo: 'suplimentarAutor' | 'textoSuplimentar' | 'studiulZilnic' | 'suplimentar'
+  campo: 'suplimentar' | 'studiulZilnic'
   /** Marcador tal como está en la plantilla */
   marcador: string
-  /** Varias líneas (párrafos) */
-  largo: boolean
-  /**
-   * No se muestra hasta que se añade, y vacío se quita del documento. Los demás, vacíos, dejan
-   * el marcador como el escritorio.
-   */
-  opcional: boolean
+  /** Opción de la estructura del viernes que lo activa */
+  opcion: OpcionViernes
 }
 
 export const CAMPOS_VIERNES: readonly CampoViernes[] = [
-  { campo: 'suplimentarAutor', marcador: '<autor, carte și capitol>', largo: false, opcional: false },
-  { campo: 'textoSuplimentar', marcador: '<text suplimentar>', largo: true, opcional: false },
-  { campo: 'suplimentar', marcador: '<suplimentar>', largo: true, opcional: true },
-  { campo: 'studiulZilnic', marcador: '<studiul zilnic>', largo: false, opcional: false },
+  { campo: 'suplimentar', marcador: '<suplimentar>', opcion: 'tiene_suplimentar' },
+  { campo: 'studiulZilnic', marcador: '<studiul zilnic>', opcion: 'tiene_studiul_zilnic' },
 ]
 
 /** "ZILNIC:" delante del estudio diario, como en la guía. */
 export const ETIQUETA_ZILNIC = 'ZILNIC: '
+
+/** Campos del viernes activados en su estructura. */
+export const camposViernesActivos = (cfg: DiaConfig | undefined): CampoViernes[] =>
+  CAMPOS_VIERNES.filter((c) => cfg?.[c.opcion] === true)

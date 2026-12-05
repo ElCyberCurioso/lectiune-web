@@ -27,7 +27,11 @@ const escrito = (tag: string) =>
 const diaConContenido = computed(() => tagsDia(cfg.value, props.dia).some(escrito))
 
 const casillas = computed<(keyof Omit<Fijas, 'num_preguntas'>)[]>(() =>
-  props.dia === 'Sabado' ? ['tiene_titulo', 'tiene_versiculo', 'tiene_referencia'] : ['tiene_titulo'],
+  props.dia === 'Sabado'
+    ? ['tiene_titulo', 'tiene_versiculo', 'tiene_referencia']
+    : props.dia === 'Viernes'
+      ? ['tiene_titulo', 'tiene_suplimentar', 'tiene_studiul_zilnic']
+      : ['tiene_titulo'],
 )
 
 /** Una vez aceptado el aviso de estructura antigua, no se repite mientras se edita el día. */

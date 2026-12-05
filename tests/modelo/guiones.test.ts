@@ -7,6 +7,8 @@ import { abrirProyecto } from '../../src/modelo/proyecto.ts'
 import { generarFinal, parrafosEnWord } from '../../src/docx/generarFinal.ts'
 import { guionDeCorte, parrafosDeLineas, textoPegado, unirLineas, vocabulario } from '../../src/modelo/guiones.ts'
 import { parrafosDeTexto } from '../../src/modelo/reparto.ts'
+import { configDesdeEditor, fijasDe } from '../../src/modelo/disenador.ts'
+import { configPorDefecto, diaConfigDesdeDict } from '../../src/modelo/estructura.ts'
 
 describe('guiones de corte', () => {
   it('el resto del texto decide los dudosos (pronombres que también son finales de palabra)', () => {
@@ -82,25 +84,36 @@ describe('campos sueltos del viernes y justificado', () => {
     return { texto, settings, avisos: r.avisos }
   }
 
-  it('cada lección rellena su aparición de los marcadores', async () => {
+  it('activados en la estructura, cada lección rellena su aparición de los marcadores', async () => {
     const p = proyecto()
+    for (const l of p.lecciones) l.dia_configs.Viernes = { ...l.dia_configs.Viernes, tiene_studiul_zilnic: true }
     p.lecciones[0].campos_plan.studiulZilnic = 'ZILNIC: Psalmii 1'
     p.lecciones[1].campos_plan.studiulZilnic = 'ZILNIC: Psalmii 2'
-    p.lecciones[1].campos_plan.suplimentarAutor = 'Ellen G. White, cap. 3'
+    p.lecciones[1].campos_plan.suplimentar = 'Ellen G. White, cap. 3'
     const { texto, avisos } = await generar(p)
     expect(texto.indexOf('ZILNIC: Psalmii 1')).toBeLessThan(texto.indexOf('ZILNIC: Psalmii 2'))
-    expect(texto).not.toContain('&lt;studiul zilnic&gt;')
-    expect(texto).toContain('Ellen G. White, cap. 3')
-    // La lección 1 no tiene autor: su marcador se queda, como en el escritorio
-    expect(texto).toContain('&lt;autor, carte și capitol&gt;')
-    expect(avisos.filter((a) => a.codigo === 'campoViernesSinMarcador')).toEqual([])
+    // "Suplimentar" no está activado: su párrafo (con la etiqueta) se quita aunque haya texto
+    expect(texto).not.toContain('Ellen G. White')
+    expect(texto).not.toContain('Suplimentar:')
+    expect(texto).not.toMatch(/&lt;(suplimentar|studiul zilnic)&gt;/)
+    expect(avisos.filter((x) => x.codigo === 'campoViernesSinMarcador')).toEqual([])
   })
 
-  it('el opcional sin marcador en la plantilla avisa', async () => {
+  it('activado: "Suplimentar: <suplimentar>" se rellena; vacío, se quita', async () => {
     const p = proyecto()
-    p.lecciones[0].campos_plan.suplimentar = 'Ceva în plus'
-    const { avisos } = await generar(p)
-    expect(avisos).toContainEqual({ codigo: 'campoViernesSinMarcador', params: { tag: '<suplimentar>', leccion: '1' } })
+    for (const l of p.lecciones) l.dia_configs.Viernes = { ...l.dia_configs.Viernes, tiene_suplimentar: true }
+    p.lecciones[1].campos_plan.suplimentar = 'Ellen G. White, cap. 3'
+    const { texto } = await generar(p)
+    expect(texto.match(/Suplimentar:/g)).toHaveLength(1)
+    expect(texto).toMatch(/Suplimentar:\s+Ellen G\. White, cap\. 3/)
+  })
+
+  it('la estructura guarda las opciones solo si están activadas', () => {
+    const cfg = configDesdeEditor('Viernes', { ...fijasDe(configPorDefecto('Viernes')), tiene_suplimentar: true }, [])
+    expect(cfg.tiene_suplimentar).toBe(true)
+    expect('tiene_studiul_zilnic' in cfg).toBe(false)
+    expect(diaConfigDesdeDict(JSON.parse(JSON.stringify(cfg))).tiene_suplimentar).toBe(true)
+    expect('tiene_suplimentar' in configPorDefecto('Viernes')).toBe(false)
   })
 
   it('con párrafos dentro de un campo, Word no estira la línea anterior al salto', async () => {

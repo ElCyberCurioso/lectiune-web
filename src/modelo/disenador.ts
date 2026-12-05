@@ -36,6 +36,9 @@ export interface Fijas {
   tiene_referencia: boolean
   /** Solo viernes: preguntas diarias al final */
   num_preguntas: number
+  /** Solo viernes: "Suplimentar: <suplimentar>" y "<studiul zilnic>" (opcionales) */
+  tiene_suplimentar?: boolean
+  tiene_studiul_zilnic?: boolean
 }
 
 /** Configuración que se guarda al editar un día (`_current_cfg`): sin `tag_order`. */
@@ -53,6 +56,8 @@ export function configDesdeEditor(dia: Dia, fijas: Fijas, bloques: Bloque[]): Di
       num_parrafos: sinBloques ? 0 : 2,
       num_preguntas: acotar(fijas.num_preguntas, 0, MAX_PREGUNTAS_DIARIAS),
       tiene_conclusion: !sinBloques,
+      tiene_suplimentar: fijas.tiene_suplimentar === true,
+      tiene_studiul_zilnic: fijas.tiene_studiul_zilnic === true,
     })
   }
   const sabado = dia === 'Sabado'
@@ -100,6 +105,8 @@ export function fijasDe(cfg: DiaConfig): Fijas {
     tiene_versiculo: Boolean(cfg.tiene_versiculo),
     tiene_referencia: Boolean(cfg.tiene_referencia),
     num_preguntas: Number(cfg.num_preguntas) || 0,
+    tiene_suplimentar: cfg.tiene_suplimentar === true,
+    tiene_studiul_zilnic: cfg.tiene_studiul_zilnic === true,
   }
 }
 
