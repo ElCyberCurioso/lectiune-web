@@ -46,7 +46,7 @@ export interface DiaConfig {
   /**
    * Solo web (el escritorio no las conoce y las ignora): campos opcionales del viernes que
    * rellenan los marcadores sueltos "<suplimentar>" y "<studiul zilnic>" de la plantilla.
-   * Solo se guardan si están activadas.
+   * Solo se guardan si no tienen su valor por defecto (`opcionViernes`).
    */
   tiene_suplimentar?: boolean
   tiene_studiul_zilnic?: boolean
@@ -55,6 +55,13 @@ export interface DiaConfig {
 /** Opciones del viernes que solo existen en la web. */
 export const OPCIONES_VIERNES = ['tiene_suplimentar', 'tiene_studiul_zilnic'] as const
 export type OpcionViernes = (typeof OPCIONES_VIERNES)[number]
+
+/** "Studiul zilnic" va todas las semanas: activado salvo que se quite; "Suplimentar", al revés. */
+const OPCIONES_VIERNES_DEFECTO: Record<OpcionViernes, boolean> = { tiene_suplimentar: false, tiene_studiul_zilnic: true }
+
+/** Valor de una opción del viernes (sin guardar, la de por defecto). */
+export const opcionViernes = (cfg: Partial<DiaConfig> | undefined, o: OpcionViernes): boolean =>
+  typeof cfg?.[o] === 'boolean' ? cfg[o] : OPCIONES_VIERNES_DEFECTO[o]
 
 const VALORES_DATACLASS: DiaConfig = {
   tiene_titulo: true,
@@ -81,7 +88,7 @@ export function copiarDiaConfig(cfg: DiaConfig): DiaConfig {
     tag_order: [...cfg.tag_order],
     bloques: cfg.bloques.map((b) => ({ ...b })),
   }
-  for (const o of OPCIONES_VIERNES) if (cfg[o] === true) copia[o] = true
+  for (const o of OPCIONES_VIERNES) if (typeof cfg[o] === 'boolean' && cfg[o] !== OPCIONES_VIERNES_DEFECTO[o]) copia[o] = cfg[o]
   return copia
 }
 
@@ -94,7 +101,7 @@ export function diaConfigDesdeDict(d: unknown): DiaConfig {
   }
   if (!Array.isArray(cfg.tag_order)) cfg.tag_order = []
   if (!Array.isArray(cfg.bloques)) cfg.bloques = []
-  for (const o of OPCIONES_VIERNES) if (origen[o] === true) cfg[o] = true
+  for (const o of OPCIONES_VIERNES) if (typeof origen[o] === 'boolean') cfg[o] = origen[o]
   return copiarDiaConfig(cfg as unknown as DiaConfig)
 }
 

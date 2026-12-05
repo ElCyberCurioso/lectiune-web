@@ -28,6 +28,21 @@ async function finalPython(datos: Uint8Array): Promise<Uint8Array> {
   return doc.paquete.generar()
 }
 
+/**
+ * Campos de varios párrafos en una sola línea: la web pone cada párrafo en su propio párrafo de
+ * Word y el escritorio no sabe hacerlo (sus referencias se generan igual: `una_linea` en
+ * herramientas/referencia/generar_referencia.py).
+ */
+const SIN_PARRAFOS = ['titulo', 'preguntaDiaria', 'versiculoLeccion', 'referencia']
+function unaLinea(p: Proyecto): Proyecto {
+  for (const l of p.lecciones) {
+    for (const [tag, valor] of Object.entries(l.campos_plan)) {
+      if (!SIN_PARRAFOS.some((s) => tag.startsWith(s))) l.campos_plan[tag] = valor.replace(/\r\n?/g, '\n').replace(/\s*\n\s*/g, ' ')
+    }
+  }
+  return p
+}
+
 async function comparar(web: Uint8Array, python: Uint8Array) {
   const a = (await docxCanonico(web)).partes
   // La web activa "no expandir líneas que acaban en salto de línea" cuando hay párrafos dentro
@@ -58,7 +73,7 @@ const casos: { nombre: string; proyecto: string; carpeta: string; prefijo: strin
 for (const caso of casos) {
   const hay = existsSync(caso.proyecto) && existsSync(`${caso.carpeta}/${caso.prefijo}_paso2.docx`)
   describe.skipIf(!hay)(`Word ${caso.nombre}`, { timeout: 60_000 }, () => {
-    const proyecto = (): Proyecto => abrirProyecto(readFileSync(caso.proyecto, 'utf8'), '2026-12-02')
+    const proyecto = (): Proyecto => unaLinea(abrirProyecto(readFileSync(caso.proyecto, 'utf8'), '2026-12-02'))
     const python = (sufijo: string) => leer(`${caso.carpeta}/${caso.prefijo}_paso2${sufijo}.docx`)
     const estilos = leer(`${PLANTILLAS}/plantillaEstilos.docx`)
 

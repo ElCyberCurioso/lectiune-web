@@ -5,7 +5,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   MAX_PREGUNTAS_DIARIAS, MAX_TEXTOS, acotar, bloquesEditor, contenidoPerdido, editarDia, minimoTextos, operaciones,
-  reubicable, tagsDeBloques, tiposPermitidos, type CambioDia, type Fijas,
+  fijasDe, reubicable, tagsDeBloques, tiposPermitidos, type CambioDia, type Fijas,
 } from '../modelo/disenador.ts'
 import { configPorDefecto, tagsDia, type Dia } from '../modelo/estructura.ts'
 import type { Leccion } from '../modelo/tipos.ts'
@@ -70,7 +70,7 @@ function cambiarFija(cambio: Partial<Fijas>, e: Event) {
   aplicar(operaciones.fijas(bloques.value, cambio))
   const input = e.target as HTMLInputElement
   const [clave] = Object.keys(cambio) as (keyof Fijas)[]
-  if (input.type === 'checkbox') input.checked = Boolean(cfg.value[clave])
+  if (input.type === 'checkbox') input.checked = Boolean(fijasDe(cfg.value)[clave])
   else input.value = String(cfg.value[clave])
 }
 
@@ -88,7 +88,7 @@ const huecosEscritos = (huecos: string[]) => huecos.filter(escrito).length
       <div class="fila fijas">
         <span class="suave pequeno">{{ t('estructura.fijas') }}:</span>
         <label v-for="clave in casillas" :key="clave" class="casilla">
-          <input type="checkbox" :checked="Boolean(cfg[clave])" @change="cambiarFija({ [clave]: ($event.target as HTMLInputElement).checked }, $event)" />
+          <input type="checkbox" :checked="Boolean(fijasDe(cfg)[clave])" @change="cambiarFija({ [clave]: ($event.target as HTMLInputElement).checked }, $event)" />
           {{ t(`estructura.${clave}`) }}
         </label>
         <label v-if="dia === 'Viernes'" class="numero casilla">

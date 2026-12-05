@@ -725,17 +725,15 @@ def paso_proyecto() -> None:
 _CAMPOS_SIN_PARRAFOS = ("titulo", "preguntaDiaria", "versiculoLeccion", "referencia")
 
 
-def parrafos_en_word(valor: str) -> str:
-    """Igual que parrafosEnWord (src/docx/generarFinal.ts): cada párrafo de un campo (uno por
-    línea) pasa a tabulador; un salto de línea suelto en Word se vería como un espacio."""
-    v = re.sub(r"\r\n?", "\n", valor)
-    v = re.sub(r"^\s*\n", "", v)
-    v = re.sub(r"\s*\n\s*$", "", v)
-    return re.sub(r"[ \t ]*\n\s*", "\t", v)
+def una_linea(valor: str) -> str:
+    """Campo de varios párrafos en una sola línea. La web pone cada párrafo en su propio párrafo
+    de Word y el escritorio no sabe hacerlo: la comparación usa el proyecto sin saltos de línea
+    (lo mismo hace tests/docx/generar.test.ts con el proyecto de la web)."""
+    return re.sub(r"\s*\n\s*", " ", re.sub(r"\r\n?", "\n", valor))
 
 
 def proyecto_con_parrafos(ruta: Path, carpeta: Path) -> Path:
-    """Copia del proyecto con los párrafos de los campos como los escribe la web y con las
+    """Copia del proyecto con los campos en una sola línea (ver una_linea) y con las
     plantillas de la web."""
     with open(ruta, encoding="utf-8") as f:
         datos = json.load(f)
@@ -743,7 +741,7 @@ def proyecto_con_parrafos(ruta: Path, carpeta: Path) -> Path:
         campos = leccion.get("campos_plan", {})
         for tag, valor in campos.items():
             if isinstance(valor, str) and not tag.startswith(_CAMPOS_SIN_PARRAFOS):
-                campos[tag] = parrafos_en_word(valor)
+                campos[tag] = una_linea(valor)
     datos["plantilla_inicial"] = str(PLANTILLAS / "plantillaLectiune.docx")
     datos["plantilla_repetida"] = str(PLANTILLAS / "plantillaStudiu.docx")
     copia = carpeta / ruta.name

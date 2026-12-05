@@ -1,6 +1,6 @@
 // Edición de la estructura por día (port de ui/diseno_plantilla.py)
 import {
-  DIAS_ORDEN, configPorDefecto, configsPorDefecto, copiarDiaConfig, tagsDia, type Bloque, type Dia, type DiaConfig, type TipoBloque,
+  DIAS_ORDEN, configPorDefecto, configsPorDefecto, copiarDiaConfig, opcionViernes, tagsDia, type Bloque, type Dia, type DiaConfig, type TipoBloque,
 } from './estructura.ts'
 import type { Leccion } from './tipos.ts'
 
@@ -56,8 +56,8 @@ export function configDesdeEditor(dia: Dia, fijas: Fijas, bloques: Bloque[]): Di
       num_parrafos: sinBloques ? 0 : 2,
       num_preguntas: acotar(fijas.num_preguntas, 0, MAX_PREGUNTAS_DIARIAS),
       tiene_conclusion: !sinBloques,
-      tiene_suplimentar: fijas.tiene_suplimentar === true,
-      tiene_studiul_zilnic: fijas.tiene_studiul_zilnic === true,
+      tiene_suplimentar: opcionViernes(fijas, 'tiene_suplimentar'),
+      tiene_studiul_zilnic: opcionViernes(fijas, 'tiene_studiul_zilnic'),
     })
   }
   const sabado = dia === 'Sabado'
@@ -105,8 +105,8 @@ export function fijasDe(cfg: DiaConfig): Fijas {
     tiene_versiculo: Boolean(cfg.tiene_versiculo),
     tiene_referencia: Boolean(cfg.tiene_referencia),
     num_preguntas: Number(cfg.num_preguntas) || 0,
-    tiene_suplimentar: cfg.tiene_suplimentar === true,
-    tiene_studiul_zilnic: cfg.tiene_studiul_zilnic === true,
+    tiene_suplimentar: opcionViernes(cfg, 'tiene_suplimentar'),
+    tiene_studiul_zilnic: opcionViernes(cfg, 'tiene_studiul_zilnic'),
   }
 }
 

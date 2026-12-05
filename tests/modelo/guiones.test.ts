@@ -58,10 +58,11 @@ describe('párrafos de texto copiado', () => {
 })
 
 describe('párrafos de un campo en Word', () => {
-  it('cada salto de línea pasa a tabulador (salto con sangría)', () => {
-    expect(parrafosEnWord('Unu.\nDoi.\r\n\tTrei.\n')).toBe('Unu.\tDoi.\tTrei.')
-    expect(parrafosEnWord('\tCu retragere')).toBe('\tCu retragere')
-    expect(parrafosEnWord('Fără salt ')).toBe('Fără salt ')
+  it('cada línea es un párrafo; las vacías no cuentan; una sola línea, tal cual', () => {
+    expect(parrafosEnWord('Unu.\n\nDoi. \r\n\tTrei.\n')).toEqual(['Unu.', 'Doi.', '\tTrei.'])
+    expect(parrafosEnWord('\tCu retragere')).toEqual(['\tCu retragere'])
+    expect(parrafosEnWord('Fără salt ')).toEqual(['Fără salt '])
+    expect(parrafosEnWord('')).toEqual([''])
   })
 })
 
@@ -84,9 +85,8 @@ describe('campos sueltos del viernes y justificado', () => {
     return { texto, settings, avisos: r.avisos }
   }
 
-  it('activados en la estructura, cada lección rellena su aparición de los marcadores', async () => {
+  it('"Studiul zilnic" viene activado: cada lección rellena su aparición del marcador', async () => {
     const p = proyecto()
-    for (const l of p.lecciones) l.dia_configs.Viernes = { ...l.dia_configs.Viernes, tiene_studiul_zilnic: true }
     p.lecciones[0].campos_plan.studiulZilnic = 'ZILNIC: Psalmii 1'
     p.lecciones[1].campos_plan.studiulZilnic = 'ZILNIC: Psalmii 2'
     p.lecciones[1].campos_plan.suplimentar = 'Ellen G. White, cap. 3'
@@ -108,19 +108,45 @@ describe('campos sueltos del viernes y justificado', () => {
     expect(texto).toMatch(/Suplimentar:\s+Ellen G\. White, cap\. 3/)
   })
 
-  it('la estructura guarda las opciones solo si están activadas', () => {
-    const cfg = configDesdeEditor('Viernes', { ...fijasDe(configPorDefecto('Viernes')), tiene_suplimentar: true }, [])
-    expect(cfg.tiene_suplimentar).toBe(true)
-    expect('tiene_studiul_zilnic' in cfg).toBe(false)
-    expect(diaConfigDesdeDict(JSON.parse(JSON.stringify(cfg))).tiene_suplimentar).toBe(true)
-    expect('tiene_suplimentar' in configPorDefecto('Viernes')).toBe(false)
+  it('la estructura guarda las opciones solo si no tienen su valor por defecto', () => {
+    expect(fijasDe(configPorDefecto('Viernes'))).toMatchObject({ tiene_suplimentar: false, tiene_studiul_zilnic: true })
+    const fijas = { ...fijasDe(configPorDefecto('Viernes')), tiene_suplimentar: true, tiene_studiul_zilnic: false }
+    const cfg = configDesdeEditor('Viernes', fijas, [])
+    expect(cfg).toMatchObject({ tiene_suplimentar: true, tiene_studiul_zilnic: false })
+    expect(fijasDe(diaConfigDesdeDict(JSON.parse(JSON.stringify(cfg))))).toMatchObject({ tiene_suplimentar: true, tiene_studiul_zilnic: false })
+    expect(Object.keys(configPorDefecto('Viernes')).some((k) => k.startsWith('tiene_s'))).toBe(false)
   })
 
-  it('con párrafos dentro de un campo, Word no estira la línea anterior al salto', async () => {
+  it('sin "Studiul zilnic" en la estructura, su párrafo se quita', async () => {
     const p = proyecto()
-    expect((await generar(p)).settings).not.toContain('doNotExpandShiftReturn')
+    for (const l of p.lecciones) l.dia_configs.Viernes = { ...l.dia_configs.Viernes, tiene_studiul_zilnic: false }
+    p.lecciones[0].campos_plan.studiulZilnic = 'ZILNIC: Psalmii 1'
+    const { texto } = await generar(p)
+    expect(texto).not.toContain('ZILNIC')
+    expect(texto).not.toContain('&lt;studiul zilnic&gt;')
+  })
+
+  it('varios párrafos en un campo: cada uno en su párrafo, con una línea en blanco entre ellos', async () => {
+    const p = proyecto()
+    const tag = Object.keys(p.lecciones[0].campos_plan).find((k) => k.startsWith('texto'))!
+    p.lecciones[0].campos_plan[tag] = 'Primul paragraf.\nAl doilea paragraf.'
+    const base = await generarDocumento(p, {
+      inicial: leer('public/plantillas/plantillaLectiune.docx'),
+      repetida: leer('public/plantillas/plantillaStudiu.docx'),
+    })
+    const r = await generarFinal(base.datos, 'x.docx', p, null)
+    const xml = await (await JSZip.loadAsync(r.datos)).file('word/document.xml')!.async('string')
+    const parrafos = xml.match(/<w:p[ >][\s\S]*?<\/w:p>|<w:p\/>/g)!.map((x) => x.replace(/<[^>]+>/g, ''))
+    const i = parrafos.indexOf('Primul paragraf.')
+    expect(parrafos.slice(i, i + 3)).toEqual(['Primul paragraf.', '', 'Al doilea paragraf.'])
+  })
+
+  it('con saltos de línea dentro de un párrafo (Tab), Word no estira la línea anterior', async () => {
+    const p = proyecto()
     const tag = Object.keys(p.lecciones[0].campos_plan).find((k) => k.startsWith('texto'))!
     p.lecciones[0].campos_plan[tag] = 'Primul.\nAl doilea.'
+    expect((await generar(p)).settings).not.toContain('doNotExpandShiftReturn')
+    p.lecciones[0].campos_plan[tag] = 'Primul.\tAl doilea.'
     expect((await generar(p)).settings).toMatch(/<w:compat><w:doNotExpandShiftReturn\/>/)
   })
 })

@@ -36,16 +36,19 @@ export function camposNumerados(l: Leccion): Record<string, string> {
 }
 
 /**
- * Varios párrafos en un campo (uno por línea): en Word, un salto de línea dentro del texto
- * se vería como un espacio; cada párrafo nuevo va como un tabulador (salto de línea con
- * sangría, igual que la tecla Tab en el campo).
+ * Varios párrafos en un campo (uno por línea): cada uno va en su propio párrafo de Word, con
+ * el mismo formato y una línea en blanco detrás, como entre campos. Las líneas vacías no
+ * cuentan; sin texto queda un único párrafo vacío (como el escritorio).
  */
-export function parrafosEnWord(valor: string): string {
-  return valor
+export function parrafosEnWord(valor: string): string[] {
+  // Una sola línea: tal cual (espacios incluidos, como el escritorio)
+  if (!/[\r\n]/.test(valor)) return [valor]
+  const parrafos = valor
     .replace(/\r\n?/g, '\n')
-    .replace(/^\s*\n/, '')
-    .replace(/\s*\n\s*$/, '')
-    .replace(/[ \t ]*\n\s*/g, '\t')
+    .split('\n')
+    .map((p) => p.replace(/^[ \u00A0]+|[ \u00A0]+$/g, ''))
+    .filter((p) => p.trim())
+  return parrafos.length ? parrafos : [valor]
 }
 
 /** Pares (tag, valor, línea en blanco) de un día, sin los tags del paso 2 ni las preguntas del viernes. */
@@ -60,7 +63,7 @@ export function paresDia(l: Leccion, campos: Record<string, string>, dia: (typeo
       pares.push(['referencia', stripPython(`${bib.libro} ${bib.capitulo}:${bib.rango}`), false])
       pares.push(['versiculoLeccion', bib.texto, true])
     } else {
-      pares.push([t, parrafosEnWord(campos[t] ?? ''), true])
+      for (const parrafo of parrafosEnWord(campos[t] ?? '')) pares.push([t, parrafo, true])
     }
   }
   return pares
@@ -168,7 +171,7 @@ export async function generarFinal(
   }
   limpiarReferenciasEstilo(doc)
   avisos.push(...rellenarCamposViernes(doc, p.lecciones))
-  if (p.lecciones.some((l) => Object.values(l.campos_plan).some((v) => /\S[ \t]*\r?\n\s*\S/.test(v)))) {
+  if (p.lecciones.some((l) => Object.values(l.campos_plan).some((v) => /\S[^\n]*\t/.test(v)))) {
     await noEstirarSaltosDeLinea(doc)
   }
 
