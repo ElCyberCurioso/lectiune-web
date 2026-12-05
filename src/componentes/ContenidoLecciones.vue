@@ -11,6 +11,7 @@ import { capitulosProyecto, citasDia, libroDeCita, repartirCitas } from '../mode
 import { contenidoLeccion, rellenarPrueba } from '../modelo/contenido.ts'
 import { DIAS_ORDEN, type Dia } from '../modelo/estructura.ts'
 import { textoPegado } from '../modelo/guiones.ts'
+import { CAMPOS_VIERNES, ETIQUETA_ZILNIC, type CampoViernes } from '../modelo/viernes.ts'
 import { abrirProyecto } from '../modelo/proyecto.ts'
 import { FICHERO_PLANTILLA, useGeneracionStore } from '../stores/generacion.ts'
 import { useNavegacionStore } from '../stores/navegacion.ts'
@@ -57,6 +58,18 @@ watch([indice, () => store.proyecto], () => {
   editando.value.clear()
   avisoCitas.value = null
 }, { flush: 'sync' })
+
+// Campos sueltos del viernes; los opcionales ("<suplimentar>") solo si tienen texto o se añaden
+const opcionalesAbiertos = ref(new Set<string>())
+watch(indice, () => opcionalesAbiertos.value.clear())
+const visible = (c: CampoViernes) =>
+  !c.opcional || opcionalesAbiertos.value.has(c.campo) || Boolean((leccion.value?.campos_plan[c.campo] ?? '').trim())
+const camposViernesVisibles = computed(() => CAMPOS_VIERNES.filter(visible))
+const camposViernesOcultos = computed(() => CAMPOS_VIERNES.filter((c) => !visible(c)))
+function quitarOpcional(campo: string) {
+  opcionalesAbiertos.value.delete(campo)
+  delete leccion.value.campos_plan[campo]
+}
 
 function alternar(clave: string) {
   if (!abiertos.value.delete(clave)) abiertos.value.add(clave)
@@ -476,6 +489,47 @@ async function generar() {
                 ></textarea>
               </label>
             </template>
+            <!-- Marcadores sueltos del viernes en la plantilla ("Suplimentar:", "<studiul zilnic>"…) -->
+            <div v-if="d.dia === 'Viernes'" class="pila extras-viernes">
+              <template v-for="c in camposViernesVisibles" :key="c.campo">
+                <label class="campo texto" :data-tag="c.campo">
+                  <span class="rotulo">
+                    {{ t(`contenido.viernes.${c.campo}`) }} <code>{{ c.marcador }}</code>
+                    <Icono v-if="(leccion.campos_plan[c.campo] ?? '').trim()" nombre="check" class="hecho" />
+                  </span>
+                  <textarea
+                    v-autoalto
+                    :rows="c.largo ? 2 : 1"
+                    lang="ro"
+                    spellcheck="true"
+                    :placeholder="c.campo === 'studiulZilnic' ? ETIQUETA_ZILNIC + '…' : ''"
+                    :value="leccion.campos_plan[c.campo] ?? ''"
+                    @input="c.largo ? ponerCampo(c.campo, $event) : ponerPregunta(c.campo, $event)"
+                    @keydown.enter="!c.largo && $event.preventDefault()"
+                    @paste="c.largo && pegarCampo(c.campo, $event)"
+                  ></textarea>
+                </label>
+                <button
+                  v-if="c.opcional"
+                  type="button"
+                  class="fantasma pequeno quitar-opcional"
+                  @click="quitarOpcional(c.campo)"
+                >
+                  <Icono nombre="papelera" />{{ t('contenido.viernes.quitar') }}
+                </button>
+              </template>
+              <div class="fila">
+                <button
+                  v-for="c in camposViernesOcultos"
+                  :key="c.campo"
+                  type="button"
+                  class="fantasma pequeno"
+                  @click="opcionalesAbiertos.add(c.campo)"
+                >
+                  <Icono nombre="mas" />{{ t('contenido.viernes.anadir', { campo: c.marcador }) }}
+                </button>
+              </div>
+            </div>
           </div>
         </fieldset>
         <HerramientasEstructura :indice="indice" />
@@ -587,6 +641,15 @@ async function generar() {
 }
 .hecho {
   color: var(--ok);
+}
+.extras-viernes {
+  margin-top: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--borde);
+}
+.quitar-opcional {
+  align-self: flex-end;
+  margin-top: -0.3rem;
 }
 textarea {
   tab-size: 4;

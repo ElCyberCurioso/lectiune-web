@@ -224,6 +224,14 @@ export default {
     rellenados: '{n} din {total} câmpuri completate',
     generar: 'Generare Document Final',
     hecho: 'Document final generat și descărcat.',
+    viernes: {
+      suplimentarAutor: 'Suplimentar (autor, carte și capitol)',
+      textoSuplimentar: 'Text suplimentar',
+      suplimentar: 'Suplimentar adițional',
+      studiulZilnic: 'Studiul zilnic',
+      anadir: 'Adaugă {campo}',
+      quitar: 'Elimină',
+    },
   },
   pdf: {
     vaciarCache: 'Golește memoria cache biblică',
@@ -293,6 +301,7 @@ export default {
       preguntaViernesSinTag: 'Șablonul nu are eticheta {tag}; întrebarea de vineri nu apare în lecțiile {lecciones}.',
       tagsSinSustituir: 'Etichete neînlocuite în document: {tags}',
       contenidoSinMarcador: 'Nu s-a găsit {tag}; conținutul lecției {leccion} nu a fost inserat.',
+      campoViernesSinMarcador: 'Șablonul nu are {tag} pentru lecția {leccion}: acel text de vineri nu a fost inserat.',
       propiedadesPersonalizadas: 'Proprietățile personalizate ale documentului adăugat au fost ignorate.',
       notasAlPie: 'Documentul adăugat are note de subsol care nu au putut fi copiate.',
     },

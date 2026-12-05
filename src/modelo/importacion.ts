@@ -7,6 +7,7 @@ import { configDesdeEditor, bloquesEditor } from './disenador.ts'
 import { DIAS_ORDEN, configPorDefecto, tagsDia, type Bloque, type Dia, type DiaConfig } from './estructura.ts'
 import { aFormatoOracion } from './texto.ts'
 import type { Leccion } from './tipos.ts'
+import { ETIQUETA_ZILNIC } from './viernes.ts'
 
 /** Título fijo del viernes en el documento. */
 export const TITULO_VIERNES = 'Un gând de încheiere'
@@ -149,6 +150,9 @@ function planDia(l: Leccion, guia: LeccionPdf, dia: Dia): PlanDia | null {
     campos.push(campo('tituloViernes', 'titulo', TITULO_VIERNES))
     if (parrafos) campos.push(campo('textoViernes1', 'texto', parrafos))
     diarias.forEach((p, i) => campos.push(campo(`preguntaDiaria${i + 1}`, 'pregunta', p)))
+    // "SUPLIMENTAR: …" y "ZILNIC: …" de la guía, para los marcadores sueltos de la plantilla
+    if (guia.suplimentar) campos.push(campo('suplimentarAutor', 'texto', guia.suplimentar))
+    if (guia.zilnic) campos.push(campo('studiulZilnic', 'texto', ETIQUETA_ZILNIC + guia.zilnic))
   } else {
     const grupos = agrupar(d.segmentos)
     const citas = grupos.map(citasDe)

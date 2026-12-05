@@ -77,12 +77,13 @@ describe('planificar la importación', () => {
     expect(tags[6]).toMatch(/^texto/)
   })
 
-  it('viernes: título fijo, texto y preguntas diarias', () => {
+  it('viernes: título fijo, texto, preguntas diarias y «ZILNIC»', () => {
     expect(dia('Viernes').campos.map((c) => [c.tag, c.valor])).toEqual([
       ['tituloViernes', TITULO_VIERNES],
       ['textoViernes1', 'Gânduri.'],
       ['preguntaDiaria1', 'Prima?'],
       ['preguntaDiaria2', 'A doua?'],
+      ['studiulZilnic', 'ZILNIC: Geneza 2'],
     ])
   })
 

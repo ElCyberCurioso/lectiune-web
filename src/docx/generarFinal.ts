@@ -4,11 +4,16 @@
 import { DIAS_ORDEN, tagsDia } from '../modelo/estructura.ts'
 import { sinExtension, stripPython } from '../modelo/python.ts'
 import type { Leccion, Proyecto } from '../modelo/tipos.ts'
-import { abrirDocumento } from './documento.ts'
+import { CAMPOS_VIERNES } from '../modelo/viernes.ts'
+import type { Element } from '@xmldom/xmldom'
+import { abrirDocumento, type DocumentoWord } from './documento.ts'
 import type { AvisoDocx } from './errores.ts'
 import { construirMapaEstilos, expandirContenido, limpiarReferenciasEstilo, type ParContenido } from './expandir.ts'
 import { avisosPreguntasSinTag, type DatosDocx, type ResultadoDocx } from './generarWord.ts'
-import { limpiarTagsDocumento, sustituirTagsDocumento, tagsRestantes, type Reemplazos } from './tags.ts'
+import { RT } from './paquete.ts'
+import { parrafosParaSustituir, textoParrafo } from './parrafos.ts'
+import { limpiarTagsDocumento, sustituirTagsDocumento, sustituirTagsParrafo, tagsRestantes, type Reemplazos } from './tags.ts'
+import { crearW, hijosW, quitar } from './xml.ts'
 
 /**
  * Campos de la lección con las preguntas de estudio numeradas ("1. …"); el contador empieza en 1
@@ -61,6 +66,76 @@ export function paresDia(l: Leccion, campos: Record<string, string>, dia: (typeo
   return pares
 }
 
+/**
+ * Campos sueltos del viernes ("<studiul zilnic>"…): la plantilla de estudio se repite una vez por
+ * lección, así que la aparición k-ésima de cada marcador es la de la lección k. Sin texto, el
+ * marcador se queda (como en el escritorio).
+ */
+export function rellenarCamposViernes(doc: DocumentoWord, lecciones: Leccion[]): AvisoDocx[] {
+  const avisos: AvisoDocx[] = []
+  const parrafos = parrafosParaSustituir(doc.body)
+  for (const { campo, marcador, opcional } of CAMPOS_VIERNES) {
+    const conMarcador = parrafos.filter((par) => textoParrafo(par).includes(marcador))
+    lecciones.forEach((l, i) => {
+      const valor = (l.campos_plan[campo] ?? '').replace(/\r\n?/g, '\n').replace(/\s*\n\s*/g, '\n').trim()
+      const par = conMarcador[i]
+      if (!valor) {
+        // Opcional sin texto: fuera el marcador y, si no queda nada más, el párrafo
+        if (par && opcional) {
+          sustituirTagsParrafo(par, { [marcador]: '' })
+          if (!textoParrafo(par).trim()) quitar(par)
+        }
+        return
+      }
+      if (par) sustituirTagsParrafo(par, { [marcador]: valor })
+      else avisos.push({ codigo: 'campoViernesSinMarcador', params: { tag: marcador, leccion: String(i + 1) } })
+    })
+    // Lecciones de más en el documento (o la plantilla sin proyecto): el opcional no se queda
+    if (opcional) {
+      for (const par of conMarcador.slice(lecciones.length)) {
+        sustituirTagsParrafo(par, { [marcador]: '' })
+        if (!textoParrafo(par).trim()) quitar(par)
+      }
+    }
+  }
+  return avisos
+}
+
+/**
+ * Párrafos justificados con saltos de línea dentro (varios párrafos en un campo): Word estira la
+ * línea anterior a cada salto hasta el margen y deja huecos enormes entre las palabras. Con la
+ * opción de compatibilidad "No expandir el espaciado de una línea que termina con Mayús+Entrar"
+ * esa línea queda como la última de un párrafo.
+ */
+export async function noEstirarSaltosDeLinea(doc: DocumentoWord): Promise<void> {
+  const rels = await doc.paquete.relaciones(doc.ruta)
+  const ruta = rels.porTipo(RT.SETTINGS)?.ruta
+  if (!ruta || !doc.paquete.tiene(ruta)) return
+  const xml = await doc.paquete.xml(ruta)
+  const settings = xml.documentElement
+  if (!settings) return
+  let compat = hijosW(settings, 'compat')[0]
+  if (!compat) {
+    compat = crearW(xml, 'compat')
+    // Orden del esquema: w:compat va antes que estos
+    const despues = new Set(['docVars', 'rsids', 'mathPr', 'attachedSchema', 'themeFontLang', 'clrSchemeMapping',
+      'doNotIncludeSubdocsInStats', 'doNotAutoCompressPictures', 'forceUpgrade', 'captions', 'readModeInkLockDown',
+      'smartTagType', 'schemaLibrary', 'shapeDefaults', 'doNotEmbedSmartTags', 'decimalSymbol', 'listSeparator'])
+    let ref: Element | null = null
+    for (let n = settings.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 1 && despues.has((n as Element).localName ?? '')) {
+        ref = n as Element
+        break
+      }
+    }
+    settings.insertBefore(compat, ref)
+  }
+  if (hijosW(compat, 'doNotExpandShiftReturn').length) return
+  // Va delante de los w:compatSetting
+  compat.insertBefore(crearW(xml, 'doNotExpandShiftReturn'), compat.firstChild)
+  doc.paquete.ponerXml(ruta, xml)
+}
+
 export function nombreFinal(nombreEntrada: string): string {
   const base = nombreEntrada.slice(Math.max(nombreEntrada.lastIndexOf('/'), nombreEntrada.lastIndexOf('\\')) + 1)
   return `${sinExtension(base)}_Final.docx`
@@ -98,6 +173,10 @@ export async function generarFinal(
     await avanzar()
   }
   limpiarReferenciasEstilo(doc)
+  avisos.push(...rellenarCamposViernes(doc, p.lecciones))
+  if (p.lecciones.some((l) => Object.values(l.campos_plan).some((v) => /\S[ \t]*\r?\n\s*\S/.test(v)))) {
+    await noEstirarSaltosDeLinea(doc)
+  }
 
   // Preguntas del viernes (renombradas por lección en el paso 2)
   const reps: Reemplazos = {}

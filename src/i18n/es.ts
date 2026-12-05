@@ -224,6 +224,14 @@ export default {
     rellenados: '{n} de {total} campos rellenados',
     generar: 'Generar Documento Final',
     hecho: 'Documento final generado y descargado.',
+    viernes: {
+      suplimentarAutor: 'Suplimentar (autor, libro y capítulo)',
+      textoSuplimentar: 'Texto suplementario',
+      suplimentar: 'Suplimentar adicional',
+      studiulZilnic: 'Estudio diario',
+      anadir: 'Añadir {campo}',
+      quitar: 'Quitar',
+    },
   },
   pdf: {
     vaciarCache: 'Vaciar caché bíblica',
@@ -293,6 +301,7 @@ export default {
       preguntaViernesSinTag: 'La plantilla no tiene el tag {tag}; la pregunta del viernes no aparece en las lecciones {lecciones}.',
       tagsSinSustituir: 'Tags sin sustituir en el documento: {tags}',
       contenidoSinMarcador: 'No se encontró {tag}; el contenido de la lección {leccion} no se ha insertado.',
+      campoViernesSinMarcador: 'La plantilla no tiene {tag} para la lección {leccion}: ese texto del viernes no se ha insertado.',
       propiedadesPersonalizadas: 'Las propiedades personalizadas del documento añadido se han ignorado.',
       notasAlPie: 'El documento añadido tiene notas al pie que no se han podido copiar.',
     },

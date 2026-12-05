@@ -12,6 +12,7 @@ const RT_BASE = 'http://schemas.openxmlformats.org/officeDocument/2006/relations
 export const RT = {
   OFFICE_DOCUMENT: `${RT_BASE}officeDocument`,
   STYLES: `${RT_BASE}styles`,
+  SETTINGS: `${RT_BASE}settings`,
   NUMBERING: `${RT_BASE}numbering`,
   HEADER: `${RT_BASE}header`,
   FOOTER: `${RT_BASE}footer`,

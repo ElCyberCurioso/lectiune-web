@@ -18,6 +18,11 @@ const plantillas = () => ({
 
 async function comparar(web: Uint8Array, python: Uint8Array) {
   const a = (await docxCanonico(web)).partes
+  // La web activa "no expandir líneas que acaban en salto de línea" cuando hay párrafos dentro
+  // de un campo (evita huecos enormes al justificar); el escritorio no
+  for (const k of Object.keys(a)) {
+    if (k.startsWith('settings:')) a[k] = a[k].replace(/\n<\{[^}]*\}doNotExpandShiftReturn><\/>/g, '')
+  }
   const b = (await docxCanonico(python)).partes
   expect(Object.keys(a).sort()).toEqual(Object.keys(b).sort())
   for (const k of Object.keys(b)) expect(a[k], k).toBe(b[k])
