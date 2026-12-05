@@ -147,16 +147,19 @@ ol {
   padding: 0;
   list-style: none;
 }
+/* Como una lista de Word: cada nivel, más a la derecha (con una guía vertical) */
 ol ol {
-  margin: 0.1rem 0 0.35rem 0.55rem;
-  padding-left: 0.35rem;
+  margin: 0.1rem 0 0.35rem 0.75rem;
+  padding-left: 0.6rem;
   border-left: 1px solid var(--borde);
 }
 button {
   display: flex;
   gap: 0.4rem;
   align-items: center;
+  justify-content: flex-start;
   width: 100%;
+  min-height: 0;
   padding: 0.18rem 0.4rem;
   border: 0;
   border-radius: var(--radio-sm);
@@ -190,7 +193,7 @@ button.actual {
   background: var(--ok);
 }
 .vacio {
-  margin: 0 0 0.35rem 1rem;
+  margin: 0 0 0.35rem 1.35rem;
   color: var(--texto-suave);
   font-size: 0.75rem;
   font-style: italic;

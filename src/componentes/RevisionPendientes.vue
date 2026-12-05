@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Lista de lo que falta por rellenar, con un enlace a cada campo
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { pendientesProyecto, resumen, type Pendiente, type TipoPendiente } from '../modelo/revision.ts'
 import { useNavegacionStore } from '../stores/navegacion.ts'
@@ -14,6 +14,18 @@ const nav = useNavegacionStore()
 const lista = computed(() => pendientesProyecto(store.proyecto.lecciones))
 const total = computed(() => lista.value.reduce((n, l) => n + l.pendientes.length, 0))
 const abierta = ref<number | null>(null)
+/** Lista desplegada; al principio, solo si no es muy larga */
+const desplegada = ref(total.value > 0 && total.value <= 40)
+const raiz = useTemplateRef<HTMLDetailsElement>('raiz')
+
+/** Despliega la lista (y la primera lección con pendientes) y la trae a la vista. */
+async function mostrar() {
+  desplegada.value = true
+  if (abierta.value === null) abierta.value = lista.value[0]?.leccion ?? null
+  await nextTick()
+  raiz.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+defineExpose({ mostrar, total })
 
 const TIPOS: TipoPendiente[] = ['tituloEstudio', 'titulo', 'versiculo', 'texto', 'pregunta', 'conclusion', 'biblico']
 const nombreTipo = (tipo: TipoPendiente) => t(`revision.tipo.${tipo}`)
@@ -30,7 +42,7 @@ function ir(leccion: number, p: Pendiente) {
 </script>
 
 <template>
-  <details class="tarjeta revision" :open="total > 0 && total <= 40">
+  <details ref="raiz" class="tarjeta revision" :open="desplegada" @toggle="desplegada = ($event.target as HTMLDetailsElement).open">
     <summary>
       <Icono :nombre="total ? 'alerta' : 'check'" :class="total ? 'aviso-icono' : 'ok'" />
       <span v-if="total">{{ t('revision.total', { n: total, l: lista.length }) }}</span>

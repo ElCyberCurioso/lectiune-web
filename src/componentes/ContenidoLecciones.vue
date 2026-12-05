@@ -67,14 +67,24 @@ onBeforeUnmount(() => observador?.disconnect())
 // Alto del panel flotante: el índice se pega debajo y los saltos no quedan tapados
 const panel = useTemplateRef<HTMLElement>('panel')
 const altoPanel = ref(0)
+/**
+ * Alto del panel sin compactar. Pegado, el panel ocupa lo mismo en la página (lo que encoge pasa
+ * a margen inferior): si la página se acortara al compactarlo, cerca del final el navegador
+ * subiría la vista, el panel se despegaría, volvería a crecer… y así sin parar.
+ */
+const altoNormal = ref(0)
 let medidor: ResizeObserver | null = null
 watch(panel, (el) => {
   medidor?.disconnect()
   medidor = null
   if (!el) return
-  medidor = new ResizeObserver(() => (altoPanel.value = el.offsetHeight))
+  medidor = new ResizeObserver(() => {
+    altoPanel.value = el.offsetHeight
+    if (!pegada.value) altoNormal.value = el.offsetHeight
+  })
   medidor.observe(el)
 })
+const margenPanel = computed(() => (pegada.value ? Math.max(0, altoNormal.value - altoPanel.value) : 0))
 onBeforeUnmount(() => medidor?.disconnect())
 
 function irA(i: number) {
@@ -283,6 +293,23 @@ const textoError = computed(() => {
 /** Fase en curso: sin documento de entrada se genera antes el del paso 2. */
 const fase = ref<'base' | 'final'>('final')
 
+// Antes de generar: si quedan campos sin rellenar, se despliega su lista y se pide confirmación
+const revision = useTemplateRef<InstanceType<typeof RevisionPendientes>>('revision')
+const confirmarPendientes = ref(0)
+function pedirGenerar() {
+  const n = revision.value?.total ?? 0
+  if (n > 0) {
+    confirmarPendientes.value = n
+    void revision.value?.mostrar()
+    return
+  }
+  void generar()
+}
+function generarIgualmente() {
+  confirmarPendientes.value = 0
+  void generar()
+}
+
 async function generar() {
   if (!leccion.value || progreso.value) return
   error.value = null
@@ -390,7 +417,7 @@ async function generar() {
     <template v-else>
       <!-- Marca dónde empieza el panel: cuando sale de la vista, el panel está pegado arriba -->
       <div ref="centinela" class="centinela" aria-hidden="true"></div>
-      <div ref="panel" class="tarjeta navegacion" :class="{ pegada }">
+      <div ref="panel" class="tarjeta navegacion" :class="{ pegada }" :style="{ marginBottom: `${margenPanel}px` }">
         <div class="fila entre cabecera-nav">
           <span class="fila titulo-nav">
             <button
@@ -568,7 +595,7 @@ async function generar() {
       </div>
     </template>
 
-    <RevisionPendientes />
+    <RevisionPendientes ref="revision" />
     <VistaPrevia
       v-if="vistaPrevia && leccion"
       :leccion="leccion"
@@ -588,7 +615,7 @@ async function generar() {
     <ImportarGuia v-if="importando && leccion" :indice="indice" @cerrar="importando = false" @aplicado="alImportar" />
 
     <div class="barra-accion">
-      <button type="button" class="principal grande" :disabled="!leccion || progreso !== null" @click="generar">
+      <button type="button" class="principal grande" :disabled="!leccion || progreso !== null" @click="pedirGenerar">
         <Icono :nombre="entrada ? 'word' : 'rayo'" />{{ entrada ? t('contenido.generar') : t('contenido.generarTodo') }}
       </button>
       <button v-if="final" type="button" @click="descargar(final.datos, final.nombre, TIPO_DOCX)">
@@ -603,6 +630,14 @@ async function generar() {
         <span class="suave pequeno">{{ progreso.hecho }} / {{ progreso.total }}</span>
       </span>
       <span v-else-if="!entrada" class="suave pequeno">{{ t('contenido.generarTodoNota') }}</span>
+    </div>
+    <div v-if="confirmarPendientes" class="alerta aviso confirmar" role="alertdialog" :aria-label="t('contenido.pendientesTitulo')">
+      <Icono nombre="alerta" />
+      <span>{{ t('contenido.pendientesAviso', { n: confirmarPendientes }) }}</span>
+      <span class="fila">
+        <button type="button" class="fantasma" @click="confirmarPendientes = 0">{{ t('comun.cancelar') }}</button>
+        <button type="button" class="principal" @click="generarIgualmente">{{ t('contenido.generarIgualmente') }}</button>
+      </span>
     </div>
     <div v-if="error" class="alerta error" role="alert"><Icono nombre="alerta" />{{ textoError }}</div>
     <div v-if="final" class="alerta ok" role="status"><Icono nombre="check" />{{ t('contenido.hecho') }}</div>
@@ -683,6 +718,17 @@ async function generar() {
 .con-indice [data-tag],
 .con-indice [data-grupo] {
   scroll-margin-top: calc(var(--alto-panel, 0px) + 0.75rem);
+}
+/* Aquí la barra de generar va al final de la página, sin flotar sobre los días */
+.barra-accion {
+  position: static;
+}
+.confirmar {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.confirmar > span:first-of-type {
+  flex: 1;
 }
 .titulo-nav {
   gap: 0.25rem;

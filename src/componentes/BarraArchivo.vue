@@ -27,13 +27,14 @@ const horaAutoguardado = computed(() =>
     : new Date(store.ultimoAutoguardado).toLocaleTimeString(locale.value, { hour: '2-digit', minute: '2-digit' }),
 )
 
-// Los avisos de éxito se retiran solos; los errores y la recuperación esperan a que se cierren
+// Los avisos de éxito y la recuperación se retiran solos; los errores esperan a que se cierren
 let temporizador: ReturnType<typeof setTimeout> | undefined
 watch(
   () => store.aviso,
   (aviso) => {
     clearTimeout(temporizador)
     if (aviso?.tipo === 'ok') temporizador = setTimeout(() => (store.aviso = null), 6000)
+    else if (aviso?.tipo === 'info') temporizador = setTimeout(() => (store.aviso = null), 3000)
   },
 )
 
@@ -247,10 +248,12 @@ kbd {
   font-size: 0.83rem;
   text-align: left;
 }
+/* Arriba y centrado: no tapa la barra de acciones de cada paso */
 .aviso {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  top: 1rem;
+  left: 50%;
+  translate: -50% 0;
   z-index: 50;
   align-items: center;
   width: min(28rem, calc(100vw - 2.5rem));
@@ -280,6 +283,6 @@ kbd {
 .aviso-enter-from,
 .aviso-leave-to {
   opacity: 0;
-  transform: translateY(0.75rem);
+  transform: translateY(-0.75rem);
 }
 </style>
