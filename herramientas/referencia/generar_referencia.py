@@ -23,6 +23,7 @@ import argparse
 import json
 import os
 import random
+import re
 import shutil
 import sys
 import tempfile
@@ -719,10 +720,41 @@ def paso_proyecto() -> None:
     })
 
 
+_CAMPOS_SIN_PARRAFOS = ("titulo", "preguntaDiaria", "versiculoLeccion", "referencia")
+
+
+def parrafos_en_word(valor: str) -> str:
+    """Igual que parrafosEnWord (src/docx/generarFinal.ts): cada párrafo de un campo (uno por
+    línea) pasa a tabulador; un salto de línea suelto en Word se vería como un espacio."""
+    v = re.sub(r"\r\n?", "\n", valor)
+    v = re.sub(r"^\s*\n", "", v)
+    v = re.sub(r"\s*\n\s*$", "", v)
+    return re.sub(r"[ \t ]*\n\s*", "\t", v)
+
+
+def proyecto_con_parrafos(ruta: Path, carpeta: Path) -> Path:
+    """Copia del proyecto con los párrafos de los campos como los escribe la web."""
+    with open(ruta, encoding="utf-8") as f:
+        datos = json.load(f)
+    for leccion in datos.get("lecciones", []):
+        campos = leccion.get("campos_plan", {})
+        for tag, valor in campos.items():
+            if isinstance(valor, str) and not tag.startswith(_CAMPOS_SIN_PARRAFOS):
+                campos[tag] = parrafos_en_word(valor)
+    copia = carpeta / ruta.name
+    with open(copia, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent=2)
+    return copia
+
+
 def paso_word() -> None:
     print("Word de 2027T1_9 -> referencia/word/")
-    a = abrir(PROYECTO_BASE)
-    salidas = generar_word(a, "2027T1_9", SALIDA / "word", ORIGINAL / "plantillaEstilos.docx")
+    temporal = Path(tempfile.mkdtemp(prefix="lectiune_ref_"))
+    try:
+        a = abrir(proyecto_con_parrafos(PROYECTO_BASE, temporal))
+        salidas = generar_word(a, "2027T1_9", SALIDA / "word", ORIGINAL / "plantillaEstilos.docx")
+    finally:
+        shutil.rmtree(temporal, ignore_errors=True)
     print(f"    {salidas}")
 
 

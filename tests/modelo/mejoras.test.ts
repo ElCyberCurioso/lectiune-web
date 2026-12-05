@@ -147,7 +147,7 @@ describe('pegado inteligente', () => {
   it('une las líneas, detecta preguntas numeradas y el subtítulo', () => {
     const p = parrafosDeTexto(TEXTO)
     expect(p[0]).toEqual({ texto: 'Un subtitlu scurt', pregunta: false, titulo: true })
-    expect(p[1].texto).toBe('Primul paragraf, rupt pe două rânduri, cu des-părțire.')
+    expect(p[1].texto).toBe('Primul paragraf, rupt pe două rânduri, cu despărțire.')
     expect(p.filter((x) => x.pregunta).map((x) => x.texto)).toEqual(['Prima întrebare continuă aici?', 'A doua întrebare?'])
   })
 
@@ -162,7 +162,7 @@ describe('pegado inteligente', () => {
     const r = repartirTexto(parrafosDeTexto(TEXTO), elementos, l.campos_plan)
     expect(r.map((a) => [a.tag, a.valor, a.ocupado])).toEqual([
       ['preguntaDomingo1', 'Prima întrebare continuă aici?', false],
-      ['textoDomingo2', 'Primul paragraf, rupt pe două rânduri, cu des-părțire.', true],
+      ['textoDomingo2', 'Primul paragraf, rupt pe două rânduri, cu despărțire.', true],
       ['preguntaDomingo2', 'A doua întrebare?', false],
       ['conclusionDomingo', 'Al doilea paragraf.\nAl treilea.\nAl patrulea.', false],
     ])

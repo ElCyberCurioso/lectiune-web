@@ -10,7 +10,10 @@
 //   - tablas y notas en letra pequeña; pies de imprenta y números de página, aparte.
 import type { Dia } from '../modelo/estructura.ts'
 import type { LeccionGuia } from './guia.ts'
+import { limpiar, unirLineas, vocabulario, type Vocabulario } from '../modelo/guiones.ts'
 import type { BloquePdf, LineaPdf } from './pagina.ts'
+
+export { limpiar, unirLineas } from '../modelo/guiones.ts'
 
 export type TipoSegmento = 'texto' | 'pregunta' | 'conclusion'
 
@@ -46,9 +49,6 @@ export interface LeccionPdf {
 /** Sin diacríticos y en minúsculas (también ş/ţ con cedilla). */
 const plano = (s: string) => s.normalize('NFKD').replace(/\p{Mn}/gu, '').toLowerCase()
 
-/** Espacios, tabuladores y guiones blandos fuera; espacios simples. */
-export const limpiar = (s: string) => s.replace(/­/g, '').replace(/[\s ]+/g, ' ').trim()
-
 const DIA_DE_PALABRA: Record<string, Dia> = {
   duminica: 'Domingo',
   luni: 'Lunes',
@@ -62,43 +62,8 @@ const RE_SABAT = /^\|?\s*sabat dupa-amiaza$/
 /** "1 ⇥ …", "5. …", "2 2 _…" (letra capital duplicada) */
 const RE_NUMERO = /^(\d{1,2})[.)]?\s+(?:\d{1,2}\s*_+\s*|_+\s*)?/
 const RE_ETIQUETA = /^(de studiat|de memorat|suplimentar|zilnic)\s*:\s*/
-
-/** Palabras que van tras un guion de verdad ("într-o", "s-a", "ne-am"): el guion se queda. */
-const CLITICOS = new Set([
-  'a', 'ai', 'al', 'am', 'au', 'ați', 'i', 'il', 'l', 'le', 'lea', 'lui', 'mi', 'ne', 'o', 's', 'se', 'și',
-  'ți', 'te', 'un', 'una', 'ul', 'urile', 'v', 'vă', 'va', 'și-a', 'și-au', 'i-a', 'l-a', 'ne-a',
-])
-
-/**
- * Une las líneas de un párrafo. Un guion a final de línea parte la palabra ("descope-" + "rit")
- * y se quita, salvo en los guiones propios del rumano ("într-" + "o", "s-" + "a").
- */
-export function unirLineas(lineas: string[]): string {
-  let res = ''
-  // La línea anterior acababa en guion blando (U+00AD): la palabra sigue sin más
-  let blando = false
-  for (const crudo of lineas) {
-    const linea = limpiar(crudo)
-    if (!linea) continue
-    const anteriorBlando = blando
-    blando = /­\s*$/.test(crudo)
-    if (!res) {
-      res = linea
-      continue
-    }
-    const corte = /(\p{L}+)-$/u.exec(res)
-    if (anteriorBlando || /^[,.;:!?)\]”»/]/.test(linea)) {
-      res += linea
-    } else if (corte) {
-      const siguiente = /^\p{L}+/u.exec(linea)?.[0] ?? ''
-      const partida = corte[1].length >= 2 && siguiente && siguiente === siguiente.toLowerCase() && !CLITICOS.has(siguiente)
-      res = partida ? res.slice(0, -1) + linea : res + linea
-    } else {
-      res = `${res} ${linea}`
-    }
-  }
-  return res
-}
+/** Sangría de primera línea de los párrafos (en la guía, unos 14 pt) */
+const SANGRIA = 6
 
 const esSerifa = (l: LineaPdf) => /serif/i.test(l.fuente) && !/sans/i.test(l.fuente)
 
@@ -127,20 +92,35 @@ function papel(l: LineaPdf): string {
 
 /**
  * mupdf a veces junta en un bloque un párrafo y la pregunta que le sigue: se separan donde
- * cambia la letra. Los bloques con etiqueta ("DE MEMORAT: …"), los encabezados y los títulos van enteros.
+ * cambia la letra; y también varios párrafos de texto, que se separan donde una línea lleva la
+ * sangría de comienzo de párrafo. Los bloques con etiqueta ("DE MEMORAT: …"), los encabezados y
+ * los títulos van enteros.
  */
-function partir(bloque: BloquePdf): BloquePdf[] {
+function partir(bloque: BloquePdf, margen: number): BloquePdf[] {
   if (!bloque.length) return []
   const inicio = plano(limpiar(bloque[0].t))
   if (RE_ETIQUETA.test(inicio) || RE_DIA.test(inicio) || bloque[0].tam >= 12) return [bloque]
   const partes: BloquePdf[] = []
   for (const l of bloque) {
     const ultima = partes.at(-1)
-    if (ultima && papel(ultima[0]) === papel(l)) ultima.push(l)
+    const mismoPapel = ultima && papel(ultima[0]) === papel(l)
+    if (mismoPapel && !(papel(l) === 'serifa' && sangrada(l, margen))) ultima.push(l)
     else partes.push([l])
   }
   return partes
 }
+
+const sangrada = (l: LineaPdf, margen: number) => l.x - margen > SANGRIA
+
+/** Margen izquierdo del texto de la página: la x más a la izquierda de sus líneas con serifa. */
+function margenPagina(pagina: BloquePdf[]): number {
+  let m = Infinity
+  for (const b of pagina) for (const l of b) if (esSerifa(l) && l.tam >= 10) m = Math.min(m, l.x)
+  return m
+}
+
+/** Final de párrafo: lo que sigue sin sangría tras otro final no continúa el párrafo. */
+const RE_FIN_PARRAFO = /[.!?:…;"”»)]$/
 
 function nuevaLeccion(numero: number): LeccionPdf {
   return { numero, titulo: '', deStudiat: '', memorat: '', suplimentar: '', zilnic: '', diarias: [], dias: {} }
@@ -167,6 +147,9 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
   let dia: DiaPdf | null = null
   let diaId: Dia | null = null
   let ultimoTabla = false
+  // Palabras de toda la guía: deciden los guiones de corte dudosos
+  const voc: Vocabulario = vocabulario(paginas.flatMap((pg) => pg.flatMap((b) => b.map((l) => l.t))))
+  const unir = (lineas: string[]) => unirLineas(lineas, voc)
 
   const anadir = (tipo: TipoSegmento, texto: string) => {
     if (!dia || !texto) return
@@ -178,8 +161,9 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
     // Cada día empieza en su página: lo que no lleve encabezado no es del alumno
     dia = null
     diaId = null
+    const margen = margenPagina(pagina)
     // Fuera los pies de imprenta (letra diminuta) y las rayas de rellenar
-    for (const lineas of pagina.flatMap((b) => partir(b.filter((l) => l.tam >= 7 && limpiar(l.t))))) {
+    for (const lineas of pagina.flatMap((b) => partir(b.filter((l) => l.tam >= 7 && limpiar(l.t)), margen))) {
       if (!lineas.length) continue
       const primera = lineas[0]
       const texto1 = limpiar(primera.t)
@@ -197,7 +181,7 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
       if (!leccion) continue
       if (primera.tam >= 16) {
         // El título puede venir en varios bloques, siempre antes del sábado
-        if (!dia) leccion.titulo = unirLineas([leccion.titulo, ...lineas.filter((l) => l.tam >= 16).map((l) => l.t)])
+        if (!dia) leccion.titulo = unir([leccion.titulo, ...lineas.filter((l) => l.tam >= 16).map((l) => l.t)])
         continue
       }
       if (RE_SABAT.test(p)) {
@@ -211,7 +195,7 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
         diaId = DIA_DE_PALABRA[md[1]]
         // A veces el título va en la misma línea que la fecha
         const enLinea = texto1.slice(md[0].length).trim()
-        const titulo = unirLineas([enLinea, ...lineas.slice(1).filter((l) => l.tam >= 12).map((l) => l.t)])
+        const titulo = unir([enLinea, ...lineas.slice(1).filter((l) => l.tam >= 12).map((l) => l.t)])
         dia = { encabezado: texto1.slice(0, md[0].length).replace(/^\|\s*/, ''), titulo, segmentos: [], tablasOmitidas: 0 }
         leccion.dias[diaId] = dia
         ultimoTabla = false
@@ -220,9 +204,9 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
       if (!dia || !diaId) continue
 
       // Antes del contenido, las líneas en mayúsculas siguen el título (las pequeñas son un subtítulo)
-      const unido = unirLineas(lineas.map((l) => l.t))
+      const unido = unir(lineas.map((l) => l.t))
       if (!dia.segmentos.length && diaId !== 'Sabado' && !esSerifa(primera) && unido === unido.toUpperCase()) {
-        if (primera.tam >= 12) dia.titulo = unirLineas([dia.titulo, unido])
+        if (primera.tam >= 12) dia.titulo = unir([dia.titulo, unido])
         continue
       }
 
@@ -240,8 +224,14 @@ export function analizarGuia(paginas: BloquePdf[][]): LeccionPdf[] {
         // de la última (la letra cambia a mitad de palabra)
         if (diaId === 'Viernes' && leccion.zilnic) {
           const n = leccion.diarias.length
-          if (n) leccion.diarias[n - 1] = unirLineas([leccion.diarias[n - 1], ...lineas.map((l) => l.t)])
-        } else anadir('texto', unido)
+          if (n) leccion.diarias[n - 1] = unir([leccion.diarias[n - 1], ...lineas.map((l) => l.t)])
+        } else {
+          // Sin sangría y tras un párrafo sin terminar: es su continuación (bloque partido)
+          const previo = dia.segmentos.at(-1)
+          if (previo?.tipo === 'texto' && !sangrada(primera, margen) && !RE_FIN_PARRAFO.test(previo.texto)) {
+            previo.texto = unir([previo.texto, ...lineas.map((l) => l.t)])
+          } else anadir('texto', unido)
+        }
         continue
       }
       if (primera.tam < 10) {

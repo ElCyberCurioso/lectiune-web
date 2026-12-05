@@ -10,6 +10,7 @@ import { obtenerCapitulo, textoVersiculos } from '../biblia/cliente.ts'
 import { capitulosProyecto, citasDia, libroDeCita, repartirCitas } from '../modelo/citas.ts'
 import { contenidoLeccion, rellenarPrueba } from '../modelo/contenido.ts'
 import { DIAS_ORDEN, type Dia } from '../modelo/estructura.ts'
+import { textoPegado } from '../modelo/guiones.ts'
 import { abrirProyecto } from '../modelo/proyecto.ts'
 import { FICHERO_PLANTILLA, useGeneracionStore } from '../stores/generacion.ts'
 import { useNavegacionStore } from '../stores/navegacion.ts'
@@ -183,6 +184,19 @@ function ponerPregunta(tag: string, e: Event) {
     area.value = area.value.replace(/\r?\n|\r/g, ' ')
     area.setSelectionRange(cursor, cursor)
   }
+  leccion.value.campos_plan[tag] = area.value
+}
+
+/**
+ * Texto pegado con saltos de línea (copiado de un PDF): se unen las líneas de cada párrafo,
+ * se quitan los guiones de corte y queda un párrafo por línea.
+ */
+function pegarCampo(tag: string, e: ClipboardEvent) {
+  const crudo = e.clipboardData?.getData('text/plain') ?? ''
+  if (!/[\r\n]/.test(crudo)) return
+  e.preventDefault()
+  const area = e.target as HTMLTextAreaElement
+  area.setRangeText(textoPegado(crudo), area.selectionStart, area.selectionEnd, 'end')
   leccion.value.campos_plan[tag] = area.value
 }
 
@@ -458,6 +472,7 @@ async function generar() {
                   :value="leccion.campos_plan[e.tag] ?? ''"
                   @input="ponerCampo(e.tag, $event)"
                   @keydown.tab="tabular(e.tag, $event)"
+                  @paste="pegarCampo(e.tag, $event)"
                 ></textarea>
               </label>
             </template>

@@ -30,6 +30,19 @@ export function camposNumerados(l: Leccion): Record<string, string> {
   return campos
 }
 
+/**
+ * Varios párrafos en un campo (uno por línea): en Word, un salto de línea dentro del texto
+ * se vería como un espacio; cada párrafo nuevo va como un tabulador (salto de línea con
+ * sangría, igual que la tecla Tab en el campo).
+ */
+export function parrafosEnWord(valor: string): string {
+  return valor
+    .replace(/\r\n?/g, '\n')
+    .replace(/^\s*\n/, '')
+    .replace(/\s*\n\s*$/, '')
+    .replace(/[ \t ]*\n\s*/g, '\t')
+}
+
 /** Pares (tag, valor, línea en blanco) de un día, sin los tags del paso 2 ni las preguntas del viernes. */
 export function paresDia(l: Leccion, campos: Record<string, string>, dia: (typeof DIAS_ORDEN)[number]): ParContenido[] {
   const pares: ParContenido[] = []
@@ -42,7 +55,7 @@ export function paresDia(l: Leccion, campos: Record<string, string>, dia: (typeo
       pares.push(['referencia', stripPython(`${bib.libro} ${bib.capitulo}:${bib.rango}`), false])
       pares.push(['versiculoLeccion', bib.texto, true])
     } else {
-      pares.push([t, campos[t] ?? '', true])
+      pares.push([t, parrafosEnWord(campos[t] ?? ''), true])
     }
   }
   return pares

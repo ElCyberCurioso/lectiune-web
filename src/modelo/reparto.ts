@@ -1,5 +1,6 @@
 // Pegado inteligente: reparte un bloque de texto (de la guía o pegado) entre los campos de un día
 import type { Elemento } from './contenido.ts'
+import { parrafosDeLineas, vocabulario } from './guiones.ts'
 
 /** Párrafo con su número si empieza por "3. " (las preguntas de la guía van numeradas). */
 export interface Parrafo {
@@ -10,23 +11,17 @@ export interface Parrafo {
 }
 
 const RE_NUMERO = /^\s*\d{1,3}\s*[.)]\s+/
-// Guion de división de palabra a final de línea (no la raya "–")
-const RE_GUION_FINAL = /\p{L}-$/u
 
 /**
- * Une las líneas de cada párrafo (separados por líneas en blanco) y marca las preguntas:
- * las numeradas ("3. …") o, si no hay ninguna numerada, las que acaban en "?".
+ * Párrafos del texto (separados por líneas en blanco o, en texto copiado de un PDF, por la
+ * sangría o una línea final corta), con sus líneas unidas y sin guiones de corte; y marca las
+ * preguntas: las numeradas ("3. …") o, si no hay ninguna numerada, las que acaban en "?".
  */
 export function parrafosDeTexto(texto: string): Parrafo[] {
   const res: (Parrafo & { numerada: boolean })[] = []
-  for (const bloque of texto.replace(/\r\n?/g, '\n').split(/\n[ \t ]*\n/)) {
-    let unido = ''
-    for (const crudo of bloque.split('\n')) {
-      const linea = crudo.replace(/[ \t ]+/g, ' ').trim()
-      if (!linea) continue
-      unido = !unido ? linea : RE_GUION_FINAL.test(unido) ? unido + linea : `${unido} ${linea}`
-    }
-    if (!unido) continue
+  const voc = vocabulario([texto])
+  const bloques = texto.replace(/\r\n?/g, '\n').split(/\n[ \t ]*\n/)
+  for (const unido of bloques.flatMap((b) => parrafosDeLineas(b.split('\n'), voc))) {
     const numerada = RE_NUMERO.test(unido)
     const titulo = !res.length && unido.length <= 90 && !/[.?!:;,”"»]$/.test(unido)
     res.push({ texto: numerada ? unido.replace(RE_NUMERO, '') : unido, pregunta: false, titulo, numerada })
