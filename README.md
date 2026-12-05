@@ -14,7 +14,9 @@ El plan completo está en [docs/PLAN.md](docs/PLAN.md).
 
 Web publicada: https://elcybercurioso.github.io/lectiune-web/
 
-1. **Paso 1 – Filtrar PDF:** sube la guía del instructor y descarga `*_Filtrado.pdf`.
+1. **Paso 1 – Filtrar PDF:** sube la guía del instructor y descarga `*_Filtrado.pdf`. Con
+   «Recortar los bordes por las marcas de corte» (activado por defecto), cada página queda del
+   tamaño final tras el corte de imprenta, sin sangrado ni marcas (según la TrimBox del PDF).
 2. **Paso 2 – Generador Word:** rellena los datos generales y el número de lecciones.
 3. **Paso 2 → Editar Lección:** título del estudio, títulos de cada día y versículo del sábado.
 4. **Paso 3 – Estructura y contenido:** en cada día, «Editar estructura» añade, quita o mueve

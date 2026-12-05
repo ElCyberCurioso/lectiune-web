@@ -28,7 +28,7 @@ self.onmessage = async (e: MessageEvent<Tarea>) => {
       tarea.tipo === 'guia'
         ? guia(tarea.datos)
         : tarea.tipo === 'filtrar'
-        ? filtrarPdf(tarea.datos, (h, t) => progreso('filtrando', h, t))
+        ? filtrarPdf(tarea.datos, (h, t) => progreso('filtrando', h, t), tarea.opciones)
         : tarea.tipo === 'detectar'
           ? detectarEnPdf(tarea.datos, progreso)
           : crearAnexo(tarea.datos, tarea.apariciones, tarea.textos, tarea.opciones, progreso)

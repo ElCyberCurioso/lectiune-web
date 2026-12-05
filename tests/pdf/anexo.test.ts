@@ -77,6 +77,35 @@ describe('anexo sintético', () => {
     expect(mupdf.Document.openDocument(r.datos!, 'application/pdf').countPages()).toBe(2)
     expect(filtrarPdf(pdfSintetico([['nada']])).datos).toBeNull()
   })
+
+  it('filtrar recorta por la línea de corte (TrimBox) solo si se pide y si existe', () => {
+    // Página de imprenta: 30 pt de sangrado y marcas alrededor del tamaño final
+    const doc = mupdf.Document.openDocument(pdfSintetico([['Luni, 4 ianuarie'], ['Joi, 7 ianuarie']]), 'application/pdf').asPDF()!
+    const caja = (v: number[]) => {
+      const a = doc.newArray()
+      for (const n of v) a.push(n)
+      return a
+    }
+    doc.findPage(0).put('TrimBox', caja([30, 30, 565, 812]))
+    doc.findPage(0).put('BleedBox', caja([20, 20, 575, 822]))
+    const guia = doc.saveToBuffer('').asUint8Array().slice()
+    const cajas = (datos: Uint8Array) => {
+      const pdf = mupdf.Document.openDocument(datos, 'application/pdf').asPDF()!
+      return [0, 1].map((i) => pdf.loadPage(i).getBounds().map(Math.round))
+    }
+
+    const sin = filtrarPdf(guia)
+    expect(sin.recortadas).toBe(0)
+    expect(cajas(sin.datos!)).toEqual([[0, 0, 595, 842], [0, 0, 595, 842]])
+
+    const con = filtrarPdf(guia, undefined, { recortar: true })
+    expect(con.recortadas).toBe(1)
+    // La página sin TrimBox se queda igual
+    expect(cajas(con.datos!)).toEqual([[0, 0, 535, 782], [0, 0, 595, 842]])
+    // El texto sigue ahí tras recortar
+    const pdf = mupdf.Document.openDocument(con.datos!, 'application/pdf')
+    expect(leerPagina(pdf.loadPage(0)).texto).toContain('Luni, 4 ianuarie')
+  })
 })
 
 // ── Paridad con Python (material con derechos: solo en local) ─────────────
