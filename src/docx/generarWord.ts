@@ -87,6 +87,45 @@ export function reemplazosLeccion(p: Proyecto, i: number): Reemplazos {
   return reps
 }
 
+// ---- Qué plantilla es cada una: la de estudio lleva tags de lección; la portada, solo del trimestre ----
+
+export type RolPlantilla = 'inicial' | 'repetida' | null
+
+const DIAS = 'Sabado|Domingo|Lunes|Martes|Miercoles|Jueves|Viernes'
+const RE_TAG_LECCION = new RegExp(
+  `^<(numeroLeccion|fechaLeccion|fechaLeccionTotal|tituloEstudio|fecha(${DIAS})|contenido(${DIAS})|titulo(${DIAS})|preguntaDiaria\\d+|versiculoLeccion)>$`,
+)
+const RE_TAG_PORTADA = /^<(fechaInicioTrimestre|fechaFinTrimestre|tituloLeccion|trimestre|anio)>$/
+
+/** Rol que indican los tags de una plantilla (null si no se puede saber). */
+export function rolDeTags(tags: string[]): RolPlantilla {
+  if (tags.some((t) => RE_TAG_LECCION.test(t))) return 'repetida'
+  if (tags.some((t) => RE_TAG_PORTADA.test(t))) return 'inicial'
+  return null
+}
+
+export async function rolPlantilla(datos: DatosDocx): Promise<RolPlantilla> {
+  return rolDeTags(await tagsRestantes(await abrirDocumento(datos)))
+}
+
+/**
+ * Plantillas en su sitio: si la inicial tiene los tags de la de estudio y la repetida los de la
+ * portada (elegidas al revés), se intercambian para que la portada vaya una vez y el estudio se
+ * repita por lección. Con una sola dudosa no se cambia nada, pero se avisa.
+ */
+export async function ordenarPlantillas(plantillas: PlantillasPaso2): Promise<{ plantillas: PlantillasPaso2; avisos: AvisoDocx[] }> {
+  const { inicial, repetida } = plantillas
+  const rolInicial = inicial ? await rolPlantilla(inicial) : null
+  const rolRepetida = repetida ? await rolPlantilla(repetida) : null
+  if (rolInicial === 'repetida' && rolRepetida === 'inicial') {
+    return { plantillas: { inicial: repetida, repetida: inicial }, avisos: [{ codigo: 'plantillasIntercambiadas', params: {} }] }
+  }
+  const avisos: AvisoDocx[] = []
+  if (rolInicial === 'repetida') avisos.push({ codigo: 'plantillaDudosa', params: { clase: 'inicial' } })
+  if (rolRepetida === 'inicial') avisos.push({ codigo: 'plantillaDudosa', params: { clase: 'repetida' } })
+  return { plantillas, avisos }
+}
+
 /** Valida como el escritorio antes de generar. */
 export function validarPaso2(p: Proyecto, plantillas: PlantillasPaso2): void {
   if (!p.titulo_leccion || !p.trimestre || !p.anio) throw new ErrorDocx('faltanDatosGenerales')
@@ -111,10 +150,11 @@ export function avisosPreguntasSinTag(faltan: Map<string, number[]>): AvisoDocx[
 
 export async function generarDocumento(
   p: Proyecto,
-  plantillas: PlantillasPaso2,
+  elegidas: PlantillasPaso2,
   progreso?: (hecho: number, total: number) => void | Promise<void>,
 ): Promise<ResultadoDocx> {
-  validarPaso2(p, plantillas)
+  validarPaso2(p, elegidas)
+  const { plantillas, avisos: avisosPlantillas } = await ordenarPlantillas(elegidas)
   const n = p.lecciones.length
   const total = (p.usar_plantilla_inicial ? 1 : 0) + (p.usar_plantilla_repetida ? n : 0) + 1
   let hecho = 0
@@ -162,7 +202,7 @@ export async function generarDocumento(
     await compositor.anadir(doc)
   }
 
-  const avisos = [...compositor.avisos, ...avisosPreguntasSinTag(faltan)]
+  const avisos = [...avisosPlantillas, ...compositor.avisos, ...avisosPreguntasSinTag(faltan)]
   const olvidados = (await tagsRestantes(maestro)).filter((t) => !RE_TAG_PENDIENTE_PASO4.test(t))
   if (olvidados.length) avisos.push({ codigo: 'tagsSinSustituir', params: { tags: olvidados.join(' ') } })
 

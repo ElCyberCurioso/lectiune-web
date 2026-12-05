@@ -2,11 +2,13 @@
 import type { Proyecto } from '../modelo/tipos.ts'
 import { ErrorDocx } from './errores.ts'
 import { generarFinal } from './generarFinal.ts'
-import { generarDocumento, type DatosDocx } from './generarWord.ts'
+import { generarDocumento, rolPlantilla, type DatosDocx } from './generarWord.ts'
 
 export type TareaDocx =
   | { tipo: 'base'; proyecto: Proyecto; inicial: DatosDocx | null; repetida: DatosDocx | null }
   | { tipo: 'final'; proyecto: Proyecto; entrada: DatosDocx; nombre: string; estilos: DatosDocx | null }
+  /** Qué plantilla parece (portada o estudio), por sus tags */
+  | { tipo: 'rol'; datos: DatosDocx }
 
 export type RespuestaDocx =
   | { tipo: 'progreso'; hecho: number; total: number }
@@ -19,6 +21,10 @@ self.onmessage = async (e: MessageEvent<TareaDocx>) => {
   const tarea = e.data
   const progreso = (hecho: number, total: number) => responder({ tipo: 'progreso', hecho, total })
   try {
+    if (tarea.tipo === 'rol') {
+      responder({ tipo: 'fin', resultado: await rolPlantilla(tarea.datos) })
+      return
+    }
     const r =
       tarea.tipo === 'base'
         ? await generarDocumento(tarea.proyecto, { inicial: tarea.inicial, repetida: tarea.repetida }, progreso)

@@ -118,6 +118,12 @@ export default {
     repetida: 'Șablon repetat (studiu)',
     usarOtra: 'Folosește altul…',
     usarIncluida: 'Revino la cel inclus',
+    pareceOtra: {
+      inicial: 'Acest șablon pare cel de studiu (are etichetele fiecărei lecții): șablonul inițial se folosește o singură dată, ca copertă.',
+      repetida: 'Acest șablon pare coperta (are doar datele trimestrului): șablonul repetat se copiază o dată pentru fiecare lecție.',
+    },
+    intercambiar: 'Schimbă între ele inițialul și repetatul',
+    intercambiarNota: 'La generare, dacă sunt inversate, se folosesc oricum în ordinea corectă.',
     boton: 'Generare Document',
     descargar: 'Descarcă din nou {nombre}',
     restante: 'mai durează circa {s} s',
@@ -282,6 +288,8 @@ export default {
       sinContenido: 'Nu este nimic de generat: nu se folosește niciun șablon.',
     },
     avisos: {
+      plantillasIntercambiadas: 'Șabloanele inițial și repetat erau alese invers: coperta s-a folosit o dată, iar cel de studiu la fiecare lecție.',
+      plantillaDudosa: 'Șablonul ({clase}) nu pare cel potrivit; verificați șabloanele alese.',
       preguntaViernesSinTag: 'Șablonul nu are eticheta {tag}; întrebarea de vineri nu apare în lecțiile {lecciones}.',
       tagsSinSustituir: 'Etichete neînlocuite în document: {tags}',
       contenidoSinMarcador: 'Nu s-a găsit {tag}; conținutul lecției {leccion} nu a fost inserat.',

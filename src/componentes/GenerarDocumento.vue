@@ -12,7 +12,14 @@ import Icono from './Icono.vue'
 const { t } = useI18n()
 const store = useProyectoStore()
 const generacion = useGeneracionStore()
-onMounted(() => void generacion.cargar())
+onMounted(async () => {
+  await generacion.cargar()
+  await generacion.comprobarRoles()
+})
+
+/** La plantilla de este hueco parece la del otro (elegidas al revés). */
+const dudosa = (clase: ClasePlantilla) =>
+  (clase === 'inicial' && generacion.roles.inicial === 'repetida') || (clase === 'repetida' && generacion.roles.repetida === 'inicial')
 
 const plantillas: { clase: ClasePlantilla; usar: 'usar_plantilla_inicial' | 'usar_plantilla_repetida' }[] = [
   { clase: 'inicial', usar: 'usar_plantilla_inicial' },
@@ -81,7 +88,16 @@ function descargarOtraVez() {
                 <Icono nombre="restablecer" />{{ t('generar.usarIncluida') }}
               </button>
             </div>
+            <p v-if="dudosa(p.clase)" class="aviso-plantilla pequeno" role="alert">
+              <Icono nombre="alerta" />{{ t(`generar.pareceOtra.${p.clase}`) }}
+            </p>
           </div>
+        </div>
+        <div v-if="dudosa('inicial') || dudosa('repetida')" class="fila intercambiar">
+          <button type="button" class="pequeno" @click="generacion.intercambiar()">
+            <Icono nombre="restablecer" />{{ t('generar.intercambiar') }}
+          </button>
+          <span class="suave pequeno">{{ t('generar.intercambiarNota') }}</span>
         </div>
       </div>
 
@@ -141,6 +157,16 @@ function descargarOtraVez() {
 }
 .plantilla label {
   font-weight: 600;
+}
+.aviso-plantilla {
+  display: flex;
+  gap: 0.35rem;
+  align-items: flex-start;
+  margin: 0;
+  color: var(--aviso);
+}
+.intercambiar {
+  margin-top: 0.6rem;
 }
 .progreso {
   display: flex;

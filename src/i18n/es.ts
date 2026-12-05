@@ -118,6 +118,12 @@ export default {
     repetida: 'Plantilla repetida (estudio)',
     usarOtra: 'Usar otra…',
     usarIncluida: 'Volver a la incluida',
+    pareceOtra: {
+      inicial: 'Esta plantilla parece la de estudio (tiene los tags de cada lección): la inicial se usa una sola vez, como portada.',
+      repetida: 'Esta plantilla parece la portada (solo tiene los datos del trimestre): la repetida se copia una vez por lección.',
+    },
+    intercambiar: 'Intercambiar inicial y repetida',
+    intercambiarNota: 'Al generar, si están cruzadas se usan igualmente en su orden correcto.',
     boton: 'Generar Documento',
     descargar: 'Descargar de nuevo {nombre}',
     restante: 'quedan unos {s} s',
@@ -282,6 +288,8 @@ export default {
       sinContenido: 'No hay nada que generar: no se usa ninguna plantilla.',
     },
     avisos: {
+      plantillasIntercambiadas: 'Las plantillas inicial y repetida estaban elegidas al revés: se ha usado la portada una vez y la de estudio en cada lección.',
+      plantillaDudosa: 'La plantilla ({clase}) no parece la adecuada; revise las plantillas elegidas.',
       preguntaViernesSinTag: 'La plantilla no tiene el tag {tag}; la pregunta del viernes no aparece en las lecciones {lecciones}.',
       tagsSinSustituir: 'Tags sin sustituir en el documento: {tags}',
       contenidoSinMarcador: 'No se encontró {tag}; el contenido de la lección {leccion} no se ha insertado.',

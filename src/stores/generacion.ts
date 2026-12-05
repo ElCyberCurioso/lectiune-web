@@ -2,8 +2,8 @@
 import { createStore, del, get, set } from 'idb-keyval'
 import { defineStore } from 'pinia'
 import { reactive, shallowRef } from 'vue'
-import { ejecutarDocx } from '../docx/cliente.ts'
-import type { ResultadoDocx } from '../docx/generarWord.ts'
+import { detectarRol, ejecutarDocx } from '../docx/cliente.ts'
+import type { ResultadoDocx, RolPlantilla } from '../docx/generarWord.ts'
 import { TIPO_DOCX, abrirFichero } from '../io/archivos.ts'
 import type { Proyecto } from '../modelo/tipos.ts'
 
@@ -44,25 +44,47 @@ export const useGeneracionStore = defineStore('generacion', () => {
     })())
   }
 
+  /** Qué parece cada plantilla en uso (portada o estudio), para avisar si están cambiadas. */
+  const roles = reactive<Record<'inicial' | 'repetida', RolPlantilla>>({ inicial: null, repetida: null })
+
+  async function comprobarRol(clase: 'inicial' | 'repetida'): Promise<void> {
+    try {
+      roles[clase] = await detectarRol(await datos(clase))
+    } catch {
+      roles[clase] = null
+    }
+  }
+  const comprobarRoles = () => Promise.all([comprobarRol('inicial'), comprobarRol('repetida')])
+
+  async function guardarPropia(clase: ClasePlantilla, p: Plantilla | null): Promise<void> {
+    propias[clase] = p
+    try {
+      if (p) await set(clase, p, base())
+      else await del(clase, base())
+    } catch {
+      // sin IndexedDB: se usa igualmente en esta sesión
+    }
+    if (clase !== 'estilos') await comprobarRol(clase)
+  }
+
   async function usarOtra(clase: ClasePlantilla): Promise<void> {
     const elegido = await abrirFichero(TIPO_DOCX)
     if (!elegido) return
-    const p = { nombre: elegido.fichero.name, datos: await elegido.fichero.arrayBuffer() }
-    propias[clase] = p
-    try {
-      await set(clase, p, base())
-    } catch {
-      // se usa igualmente en esta sesión
-    }
+    await guardarPropia(clase, { nombre: elegido.fichero.name, datos: await elegido.fichero.arrayBuffer() })
   }
 
   async function usarIncluida(clase: ClasePlantilla): Promise<void> {
-    propias[clase] = null
-    try {
-      await del(clase, base())
-    } catch {
-      // sin IndexedDB no había nada guardado
-    }
+    await guardarPropia(clase, null)
+  }
+
+  /** Intercambia la plantilla inicial y la repetida (las incluidas pasan como ficheros propios). */
+  async function intercambiar(): Promise<void> {
+    await cargar()
+    const comoPropia = async (clase: 'inicial' | 'repetida'): Promise<Plantilla> =>
+      propias[clase] ?? { nombre: FICHERO_PLANTILLA[clase], datos: await datos(clase) }
+    const [inicial, repetida] = [await comoPropia('inicial'), await comoPropia('repetida')]
+    await guardarPropia('inicial', repetida)
+    await guardarPropia('repetida', inicial)
   }
 
   /** Bytes de la plantilla en uso. */
@@ -96,5 +118,5 @@ export const useGeneracionStore = defineStore('generacion', () => {
     return ejecutarDocx({ tipo: 'final', proyecto: p, entrada: entrada.datos.slice(), nombre: entrada.nombre, estilos }, progreso)
   }
 
-  return { propias, documento, cargar, usarOtra, usarIncluida, datos, generarBase, generarFinal }
+  return { propias, roles, documento, cargar, comprobarRoles, usarOtra, usarIncluida, intercambiar, datos, generarBase, generarFinal }
 })
