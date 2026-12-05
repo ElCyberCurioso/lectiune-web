@@ -83,6 +83,20 @@ describe('documento final', () => {
   })
 })
 
+describe('campos sueltos del viernes', () => {
+  it('"Suplimentar: <suplimentar>": la etiqueta sigue en negrita y el texto no', async () => {
+    const p = proyecto()
+    for (const l of p.lecciones) l.dia_configs.Viernes = { ...l.dia_configs.Viernes, tiene_suplimentar: true }
+    p.lecciones[0].campos_plan.suplimentar = 'Ellen G. White, cap. 3'
+    const par = parrafos(await xmlFinal(p)).find((x) => x.includes('Ellen G. White'))!
+    const runs = par.match(/<w:r>[\s\S]*?<\/w:r>/g)!
+    const run = (texto: string) => runs.find((r) => r.replace(/<[^>]+>/g, '').includes(texto))!
+    expect(run('Suplimentar')).toContain('<w:b/>')
+    expect(run('Ellen G. White')).not.toContain('<w:b/>')
+    expect(par.replace(/<[^>]+>/g, '')).toBe('Suplimentar: Ellen G. White, cap. 3')
+  })
+})
+
 describe('pendientes', () => {
   it('"Studiul zilnic" (activado por defecto) sin rellenar cuenta como pendiente', () => {
     const l = proyecto().lecciones[0]

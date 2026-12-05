@@ -41,6 +41,39 @@ export function sustituirTagsParrafo(p: Element, reemplazos: Reemplazos, encontr
 }
 
 /**
+ * Como `sustituirTagsParrafo` para un tag partido entre varios runs, pero sin tocar el formato
+ * del resto del párrafo: el valor va en el run donde empieza el tag (con lo que ese run tuviera
+ * delante), lo que sigue al tag se queda en el run donde acaba y los de en medio se vacían.
+ * (El escritorio juntaba todo el párrafo en el primer run, que podía ser p. ej. una etiqueta en
+ * negrita.) Devuelve si encontró el tag.
+ */
+export function sustituirTagEnSuRun(p: Element, tag: string, valor: string): boolean {
+  const lista = runs(p)
+  const textos = lista.map(textoRun)
+  const inicio = textos.join('').indexOf(tag)
+  if (inicio < 0) return false
+  const fin = inicio + tag.length
+  let pos = 0
+  let primero = -1
+  lista.forEach((r, i) => {
+    const t = textos[i]
+    const desde = pos
+    const hasta = pos + t.length
+    pos = hasta
+    if (hasta <= inicio || desde >= fin) return
+    const antes = desde < inicio ? t.slice(0, inicio - desde) : ''
+    const despues = hasta > fin ? t.slice(fin - desde) : ''
+    if (primero < 0) {
+      primero = i
+      ponerTextoRun(r, antes + valor + despues)
+    } else {
+      ponerTextoRun(r, despues)
+    }
+  })
+  return true
+}
+
+/**
  * `sustituir_tags_documento`: cuerpo, tablas y, por cada sección, su cabecera y su pie por
  * defecto. Como en python-docx, consultar la cabecera o el pie de la primera sección los crea
  * (vacíos) si el documento no tenía. Devuelve los tags que aparecían en el documento.

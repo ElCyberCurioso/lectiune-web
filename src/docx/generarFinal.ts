@@ -14,7 +14,7 @@ import { construirMapaEstilos, expandirContenido, limpiarReferenciasEstilo, type
 import { avisosPreguntasSinTag, versiculoSemana, type DatosDocx, type ResultadoDocx } from './generarWord.ts'
 import { RT } from './paquete.ts'
 import { parrafosParaSustituir, textoParrafo } from './parrafos.ts'
-import { limpiarTagsDocumento, sustituirTagsDocumento, sustituirTagsParrafo, tagsRestantes, type Reemplazos } from './tags.ts'
+import { limpiarTagsDocumento, sustituirTagEnSuRun, sustituirTagsDocumento, tagsRestantes, type Reemplazos } from './tags.ts'
 import { crearW, hijosW, quitar } from './xml.ts'
 
 /**
@@ -96,7 +96,8 @@ export function rellenarCamposViernes(doc: DocumentoWord, lecciones: Leccion[]):
         avisos.push({ codigo: 'campoViernesSinMarcador', params: { tag: c.marcador, leccion: String(i + 1) } })
         return
       }
-      sustituirTagsParrafo(par, { [c.marcador]: conCentinelas(valor) })
+      // El marcador suele venir partido entre runs: el texto, con el formato del run donde empieza
+      sustituirTagEnSuRun(par, c.marcador, conCentinelas(valor))
       usados.add(par)
     })
     for (const par of conMarcador) if (!usados.has(par)) quitar(par)
