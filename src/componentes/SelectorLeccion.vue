@@ -1,12 +1,22 @@
 <script setup lang="ts">
 // Un botón por lección para saltar directamente a cualquiera. Opcionalmente muestra el avance
 // (0–1) de cada una con una barrita.
+import { nextTick, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const indice = defineModel<number>({ required: true })
-const props = defineProps<{ total: number; rango?: (i: number) => string; progreso?: number[] }>()
+/** `compacto`: una sola fila más baja (panel pegado arriba); se desplaza si no caben todas. */
+const props = defineProps<{ total: number; rango?: (i: number) => string; progreso?: number[]; compacto?: boolean }>()
 
 const { t } = useI18n()
+
+// En una sola fila, la lección elegida siempre a la vista
+const lista = useTemplateRef<HTMLElement>('lista')
+watch([indice, () => props.compacto], async () => {
+  if (!props.compacto) return
+  await nextTick()
+  lista.value?.querySelectorAll('button')[indice.value]?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+})
 
 function titulo(i: number): string {
   const base = t('contenido.leccion', { n: i + 1 })
@@ -34,7 +44,7 @@ function teclas(e: KeyboardEvent) {
 </script>
 
 <template>
-  <div class="selector-leccion" role="tablist" :aria-label="t('leccion.elegir')" @keydown="teclas">
+  <div ref="lista" class="selector-leccion" :class="{ compacto }" role="tablist" :aria-label="t('leccion.elegir')" @keydown="teclas">
     <button
       v-for="i in total"
       :key="i"
@@ -59,6 +69,17 @@ function teclas(e: KeyboardEvent) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(2.9rem, 1fr));
   gap: 0.4rem;
+}
+.compacto {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+.compacto button {
+  flex: 0 0 2.6rem;
+  height: 2.2rem;
+  gap: 0.15rem;
 }
 button {
   position: relative;

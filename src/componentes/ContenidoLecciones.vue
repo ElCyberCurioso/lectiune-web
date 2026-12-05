@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Paso «Estructura y contenido»: bloques y contenido de cada día (la estructura se edita en el
 // propio día) y generación del documento final
-import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { ErrorDocx, type AvisoDocx } from '../docx/errores.ts'
@@ -49,6 +49,23 @@ const dias = computed(() => (leccion.value ? contenidoLeccion(leccion.value) : [
 const diasVista = computed(() =>
   DIAS_ORDEN.map((dia) => ({ dia, elementos: dias.value.find((d) => d.dia === dia)?.elementos ?? [] })),
 )
+
+// Panel de lecciones flotante: pegado arriba al desplazarse, en una fila compacta
+const centinela = useTemplateRef<HTMLElement>('centinela')
+const pegada = ref(false)
+let observador: IntersectionObserver | null = null
+watch(centinela, (el) => {
+  observador?.disconnect()
+  observador = null
+  if (!el) return
+  observador = new IntersectionObserver(([e]) => (pegada.value = !e.isIntersecting && e.boundingClientRect.top < 0))
+  observador.observe(el)
+})
+onBeforeUnmount(() => observador?.disconnect())
+
+function irA(i: number) {
+  if (i >= 0 && i < total.value) indice.value = i
+}
 
 // Grupos bíblicos desplegados (se montan al abrirlos) y días con la estructura en edición
 const abiertos = ref(new Set<string>())
@@ -357,12 +374,36 @@ async function generar() {
 
     <div v-if="!leccion" class="alerta"><Icono nombre="info" />{{ t('estructura.sinLecciones') }}</div>
     <template v-else>
-      <div class="tarjeta navegacion">
-        <div class="fila entre">
-          <h3 class="tarjeta-titulo">
-            {{ t('estructura.leccion', { n: indice + 1, total }) }}
-            <span class="suave pequeno normal">{{ rangoLeccion(store.proyecto.fecha_inicio, indice) }}</span>
-          </h3>
+      <!-- Marca dónde empieza el panel: cuando sale de la vista, el panel está pegado arriba -->
+      <div ref="centinela" class="centinela" aria-hidden="true"></div>
+      <div class="tarjeta navegacion" :class="{ pegada }">
+        <div class="fila entre cabecera-nav">
+          <span class="fila titulo-nav">
+            <button
+              type="button"
+              class="fantasma icono pequeno"
+              :disabled="indice === 0"
+              :aria-label="t('editor.anterior')"
+              :title="`${t('editor.anterior')} (Alt+←)`"
+              @click="irA(indice - 1)"
+            >
+              <Icono nombre="atras" />
+            </button>
+            <h3 class="tarjeta-titulo">
+              {{ t('estructura.leccion', { n: indice + 1, total }) }}
+              <span class="suave pequeno normal">{{ rangoLeccion(store.proyecto.fecha_inicio, indice) }}</span>
+            </h3>
+            <button
+              type="button"
+              class="fantasma icono pequeno"
+              :disabled="indice >= total - 1"
+              :aria-label="t('editor.siguiente')"
+              :title="`${t('editor.siguiente')} (Alt+→)`"
+              @click="irA(indice + 1)"
+            >
+              <Icono nombre="adelante" />
+            </button>
+          </span>
           <span class="fila">
             <span v-if="avance[indice]?.total" class="suave pequeno">
               {{ t('contenido.rellenados', { n: avance[indice].hechos, total: avance[indice].total }) }}
@@ -375,6 +416,7 @@ async function generar() {
           :total="total"
           :progreso="progresoLecciones"
           :rango="(i) => rangoLeccion(store.proyecto.fecha_inicio, i)"
+          :compacto="pegada"
         />
       </div>
 
@@ -567,10 +609,34 @@ async function generar() {
   gap: 0.35rem;
   align-items: center;
 }
+/* Panel de lecciones: flota arriba mientras se baja por los días */
+.centinela {
+  height: 0;
+}
 .navegacion {
+  position: sticky;
+  top: 0;
+  z-index: 6;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  transition: padding 0.15s, box-shadow 0.15s;
+}
+.navegacion.pegada {
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border-top-color: transparent;
+  border-radius: 0 0 var(--radio) var(--radio);
+  background: color-mix(in srgb, var(--superficie) 94%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--sombra-2);
+}
+.navegacion.pegada .tarjeta-titulo {
+  font-size: 0.95rem;
+}
+.titulo-nav {
+  gap: 0.25rem;
+  flex-wrap: nowrap;
 }
 .navegacion .tarjeta-titulo {
   margin: 0;
