@@ -4,15 +4,17 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
-  MAX_PREGUNTAS_DIARIAS, MAX_TEXTOS, acotar, bloquesEditor, contenidoPerdido, editarDia, minimoTextos, operaciones,
+  MAX_PREGUNTAS_DIARIAS, MAX_TEXTOS, acotar, bloquesEditor, minimoTextos, operaciones,
   fijasDe, reubicable, tagsDeBloques, tiposPermitidos, type CambioDia, type Fijas,
 } from '../modelo/disenador.ts'
 import { configPorDefecto, tagsDia, type Dia } from '../modelo/estructura.ts'
 import type { Leccion } from '../modelo/tipos.ts'
 import Icono from './Icono.vue'
 import InsertarBloque from './InsertarBloque.vue'
+import { cambiarEstructura } from './cambiarEstructura.ts'
 
-const props = defineProps<{ leccion: Leccion; dia: Dia; compacto?: boolean }>()
+/** `soloFijas`: solo la fila de secciones fijas (título, versículo, preguntas diarias…). */
+const props = defineProps<{ leccion: Leccion; dia: Dia; compacto?: boolean; soloFijas?: boolean }>()
 const emit = defineEmits<{ cambiado: [] }>()
 const { t } = useI18n()
 
@@ -35,17 +37,10 @@ const casillas = computed<(keyof Omit<Fijas, 'num_preguntas'>)[]>(() =>
 )
 
 /** Una vez aceptado el aviso de estructura antigua, no se repite mientras se edita el día. */
-let desalineadoAceptado = false
+const aceptados = new Set<Dia>()
 
 function aplicar(cambio: CambioDia) {
-  if (!movible.value && diaConContenido.value && !desalineadoAceptado) {
-    if (!confirm(t('estructura.confirmarDesalineado'))) return
-    desalineadoAceptado = true
-  }
-  const perdidos = contenidoPerdido(props.leccion, props.dia, cambio)
-  if (perdidos.length && !confirm(t('estructura.confirmarPerdida', { n: perdidos.length, tags: perdidos.join(', ') }))) return
-  editarDia(props.leccion, props.dia, cambio)
-  emit('cambiado')
+  if (cambiarEstructura(props.leccion, props.dia, cambio, t, aceptados)) emit('cambiado')
 }
 
 const anadir = (posicion: number, tipo: Parameters<typeof operaciones.anadir>[2]) =>
@@ -84,7 +79,7 @@ const huecosEscritos = (huecos: string[]) => huecos.filter(escrito).length
 
 <template>
   <div class="editor-dia" :class="{ compacto }">
-    <template v-if="!compacto">
+    <template v-if="!compacto || soloFijas">
       <div class="fila fijas">
         <span class="suave pequeno">{{ t('estructura.fijas') }}:</span>
         <label v-for="clave in casillas" :key="clave" class="casilla">
@@ -102,6 +97,8 @@ const huecosEscritos = (huecos: string[]) => huecos.filter(escrito).length
           />
         </label>
       </div>
+    </template>
+    <template v-if="!compacto && !soloFijas">
       <p v-if="!movible && diaConContenido" class="alerta aviso pequeno"><Icono nombre="alerta" />{{ t('estructura.noReubicable') }}</p>
 
       <template v-for="(b, i) in bloques" :key="i">
@@ -143,8 +140,10 @@ const huecosEscritos = (huecos: string[]) => huecos.filter(escrito).length
         </div>
       </template>
     </template>
-    <p v-if="compacto" class="suave pequeno">{{ t('estructura.sinBloques') }}</p>
-    <InsertarBloque final :tipos="tipos" @anadir="anadir(bloques.length, $event)" />
+    <template v-if="!soloFijas">
+      <p v-if="compacto" class="suave pequeno">{{ t('estructura.sinBloques') }}</p>
+      <InsertarBloque final :tipos="tipos" @anadir="anadir(bloques.length, $event)" />
+    </template>
   </div>
 </template>
 

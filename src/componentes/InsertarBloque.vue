@@ -4,13 +4,14 @@ import { useI18n } from 'vue-i18n'
 import type { TipoBloque } from '../modelo/estructura.ts'
 import Icono from './Icono.vue'
 
-defineProps<{ tipos: TipoBloque[]; final?: boolean }>()
+/** `discreto`: entre los campos del día, casi invisible hasta pasar por encima. */
+defineProps<{ tipos: TipoBloque[]; final?: boolean; discreto?: boolean }>()
 const emit = defineEmits<{ anadir: [tipo: TipoBloque] }>()
 const { t } = useI18n()
 </script>
 
 <template>
-  <div class="insertar" :class="{ final }">
+  <div class="insertar" :class="{ final, discreto }">
     <span class="linea" aria-hidden="true"></span>
     <button v-for="tipo in tipos" :key="tipo" type="button" class="anadir pequeno" :class="tipo" @click="emit('anadir', tipo)">
       <Icono nombre="mas" />{{ t(`estructura.tipo.${tipo}`) }}
@@ -31,6 +32,22 @@ const { t } = useI18n()
 .insertar:focus-within,
 .insertar.final {
   opacity: 1;
+}
+.insertar.discreto {
+  margin: -0.45rem 0;
+  opacity: 0.18;
+}
+.insertar.discreto.final {
+  margin: 0;
+  opacity: 0.45;
+}
+.insertar.discreto:hover,
+.insertar.discreto:focus-within {
+  opacity: 1;
+}
+.discreto .anadir {
+  padding: 0 0.45rem;
+  font-size: 0.72rem;
 }
 .linea {
   flex: 1;

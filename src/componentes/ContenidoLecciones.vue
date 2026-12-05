@@ -26,8 +26,12 @@ import type { Elemento } from '../modelo/contenido.ts'
 import { vAutoalto } from '../directivas/autoalto.ts'
 import BloqueBiblico from './BloqueBiblico.vue'
 import EditorDia from './EditorDia.vue'
+import { cambiarEstructura } from './cambiarEstructura.ts'
+import { MAX_TEXTOS, bloquesEditor, minimoTextos, operaciones, tagsDeBloques, tiposPermitidos, type CambioDia } from '../modelo/disenador.ts'
+import { configPorDefecto, type TipoBloque } from '../modelo/estructura.ts'
 import HerramientasEstructura from './HerramientasEstructura.vue'
 import IndiceLeccion from './IndiceLeccion.vue'
+import InsertarBloque from './InsertarBloque.vue'
 import Icono from './Icono.vue'
 import SelectorLeccion from './SelectorLeccion.vue'
 import ZonaFichero from './ZonaFichero.vue'
@@ -113,6 +117,44 @@ function alternarEdicion(dia: Dia) {
 }
 
 /** Tras cambiar la estructura de un día, los grupos bíblicos se vuelven a montar. */
+// ---- Estructura desde el propio día: insertar, mover y quitar bloques y sus textos bíblicos ----
+/** Bloques de cada día y los tags de cada uno (para saber a qué bloque pertenece un campo). */
+const estructuras = computed(() =>
+  Object.fromEntries(
+    DIAS_ORDEN.map((dia) => {
+      const cfg = leccion.value?.dia_configs[dia] ?? configPorDefecto(dia)
+      const bloques = bloquesEditor(cfg, dia)
+      return [dia, { bloques, tags: tagsDeBloques(dia, bloques) }]
+    }),
+  ) as Record<Dia, { bloques: ReturnType<typeof bloquesEditor>; tags: ReturnType<typeof tagsDeBloques> }>,
+)
+/** Índice del bloque cuyo campo propio es `tag` (-1 si no es de un bloque). */
+const bloqueDe = (dia: Dia, tag: string) => estructuras.value[dia].tags.findIndex((b) => b.propio === tag)
+/** Días con el aviso de estructura antigua ya aceptado (se olvida al cambiar de lección). */
+const desalineadosAceptados = new Set<Dia>()
+watch(indice, () => desalineadosAceptados.clear())
+
+function aplicarEn(dia: Dia, cambio: CambioDia): boolean {
+  if (!cambiarEstructura(leccion.value, dia, cambio, t, desalineadosAceptados)) return false
+  alCambiarEstructura(dia)
+  return true
+}
+/** Inserta un bloque y lleva el cursor a su campo. */
+async function insertarEn(dia: Dia, posicion: number, tipo: TipoBloque) {
+  if (!aplicarEn(dia, operaciones.anadir(estructuras.value[dia].bloques, posicion, tipo))) return
+  await nextTick()
+  const tag = estructuras.value[dia].tags[posicion]?.propio
+  const campo = tag ? document.querySelector<HTMLElement>(`[data-tag="${CSS.escape(tag)}"]`) : null
+  campo?.querySelector('textarea')?.focus()
+}
+const moverEn = (dia: Dia, i: number, paso: -1 | 1) => aplicarEn(dia, operaciones.mover(estructuras.value[dia].bloques, i, paso))
+const quitarEn = (dia: Dia, i: number) => aplicarEn(dia, operaciones.quitar(estructuras.value[dia].bloques, i))
+function textosEn(dia: Dia, i: number, paso: -1 | 1) {
+  const b = estructuras.value[dia].bloques[i]
+  const n = Math.min(MAX_TEXTOS, Math.max(minimoTextos(b.tipo), b.num_textos + paso))
+  if (n !== b.num_textos) aplicarEn(dia, operaciones.textos(estructuras.value[dia].bloques, i, n))
+}
+
 function alCambiarEstructura(dia: Dia) {
   for (const clave of [...abiertos.value]) if (clave.startsWith(`${dia}-`)) abiertos.value.delete(clave)
   versionBiblica.value++
@@ -518,6 +560,12 @@ async function generar() {
           />
           <div v-else class="pila campos">
             <template v-for="(e, i) in d.elementos" :key="`${d.dia}-${i}`">
+              <InsertarBloque
+                v-if="e.tipo !== 'biblico' && bloqueDe(d.dia, e.tag) >= 0"
+                discreto
+                :tipos="tiposPermitidos(d.dia)"
+                @anadir="insertarEn(d.dia, bloqueDe(d.dia, e.tag), $event)"
+              />
               <div v-if="e.tipo === 'biblico'" class="grupo" :data-grupo="`${d.dia}-${i}`">
                 <button
                   type="button"
@@ -565,6 +613,51 @@ async function generar() {
                     <button type="button" class="fantasma icono mini" :title="`${t('contenido.negrita')} (Ctrl+B)`" :aria-label="t('contenido.negrita')" @mousedown.prevent @click="marcarDesde(e.tag, $event, '**')"><b>{{ t('contenido.letraNegrita') }}</b></button>
                     <button type="button" class="fantasma icono mini" :title="`${t('contenido.cursiva')} (Ctrl+I)`" :aria-label="t('contenido.cursiva')" @mousedown.prevent @click="marcarDesde(e.tag, $event, '*')"><i>{{ t('contenido.letraCursiva') }}</i></button>
                   </span>
+                  <!-- Estructura: textos bíblicos tras el bloque, mover y quitar -->
+                  <span v-if="bloqueDe(d.dia, e.tag) >= 0" class="acciones-bloque">
+                    <span v-if="e.tipo !== 'texto'" class="num-biblicos" :title="t('estructura.textosTras')">
+                      <button
+                        type="button"
+                        class="fantasma icono mini"
+                        :disabled="estructuras[d.dia].bloques[bloqueDe(d.dia, e.tag)].num_textos <= minimoTextos(e.tipo)"
+                        :aria-label="t('estructura.menosTextos')"
+                        :title="t('estructura.menosTextos')"
+                        @click.prevent="textosEn(d.dia, bloqueDe(d.dia, e.tag), -1)"
+                      >−</button>
+                      <Icono nombre="biblia" />{{ estructuras[d.dia].bloques[bloqueDe(d.dia, e.tag)].num_textos }}
+                      <button
+                        type="button"
+                        class="fantasma icono mini"
+                        :disabled="estructuras[d.dia].bloques[bloqueDe(d.dia, e.tag)].num_textos >= MAX_TEXTOS"
+                        :aria-label="t('estructura.masTextos')"
+                        :title="t('estructura.masTextos')"
+                        @click.prevent="textosEn(d.dia, bloqueDe(d.dia, e.tag), 1)"
+                      >+</button>
+                    </span>
+                    <button
+                      type="button"
+                      class="fantasma icono mini"
+                      :disabled="bloqueDe(d.dia, e.tag) === 0"
+                      :title="t('estructura.subir')"
+                      :aria-label="t('estructura.subir')"
+                      @click.prevent="moverEn(d.dia, bloqueDe(d.dia, e.tag), -1)"
+                    ><Icono nombre="arriba" /></button>
+                    <button
+                      type="button"
+                      class="fantasma icono mini"
+                      :disabled="bloqueDe(d.dia, e.tag) === estructuras[d.dia].bloques.length - 1"
+                      :title="t('estructura.bajar')"
+                      :aria-label="t('estructura.bajar')"
+                      @click.prevent="moverEn(d.dia, bloqueDe(d.dia, e.tag), 1)"
+                    ><Icono nombre="abajo" /></button>
+                    <button
+                      type="button"
+                      class="fantasma icono mini peligro"
+                      :title="t('estructura.quitar')"
+                      :aria-label="t('estructura.quitar')"
+                      @click.prevent="quitarEn(d.dia, bloqueDe(d.dia, e.tag))"
+                    ><Icono nombre="papelera" /></button>
+                  </span>
                 </span>
                 <!-- Pregunta: una sola línea lógica que se parte en varias si no cabe -->
                 <textarea
@@ -593,6 +686,12 @@ async function generar() {
                 ></textarea>
               </label>
             </template>
+            <InsertarBloque
+              final
+              discreto
+              :tipos="tiposPermitidos(d.dia)"
+              @anadir="insertarEn(d.dia, estructuras[d.dia].bloques.length, $event)"
+            />
             <!-- Marcadores sueltos del viernes en la plantilla ("Suplimentar:", "<studiul zilnic>"…) -->
             <div v-if="d.dia === 'Viernes' && camposViernes.length" class="pila extras-viernes">
               <label v-for="c in camposViernes" :key="c.campo" class="campo texto" :data-tag="c.campo">
@@ -618,6 +717,15 @@ async function generar() {
               </label>
             </div>
           </div>
+          <!-- Secciones fijas del día (título, versículo, preguntas diarias…) -->
+          <EditorDia
+            v-if="!editando.has(d.dia)"
+            solo-fijas
+            class="fijas-dia"
+            :leccion="leccion"
+            :dia="d.dia"
+            @cambiado="alCambiarEstructura(d.dia)"
+          />
         </fieldset>
         <HerramientasEstructura :indice="indice" />
       </div>
@@ -833,6 +941,37 @@ fieldset[data-dia] > legend {
   padding: 0 0.35rem;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 0.9rem;
+}
+/* Controles de estructura en cada campo */
+.acciones-bloque {
+  display: inline-flex;
+  gap: 0.1rem;
+  align-items: center;
+  padding-left: 0.4rem;
+  border-left: 1px solid var(--borde);
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+.campo:hover .acciones-bloque,
+.campo:focus-within .acciones-bloque {
+  opacity: 1;
+}
+.num-biblicos {
+  display: inline-flex;
+  gap: 0.15rem;
+  align-items: center;
+  margin-right: 0.3rem;
+  font-weight: 600;
+}
+.acciones-bloque .mini {
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.3rem;
+}
+.fijas-dia {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--borde);
 }
 .extras-viernes {
   margin-top: 0.4rem;
