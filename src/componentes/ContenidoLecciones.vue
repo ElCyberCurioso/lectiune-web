@@ -719,6 +719,12 @@ async function generar() {
 .con-indice [data-grupo] {
   scroll-margin-top: calc(var(--alto-panel, 0px) + 0.75rem);
 }
+/* Nombre de cada día, bien visible */
+fieldset[data-dia] > legend {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
 /* Aquí la barra de generar va al final de la página, sin flotar sobre los días */
 .barra-accion {
   position: static;
