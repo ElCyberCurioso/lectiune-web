@@ -26,6 +26,7 @@ import { vAutoalto } from '../directivas/autoalto.ts'
 import BloqueBiblico from './BloqueBiblico.vue'
 import EditorDia from './EditorDia.vue'
 import HerramientasEstructura from './HerramientasEstructura.vue'
+import IndiceLeccion from './IndiceLeccion.vue'
 import Icono from './Icono.vue'
 import SelectorLeccion from './SelectorLeccion.vue'
 import ZonaFichero from './ZonaFichero.vue'
@@ -62,6 +63,19 @@ watch(centinela, (el) => {
   observador.observe(el)
 })
 onBeforeUnmount(() => observador?.disconnect())
+
+// Alto del panel flotante: el índice se pega debajo y los saltos no quedan tapados
+const panel = useTemplateRef<HTMLElement>('panel')
+const altoPanel = ref(0)
+let medidor: ResizeObserver | null = null
+watch(panel, (el) => {
+  medidor?.disconnect()
+  medidor = null
+  if (!el) return
+  medidor = new ResizeObserver(() => (altoPanel.value = el.offsetHeight))
+  medidor.observe(el)
+})
+onBeforeUnmount(() => medidor?.disconnect())
 
 function irA(i: number) {
   if (i >= 0 && i < total.value) indice.value = i
@@ -376,7 +390,7 @@ async function generar() {
     <template v-else>
       <!-- Marca dónde empieza el panel: cuando sale de la vista, el panel está pegado arriba -->
       <div ref="centinela" class="centinela" aria-hidden="true"></div>
-      <div class="tarjeta navegacion" :class="{ pegada }">
+      <div ref="panel" class="tarjeta navegacion" :class="{ pegada }">
         <div class="fila entre cabecera-nav">
           <span class="fila titulo-nav">
             <button
@@ -420,9 +434,11 @@ async function generar() {
         />
       </div>
 
+      <div class="con-indice" :style="{ '--alto-panel': `${altoPanel}px` }">
+      <div class="rejilla">
       <div :key="indice" class="pila">
         <p class="suave pequeno">{{ t('contenido.ayuda') }}</p>
-        <fieldset v-for="d in diasVista" :key="d.dia" :class="{ editando: editando.has(d.dia) }">
+        <fieldset v-for="d in diasVista" :key="d.dia" :data-dia="d.dia" :class="{ editando: editando.has(d.dia) }">
           <legend>{{ t(`dias.${d.dia}`) }}</legend>
           <div class="fila rellenar">
             <template v-if="d.elementos.length && !editando.has(d.dia)">
@@ -453,7 +469,7 @@ async function generar() {
           />
           <div v-else class="pila campos">
             <template v-for="(e, i) in d.elementos" :key="`${d.dia}-${i}`">
-              <div v-if="e.tipo === 'biblico'" class="grupo">
+              <div v-if="e.tipo === 'biblico'" class="grupo" :data-grupo="`${d.dia}-${i}`">
                 <button
                   type="button"
                   class="desplegar"
@@ -545,6 +561,11 @@ async function generar() {
         </fieldset>
         <HerramientasEstructura :indice="indice" />
       </div>
+      <aside class="lateral-indice">
+        <IndiceLeccion :key="indice" :leccion="leccion" :dias="diasVista" :campos-viernes="camposViernes" />
+      </aside>
+      </div>
+      </div>
     </template>
 
     <RevisionPendientes />
@@ -633,6 +654,35 @@ async function generar() {
 }
 .navegacion.pegada .tarjeta-titulo {
   font-size: 0.95rem;
+}
+/* Contenido de la lección con su índice a la derecha (solo si hay sitio) */
+.con-indice {
+  container-type: inline-size;
+}
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  gap: 1.25rem;
+  align-items: start;
+}
+.lateral-indice {
+  position: sticky;
+  top: calc(var(--alto-panel, 0px) + 0.75rem);
+  max-height: calc(100vh - var(--alto-panel, 0px) - 1.5rem);
+  overflow-y: auto;
+}
+@container (max-width: 52rem) {
+  .rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lateral-indice {
+    display: none;
+  }
+}
+.con-indice fieldset,
+.con-indice [data-tag],
+.con-indice [data-grupo] {
+  scroll-margin-top: calc(var(--alto-panel, 0px) + 0.75rem);
 }
 .titulo-nav {
   gap: 0.25rem;

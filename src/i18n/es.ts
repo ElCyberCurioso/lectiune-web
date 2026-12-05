@@ -206,6 +206,8 @@ export default {
     texto: 'Texto {n}',
     pregunta: 'Pregunta {n}',
     diaria: 'Pregunta diaria {n}',
+    indice: 'Índice',
+    indiceVacio: '(sin partes)',
     biblicos: 'Textos bíblicos ({n})',
     conTexto: '— {n} con texto',
     copiar: 'Copiar',

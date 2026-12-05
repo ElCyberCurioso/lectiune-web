@@ -206,6 +206,8 @@ export default {
     texto: 'Text {n}',
     pregunta: 'Întrebarea {n}',
     diaria: 'Întrebare zilnică {n}',
+    indice: 'Cuprins',
+    indiceVacio: '(fără părți)',
     biblicos: 'Texte biblice ({n})',
     conTexto: '— {n} cu text',
     copiar: 'Copiază',
