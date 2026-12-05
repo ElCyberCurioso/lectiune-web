@@ -2,8 +2,10 @@
 import { contenidoLeccion } from './contenido.ts'
 import { DIAS_ORDEN, tagsDia, type Dia } from './estructura.ts'
 import type { Leccion } from './tipos.ts'
+import { camposViernesActivos } from './viernes.ts'
 
-export type TipoPendiente = 'tituloEstudio' | 'titulo' | 'versiculo' | 'texto' | 'pregunta' | 'conclusion' | 'biblico'
+export type TipoPendiente =
+  | 'tituloEstudio' | 'titulo' | 'versiculo' | 'texto' | 'pregunta' | 'conclusion' | 'biblico' | 'studiulZilnic' | 'suplimentar'
 
 export interface Pendiente {
   dia: Dia | null
@@ -38,6 +40,12 @@ export function pendientesLeccion(l: Leccion): Pendiente[] {
       } else if (vacio(l.campos_plan[e.tag])) {
         res.push({ dia, tag: e.tag, tipo: e.tipo, donde: 'contenido' })
       }
+    }
+  }
+  // Campos sueltos del viernes activados en su estructura ("Studiul zilnic", "Suplimentar")
+  if (l.dia_configs.Viernes) {
+    for (const c of camposViernesActivos(l.dia_configs.Viernes)) {
+      if (vacio(l.campos_plan[c.campo])) res.push({ dia: 'Viernes', tag: c.campo, tipo: c.campo, donde: 'contenido' })
     }
   }
   return res

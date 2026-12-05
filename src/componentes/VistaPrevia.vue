@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { contenidoLeccion } from '../modelo/contenido.ts'
 import type { Leccion } from '../modelo/tipos.ts'
 import Icono from './Icono.vue'
+import TextoFormato from './TextoFormato.vue'
 
 const props = defineProps<{ leccion: Leccion; numero: number; rango: string }>()
 const emit = defineEmits<{ cerrar: [] }>()
@@ -16,6 +17,9 @@ const dias = computed(() => contenidoLeccion(props.leccion))
 const versiculo = computed(() => campo('versiculoLeccion'))
 const referencia = computed(() => campo('referencia'))
 const titulo = computed(() => props.leccion.titulo_estudio.trim() || campo('tituloEstudio'))
+
+/** Las preguntas del viernes van numeradas desde 1 en cada lección. */
+const numeroViernes = (tag: string) => Number(tag.slice('preguntaDiaria'.length)) || 0
 
 function cita(tag: string): string {
   const b = props.leccion.textos_biblicos[tag]
@@ -34,7 +38,8 @@ onMounted(() => dialogo.value?.showModal())
     <article lang="ro">
       <h1 :class="{ falta: !titulo }">{{ titulo || t('vista.sinTitulo') }}</h1>
       <blockquote v-if="versiculo || referencia" class="versiculo">
-        {{ versiculo }} <cite v-if="referencia">({{ referencia }})</cite>
+        {{ versiculo }}
+        <cite v-if="referencia">{{ referencia }}</cite>
       </blockquote>
       <section v-for="d in dias" :key="d.dia">
         <h2>
@@ -49,9 +54,14 @@ onMounted(() => dialogo.value?.showModal())
             </blockquote>
           </template>
           <p v-else-if="e.tipo === 'pregunta'" class="pregunta" :class="{ falta: !campo(e.tag) }">
-            <b>{{ e.numero !== null ? `${e.numero}.` : '•' }}</b> {{ campo(e.tag) || t('vista.vacio', { tag: e.tag }) }}
+            <b>{{ e.numero ?? numeroViernes(e.tag) }}.</b>
+            <TextoFormato v-if="campo(e.tag)" :texto="campo(e.tag)" />
+            <template v-else>{{ t('vista.vacio', { tag: e.tag }) }}</template>
           </p>
-          <p v-else class="texto" :class="[e.tipo, { falta: !campo(e.tag) }]">{{ campo(e.tag) || t('vista.vacio', { tag: e.tag }) }}</p>
+          <p v-else class="texto" :class="[e.tipo, { falta: !campo(e.tag) }]">
+            <TextoFormato v-if="campo(e.tag)" :texto="campo(e.tag)" />
+            <template v-else>{{ t('vista.vacio', { tag: e.tag }) }}</template>
+          </p>
         </template>
       </section>
     </article>
@@ -118,6 +128,13 @@ blockquote {
   text-align: center;
   font-style: italic;
   border: none;
+}
+/* La referencia, en su propia línea y a la derecha (como en el documento) */
+.versiculo cite {
+  display: block;
+  font-style: normal;
+  font-weight: 600;
+  text-align: right;
 }
 .biblico {
   display: flex;

@@ -27,7 +27,7 @@ async function mostrar() {
 }
 defineExpose({ mostrar, total })
 
-const TIPOS: TipoPendiente[] = ['tituloEstudio', 'titulo', 'versiculo', 'texto', 'pregunta', 'conclusion', 'biblico']
+const TIPOS: TipoPendiente[] = ['tituloEstudio', 'titulo', 'versiculo', 'texto', 'pregunta', 'conclusion', 'biblico', 'suplimentar', 'studiulZilnic']
 const nombreTipo = (tipo: TipoPendiente) => t(`revision.tipo.${tipo}`)
 
 function lineaResumen(p: Pendiente[]): string {

@@ -5,11 +5,13 @@ import { DIAS_ORDEN, tagsDia } from '../modelo/estructura.ts'
 import { sinExtension, stripPython } from '../modelo/python.ts'
 import type { Leccion, Proyecto } from '../modelo/tipos.ts'
 import { CAMPOS_VIERNES, camposViernesActivos } from '../modelo/viernes.ts'
+import { conCentinelas } from '../modelo/formato.ts'
+import { aplicarCentinelas, referenciaAparte } from './formato.ts'
 import type { Element } from '@xmldom/xmldom'
 import { abrirDocumento, type DocumentoWord } from './documento.ts'
 import type { AvisoDocx } from './errores.ts'
 import { construirMapaEstilos, expandirContenido, limpiarReferenciasEstilo, type ParContenido } from './expandir.ts'
-import { avisosPreguntasSinTag, type DatosDocx, type ResultadoDocx } from './generarWord.ts'
+import { avisosPreguntasSinTag, versiculoSemana, type DatosDocx, type ResultadoDocx } from './generarWord.ts'
 import { RT } from './paquete.ts'
 import { parrafosParaSustituir, textoParrafo } from './parrafos.ts'
 import { limpiarTagsDocumento, sustituirTagsDocumento, sustituirTagsParrafo, tagsRestantes, type Reemplazos } from './tags.ts'
@@ -34,6 +36,10 @@ export function camposNumerados(l: Leccion): Record<string, string> {
   }
   return campos
 }
+
+/** Tags de las preguntas del viernes de una lección, en orden. */
+export const preguntasViernes = (l: Leccion): string[] =>
+  tagsDia(l.dia_configs.Viernes, 'Viernes').filter((t) => t.startsWith('preguntaDiaria'))
 
 /**
  * Varios párrafos en un campo (uno por línea): cada uno va en su propio párrafo de Word, con
@@ -90,7 +96,7 @@ export function rellenarCamposViernes(doc: DocumentoWord, lecciones: Leccion[]):
         avisos.push({ codigo: 'campoViernesSinMarcador', params: { tag: c.marcador, leccion: String(i + 1) } })
         return
       }
-      sustituirTagsParrafo(par, { [c.marcador]: valor })
+      sustituirTagsParrafo(par, { [c.marcador]: conCentinelas(valor) })
       usados.add(par)
     })
     for (const par of conMarcador) if (!usados.has(par)) quitar(par)
@@ -175,14 +181,17 @@ export async function generarFinal(
     await noEstirarSaltosDeLinea(doc)
   }
 
-  // Preguntas del viernes (renombradas por lección en el paso 2)
+  // Preguntas del viernes (renombradas por lección en el paso 2), numeradas desde 1 en cada lección
   const reps: Reemplazos = {}
   lecciones.forEach(({ l, campos }, i) => {
-    for (const tag of tagsDia(l.dia_configs.Viernes, 'Viernes')) {
-      if (tag.startsWith('preguntaDiaria')) reps[`<${tag}Leccion${i + 1}>`] = campos[tag] ?? ''
+    for (const [k, tag] of preguntasViernes(l).entries()) {
+      const valor = campos[tag] ?? ''
+      reps[`<${tag}Leccion${i + 1}>`] = valor ? conCentinelas(`${k + 1}. ${valor}`) : ''
     }
   })
   const encontrados = await sustituirTagsDocumento(doc, reps)
+  aplicarCentinelas(doc.body)
+  referenciaAparte(doc.body, p.lecciones.map(versiculoSemana))
   limpiarTagsDocumento(doc, /<preguntaDiaria\p{Nd}+Leccion\p{Nd}+>/u)
 
   const faltan = new Map<string, number[]>()

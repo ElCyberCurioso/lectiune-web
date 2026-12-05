@@ -48,6 +48,14 @@ function valorLegado(tag: string, l: Leccion): string {
 }
 
 /** Reemplazos de la plantilla de estudio para la lección `i` (en el orden del escritorio). */
+/** Versículo de la semana y su referencia tal como los rellena el paso 2. */
+export function versiculoSemana(l: Leccion): { versiculo: string; referencia: string } {
+  return {
+    versiculo: l.campos_plan.versiculoLeccion || valorLegado('versiculoLeccion', l),
+    referencia: l.campos_plan.referencia || valorLegado('referencia', l),
+  }
+}
+
 export function reemplazosLeccion(p: Proyecto, i: number): Reemplazos {
   const l = p.lecciones[i]
   const num = i + 1

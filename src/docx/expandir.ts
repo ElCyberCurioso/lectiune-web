@@ -1,8 +1,10 @@
 // Expansión de <contenido{Dia}Leccion{N}> en párrafos con formato (paso 4). Puerto de
 // generador.build_style_ref_map / limpiar_style_refs / expandir_contenido_en_documento.
 import type { Element } from '@xmldom/xmldom'
+import { trozosFormato } from '../modelo/formato.ts'
 import { ESPACIO_PY, rstripPython, stripPython } from '../modelo/python.ts'
 import type { DocumentoWord } from './documento.ts'
+import { rPrConFormato } from './formato.ts'
 import { crearT, runs, textoParrafo } from './parrafos.ts'
 import { NS_W, copiarEn, crearW, hijosW, insertarAntes, ponerAtributoW, quitar } from './xml.ts'
 
@@ -64,25 +66,33 @@ function rPrSuperindice(p: Element, base: Element | null): Element {
   return rPr
 }
 
-/** `_append_runs_texto`: un solo run; cada tabulador (salvo uno inicial) es salto de línea + sangría. */
+/**
+ * `_append_runs_texto`: un run por trozo de formato (uno solo si no hay negrita ni cursiva);
+ * cada tabulador (salvo uno al principio del texto) es salto de línea + sangría.
+ */
 function anadirRunsTexto(p: Element, valor: string, rPr: Element | null): void {
   const doc = p.ownerDocument!
-  const hijos: Element[] = []
   let empezado = false
-  valor.split('\t').forEach((seg, i) => {
-    if (i === 0) {
-      if (seg === '') return
-      hijos.push(crearT(p, seg, true))
-      empezado = true
-    } else if (!empezado) {
-      hijos.push(crearW(doc, 'tab'), crearT(p, seg, true))
-      empezado = true
-    } else {
-      hijos.push(crearW(doc, 'br'), crearW(doc, 'tab'), crearT(p, seg, true))
-    }
-  })
-  if (!hijos.length) hijos.push(crearT(p, '', true))
-  p.appendChild(crearRun(p, rPr, ...hijos))
+  let alguno = false
+  for (const trozo of trozosFormato(valor)) {
+    const hijos: Element[] = []
+    trozo.texto.split('\t').forEach((seg, i) => {
+      if (i === 0) {
+        if (seg === '') return
+        hijos.push(crearT(p, seg, true))
+        empezado = true
+      } else if (!empezado) {
+        hijos.push(crearW(doc, 'tab'), crearT(p, seg, true))
+        empezado = true
+      } else {
+        hijos.push(crearW(doc, 'br'), crearW(doc, 'tab'), crearT(p, seg, true))
+      }
+    })
+    if (!hijos.length) continue
+    p.appendChild(crearRun(p, rPrConFormato(doc, rPr, trozo), ...hijos))
+    alguno = true
+  }
+  if (!alguno) p.appendChild(crearRun(p, rPr, crearT(p, '', true)))
 }
 
 // re.match(r'^(\d+)\s+(.*)$') de Python: \d Unicode, \s de Python y "." que admite \r

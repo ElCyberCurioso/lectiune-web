@@ -4,8 +4,11 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { abrirDocumento } from '../../src/docx/documento.ts'
-import { generarFinal, rellenarCamposViernes } from '../../src/docx/generarFinal.ts'
-import { generarDocumento } from '../../src/docx/generarWord.ts'
+import { referenciaAparte } from '../../src/docx/formato.ts'
+import { camposNumerados, generarFinal, preguntasViernes, rellenarCamposViernes } from '../../src/docx/generarFinal.ts'
+import { parrafosParaSustituir, textoParrafo } from '../../src/docx/parrafos.ts'
+import { sustituirTagsParrafo } from '../../src/docx/tags.ts'
+import { generarDocumento, versiculoSemana } from '../../src/docx/generarWord.ts'
 import { abrirProyecto } from '../../src/modelo/proyecto.ts'
 import type { Proyecto } from '../../src/modelo/tipos.ts'
 import { docxCanonico } from './normalizar.ts'
@@ -18,13 +21,29 @@ const plantillas = () => ({
 })
 
 /**
- * Documento final de Python como lo deja la web: el escritorio no conoce los campos opcionales del
- * viernes ("Suplimentar: <suplimentar>", "<studiul zilnic>") y deja sus marcadores; la web quita
- * esos párrafos cuando no están activados (en estos proyectos, nunca).
+ * Documento final de Python como lo deja la web, que además:
+ * - quita los párrafos de los campos opcionales del viernes ("Suplimentar: <suplimentar>",
+ *   "<studiul zilnic>") cuando no están activados (en estos proyectos, nunca);
+ * - numera las preguntas del viernes ("1. …") desde 1 en cada lección;
+ * - pone la referencia del versículo de la semana en su propio párrafo, a la derecha.
  */
-async function finalPython(datos: Uint8Array): Promise<Uint8Array> {
+async function finalPython(datos: Uint8Array, p: Proyecto): Promise<Uint8Array> {
   const doc = await abrirDocumento(datos)
   rellenarCamposViernes(doc, [])
+  const parrafos = parrafosParaSustituir(doc.body)
+  let desde = 0
+  for (const l of p.lecciones) {
+    const campos = camposNumerados(l)
+    for (const [k, tag] of preguntasViernes(l).entries()) {
+      const valor = campos[tag] ?? ''
+      if (!valor) continue
+      const i = parrafos.findIndex((x, j) => j >= desde && textoParrafo(x) === valor)
+      if (i < 0) continue
+      sustituirTagsParrafo(parrafos[i], { [valor]: `${k + 1}. ${valor}` })
+      desde = i + 1
+    }
+  }
+  referenciaAparte(doc.body, p.lecciones.map(versiculoSemana))
   return doc.paquete.generar()
 }
 
@@ -85,18 +104,18 @@ for (const caso of casos) {
     it('paso 4 (sin plantilla de estilos) sobre el paso 2 de Python', async () => {
       const r = await generarFinal(python(''), `${caso.prefijo}_paso2.docx`, proyecto(), null)
       expect(r.nombre).toBe(`${caso.prefijo}_paso2_Final.docx`)
-      await comparar(r.datos, await finalPython(python('_Final')))
+      await comparar(r.datos, await finalPython(python('_Final'), proyecto()))
     })
 
     it('paso 4 (con plantilla de estilos) sobre el paso 2 de Python', async () => {
       const r = await generarFinal(python(''), `${caso.prefijo}_paso2.docx`, proyecto(), estilos)
-      await comparar(r.datos, await finalPython(python('_Final_estilos')))
+      await comparar(r.datos, await finalPython(python('_Final_estilos'), proyecto()))
     })
 
     it('pasos 2 + 4 completos en la web', async () => {
       const paso2 = await generarDocumento(proyecto(), plantillas())
       const r = await generarFinal(paso2.datos, paso2.nombre, proyecto(), estilos)
-      await comparar(r.datos, await finalPython(python('_Final_estilos')))
+      await comparar(r.datos, await finalPython(python('_Final_estilos'), proyecto()))
     })
   })
 }

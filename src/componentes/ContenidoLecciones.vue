@@ -11,6 +11,7 @@ import { capitulosProyecto, citasDia, libroDeCita, repartirCitas } from '../mode
 import { contenidoLeccion, rellenarPrueba } from '../modelo/contenido.ts'
 import { DIAS_ORDEN, type Dia } from '../modelo/estructura.ts'
 import { textoPegado } from '../modelo/guiones.ts'
+import { alternarMarca, type Marca } from '../modelo/formato.ts'
 import { ETIQUETA_ZILNIC, camposViernesActivos } from '../modelo/viernes.ts'
 import { abrirProyecto } from '../modelo/proyecto.ts'
 import { FICHERO_PLANTILLA, useGeneracionStore } from '../stores/generacion.ts'
@@ -243,6 +244,27 @@ function pegarCampo(tag: string, e: ClipboardEvent) {
   const area = e.target as HTMLTextAreaElement
   area.setRangeText(textoPegado(crudo), area.selectionStart, area.selectionEnd, 'end')
   leccion.value.campos_plan[tag] = area.value
+}
+
+// ---- Negrita y cursiva: marcas **…** y *…* alrededor de la selección ----
+function marcar(tag: string, area: HTMLTextAreaElement, marca: Marca) {
+  const r = alternarMarca(area.value, area.selectionStart, area.selectionEnd, marca)
+  area.value = r.texto
+  area.focus()
+  area.setSelectionRange(r.inicio, r.fin)
+  leccion.value.campos_plan[tag] = r.texto
+}
+function marcarDesde(tag: string, e: Event, marca: Marca) {
+  const area = (e.currentTarget as HTMLElement).closest('.campo')?.querySelector('textarea')
+  if (area) marcar(tag, area, marca)
+}
+/** Ctrl+B negrita, Ctrl+I cursiva (como en Word). */
+function teclaFormato(tag: string, e: KeyboardEvent) {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return
+  const k = e.key.toLowerCase()
+  if (k !== 'b' && k !== 'i') return
+  e.preventDefault()
+  marcar(tag, e.target as HTMLTextAreaElement, k === 'b' ? '**' : '*')
 }
 
 /** Tab escribe un tabulador (en el documento: salto de línea con sangría), como en el escritorio. */
@@ -539,6 +561,10 @@ async function generar() {
                   </template>
                   <template v-else-if="e.tipo === 'pregunta'">{{ t('contenido.pregunta', { n: e.numero ?? 0 }) }}</template>
                   <Icono v-if="(leccion.campos_plan[e.tag] ?? '').trim()" nombre="check" class="hecho" />
+                  <span class="formato">
+                    <button type="button" class="fantasma icono mini" :title="`${t('contenido.negrita')} (Ctrl+B)`" :aria-label="t('contenido.negrita')" @mousedown.prevent @click="marcarDesde(e.tag, $event, '**')"><b>{{ t('contenido.letraNegrita') }}</b></button>
+                    <button type="button" class="fantasma icono mini" :title="`${t('contenido.cursiva')} (Ctrl+I)`" :aria-label="t('contenido.cursiva')" @mousedown.prevent @click="marcarDesde(e.tag, $event, '*')"><i>{{ t('contenido.letraCursiva') }}</i></button>
+                  </span>
                 </span>
                 <!-- Pregunta: una sola línea lógica que se parte en varias si no cabe -->
                 <textarea
@@ -551,6 +577,7 @@ async function generar() {
                   :value="leccion.campos_plan[e.tag] ?? ''"
                   @input="ponerPregunta(e.tag, $event)"
                   @keydown.enter.prevent
+                  @keydown="teclaFormato(e.tag, $event)"
                 ></textarea>
                 <textarea
                   v-else
@@ -561,6 +588,7 @@ async function generar() {
                   :value="leccion.campos_plan[e.tag] ?? ''"
                   @input="ponerCampo(e.tag, $event)"
                   @keydown.tab="tabular(e.tag, $event)"
+                  @keydown="teclaFormato(e.tag, $event)"
                   @paste="pegarCampo(e.tag, $event)"
                 ></textarea>
               </label>
@@ -571,6 +599,10 @@ async function generar() {
                 <span class="rotulo">
                   {{ t(`contenido.viernes.${c.campo}`) }} <code>{{ c.marcador }}</code>
                   <Icono v-if="(leccion.campos_plan[c.campo] ?? '').trim()" nombre="check" class="hecho" />
+                  <span class="formato">
+                    <button type="button" class="fantasma icono mini" :title="`${t('contenido.negrita')} (Ctrl+B)`" :aria-label="t('contenido.negrita')" @mousedown.prevent @click="marcarDesde(c.campo, $event, '**')"><b>{{ t('contenido.letraNegrita') }}</b></button>
+                    <button type="button" class="fantasma icono mini" :title="`${t('contenido.cursiva')} (Ctrl+I)`" :aria-label="t('contenido.cursiva')" @mousedown.prevent @click="marcarDesde(c.campo, $event, '*')"><i>{{ t('contenido.letraCursiva') }}</i></button>
+                  </span>
                 </span>
                 <textarea
                   v-autoalto
@@ -581,6 +613,7 @@ async function generar() {
                   :value="leccion.campos_plan[c.campo] ?? ''"
                   @input="ponerPregunta(c.campo, $event)"
                   @keydown.enter.prevent
+                  @keydown="teclaFormato(c.campo, $event)"
                 ></textarea>
               </label>
             </div>
@@ -778,6 +811,28 @@ fieldset[data-dia] > legend {
 }
 .hecho {
   color: var(--ok);
+}
+/* Botones de negrita y cursiva, a la derecha del rótulo */
+.rotulo {
+  width: 100%;
+}
+.formato {
+  display: inline-flex;
+  gap: 0.15rem;
+  margin-left: auto;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+.campo:hover .formato,
+.campo:focus-within .formato {
+  opacity: 1;
+}
+.formato .mini {
+  min-width: 1.7rem;
+  height: 1.6rem;
+  padding: 0 0.35rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.9rem;
 }
 .extras-viernes {
   margin-top: 0.4rem;
