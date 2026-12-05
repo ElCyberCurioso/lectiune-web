@@ -9,6 +9,8 @@ export default {
     pasos: 'Pași',
     paso: 'Pasul {n}',
     siguiente: 'Pasul următor',
+    plegarLateral: 'Restrânge bara laterală',
+    desplegarLateral: 'Extinde bara laterală',
   },
   pestanas: {
     filtrar: 'Filtrare PDF',
@@ -299,6 +301,7 @@ export default {
   atajos: {
     titulo: 'Comenzi rapide',
     paso: 'Mergi la pasul 1 … 4',
+    lateral: 'Restrânge sau extinde bara laterală',
     leccion: 'Lecția anterioară / următoare',
   },
   revision: {

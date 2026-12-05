@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { cambiarIdioma, type Idioma } from './i18n'
 import { tema } from './tema'
@@ -63,6 +63,11 @@ const indicePaso = computed(() => PASOS.indexOf(nav.paso as never))
 const anterior = computed(() => (indicePaso.value > 0 ? PASOS[indicePaso.value - 1] : null))
 const siguiente = computed(() => (indicePaso.value >= 0 && indicePaso.value < PASOS.length - 1 ? PASOS[indicePaso.value + 1] : null))
 
+// Barra lateral plegada: deja solo un carril con los pasos y el máximo espacio al contenido
+const CLAVE_PLEGADA = 'lectiune.lateralPlegada'
+const plegada = ref(localStorage.getItem(CLAVE_PLEGADA) === 'si')
+watch(plegada, (v) => localStorage.setItem(CLAVE_PLEGADA, v ? 'si' : 'no'))
+
 const idiomas: { id: Idioma; nombre: string }[] = [
   { id: 'es', nombre: 'ES' },
   { id: 'ro', nombre: 'RO' },
@@ -76,6 +81,7 @@ const atajos = computed(() => [
   { teclas: 'Ctrl+Z', accion: t('archivo.deshacer') },
   { teclas: 'Ctrl+Y · Ctrl+Shift+Z', accion: t('archivo.rehacer') },
   { teclas: `Alt+1 … Alt+${PASOS.length}`, accion: t('atajos.paso') },
+  { teclas: 'Alt+0', accion: t('atajos.lateral') },
   { teclas: 'Alt+← / Alt+→', accion: t('atajos.leccion') },
   { teclas: '?', accion: t('atajos.titulo') },
 ])
@@ -87,7 +93,10 @@ function teclas(e: KeyboardEvent) {
   const editable = esEditable(e.target)
   if (e.altKey && !e.ctrlKey && !e.metaKey) {
     const n = Number(e.key)
-    if (n >= 1 && n <= PASOS.length) {
+    if (e.key === '0') {
+      e.preventDefault()
+      plegada.value = !plegada.value
+    } else if (n >= 1 && n <= PASOS.length) {
       e.preventDefault()
       nav.paso = PASOS[n - 1]
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -118,17 +127,46 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
 </script>
 
 <template>
-  <div class="app">
+  <div class="app" :class="{ plegada }">
     <aside class="lateral">
       <div class="marca">
         <span class="logo"><Icono nombre="biblia" /></span>
-        <div>
+        <div class="marca-texto">
           <strong>{{ t('app.titulo') }}</strong>
           <span class="suave pequeno">{{ t('app.subtitulo') }}</span>
         </div>
+        <button
+          type="button"
+          class="fantasma icono plegar"
+          :title="`${plegada ? t('app.desplegarLateral') : t('app.plegarLateral')} (Alt+0)`"
+          :aria-label="plegada ? t('app.desplegarLateral') : t('app.plegarLateral')"
+          :aria-expanded="!plegada"
+          @click="plegada = !plegada"
+        >
+          <Icono nombre="panel" />
+        </button>
       </div>
 
-      <BarraArchivo />
+      <!-- Plegada sigue montada: atiende Ctrl+S y los avisos -->
+      <BarraArchivo v-show="!plegada" />
+      <div v-if="plegada" class="archivo-mini">
+        <button
+          type="button"
+          class="icono"
+          :class="{ sucio: store.sucio }"
+          :title="`${t('archivo.guardar')} (Ctrl+S) · ${store.sucio ? t('archivo.cambios') : t('archivo.sinCambios')}`"
+          :aria-label="t('archivo.guardar')"
+          @click="store.guardar()"
+        >
+          <Icono nombre="guardar" />
+        </button>
+        <button type="button" class="fantasma icono" :disabled="!store.pasado.length" :title="`${t('archivo.deshacer')} (Ctrl+Z)`" :aria-label="t('archivo.deshacer')" @click="store.deshacer()">
+          <Icono nombre="deshacer" />
+        </button>
+        <button type="button" class="fantasma icono" :disabled="!store.futuro.length" :title="`${t('archivo.rehacer')} (Ctrl+Y)`" :aria-label="t('archivo.rehacer')" @click="store.rehacer()">
+          <Icono nombre="rehacer" />
+        </button>
+      </div>
 
       <nav class="pasos" :aria-label="t('app.pasos')">
         <span class="seccion">{{ t('app.pasos') }}</span>
@@ -137,8 +175,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
           :key="p.id"
           type="button"
           :aria-current="nav.paso === p.id ? 'page' : undefined"
+          :aria-label="plegada ? titulo(p.id) : undefined"
           :class="{ activa: nav.paso === p.id, hecho: estado(p.id) === 'hecho' }"
-          :title="p.numero ? `Alt+${p.numero}` : undefined"
+          :title="plegada ? `${titulo(p.id)}${p.numero ? ` (Alt+${p.numero})` : ''}` : p.numero ? `Alt+${p.numero}` : undefined"
           @click="nav.paso = p.id"
         >
           <span class="num">
@@ -157,7 +196,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
       </nav>
 
       <div class="ajustes">
-        <div class="segmentos" role="group" :aria-label="t('app.idioma')">
+        <div v-show="!plegada" class="segmentos" role="group" :aria-label="t('app.idioma')">
           <button
             v-for="i in idiomas"
             :key="i.id"
@@ -400,6 +439,68 @@ kbd {
   font-family: var(--mono);
   font-size: 0.8rem;
 }
+.marca-texto {
+  flex: 1;
+  min-width: 0;
+}
+.plegar {
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+/* ---- Barra lateral plegada ---- */
+.app.plegada {
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+}
+.plegada .lateral {
+  align-items: center;
+  padding: 0.9rem 0.45rem;
+}
+.plegada .marca {
+  padding: 0;
+}
+.plegada .logo,
+.plegada .marca-texto,
+.plegada .seccion,
+.plegada .pasos .texto {
+  display: none;
+}
+.plegada .pasos button {
+  justify-content: center;
+  padding: 0.45rem;
+}
+.plegada .ajustes {
+  flex-direction: column;
+  padding: 0.75rem 0 0;
+}
+.plegada .ajustes .fila {
+  flex-direction: column;
+}
+.plegada .principal-app {
+  max-width: none;
+}
+.archivo-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--borde);
+}
+.archivo-mini .sucio {
+  position: relative;
+}
+.archivo-mini .sucio::after {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--aviso);
+  box-shadow: 0 0 0 2px var(--superficie);
+}
 .desc {
   color: var(--texto-suave);
   font-size: 0.78rem;
@@ -475,6 +576,19 @@ h1 {
   }
   .ajustes {
     margin-top: 0;
+  }
+  /* En pantallas estrechas la barra ya va arriba: plegada solo oculta el bloque del proyecto */
+  .app.plegada {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plegada .lateral {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .plegada .archivo-mini {
+    flex-direction: row;
+    padding: 0;
+    border: none;
   }
   .principal-app {
     padding: 1.25rem 1rem 2.5rem;

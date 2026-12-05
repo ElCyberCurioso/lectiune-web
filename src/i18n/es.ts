@@ -9,6 +9,8 @@ export default {
     pasos: 'Pasos',
     paso: 'Paso {n}',
     siguiente: 'Siguiente paso',
+    plegarLateral: 'Plegar la barra lateral',
+    desplegarLateral: 'Desplegar la barra lateral',
   },
   pestanas: {
     filtrar: 'Filtrar PDF',
@@ -299,6 +301,7 @@ export default {
   atajos: {
     titulo: 'Atajos de teclado',
     paso: 'Ir al paso 1 … 4',
+    lateral: 'Plegar o desplegar la barra lateral',
     leccion: 'Lección anterior / siguiente',
   },
   revision: {

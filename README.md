@@ -38,10 +38,11 @@ página, pero no sustituye a guardar el fichero.
 
 ### Atajos y ayudas
 
-- **Teclado:** Alt+1…4 cambia de paso, Alt+←/→ de lección, Ctrl+Z / Ctrl+Y deshace y rehace
+- **Teclado:** Alt+1…4 cambia de paso, Alt+0 pliega o despliega la barra lateral, Alt+←/→ de lección, Ctrl+Z / Ctrl+Y deshace y rehace
   cambios del proyecto (fuera de los campos de texto) y `?` muestra la lista.
 - **Barra lateral:** estado de cada paso, porcentaje rellenado del paso 3, proyectos recientes y
-  «Siguiente paso» al pie.
+  «Siguiente paso» al pie. Se puede plegar (botón junto al título o Alt+0) a un carril con los
+  pasos, guardar y deshacer, y el contenido ocupa entonces todo el ancho; se recuerda.
 - **Paso 3:**
   - «Editar estructura» en cada día: subir, bajar, quitar e insertar bloques entre los existentes;
     si se va a borrar algo escrito pide confirmación (y Ctrl+Z lo deshace). En los días con

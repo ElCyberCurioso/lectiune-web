@@ -43,6 +43,7 @@ const TRAZOS = {
   pegar: ['M9 4h6v3H9z', 'M15 5h3v16H6V5h3', 'M9 12h6', 'M9 16h4'],
   nube: ['M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z', 'M12 11v6', 'M9.5 14.5L12 17l2.5-2.5'],
   rayo: ['M13 2L4 14h7l-1 8 9-12h-7z'],
+  panel: ['M4 4h16v16H4z', 'M9.5 4v16'],
 } as const
 
 export type NombreIcono = keyof typeof TRAZOS
